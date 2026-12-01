@@ -1,42 +1,25 @@
 # 11 — Open Questions and Research Backlog
 
-## UCP architecture
+## Resolved in Phases 0–4
 
-- Which exact UCP release is the target?
-- Does catalog search's operation-specific extension composition support the proposed request and product-response fields?
-- Is a separate discovery provider best modelled as a UCP business, a service, a capability, or an external platform integration?
-- Is there an existing proposal or extension in UCP that overlaps product capability discovery?
-- Which catalogue transports are supported in the target release?
+- **Pinned UCP target:** `Universal-Commerce-Protocol/ucp` @ `d4f28a0` (`v2026-08-25` + draft `catalog.feed`) and `ucp-schema` @ `673ed6f`.
+- **Container schema composition:** Confirmed via `ucp-schema/tests/container_test.rs` and `fulfillment.json` that extensions targeting `catalog.search` and `catalog.lookup` MUST mirror `$defs["{capability}"].$defs.{op}_{direction}` and compose with `allOf`.
+- **Supported catalog transports:** REST (`POST /catalog/search`, `/catalog/lookup`, `/catalog/product`), MCP (`search_catalog`, `lookup_catalog`, `get_product`), and document-based `catalog.feed` (JSONL/Parquet).
+- **Units & prices:** UCP standardizes `common/types/measure.json` & `unit.json` (UN/CEFACT Rec20 Common Codes + integer `scale`) and `common/types/price.json` (`amount` minor units + ISO 4217 `currency`).
+- **Unknown/conflict handling in prototype:** Missing/generic-scope required attributes remain `unknown` and block `functional_equivalent` / full-match classification; disagreeing sources resolve to `conflicted`.
 
-## Product semantics
+## Remaining Open Questions for Standardization (Phase 5)
 
-- Which existing product identifier schemes are available in the first category?
-- Which vocabulary should be reused for units and categories?
-- How should capability vocabularies be governed and versioned?
-- Which backpack capabilities need subtypes or qualifiers?
-- How can product-specific test standards be represented?
+### UCP architecture & transports
+- Should `com.example.shopping.functional_discovery` also define bindings for `dev.ucp.shopping.catalog.feed` records so bulk feed ingestion carries standardized `capability_assertions[]` and `evidence[]`?
+- What MCP tool parameter/response conventions best surface `functional_intent` and `feature_assessments` without exceeding LLM context budgets?
+- Should a discovery provider ever be standardized as its own UCP service/capability, or remain a platform-side / partner coordinator calling merchant `catalog.search` + `catalog.feed`?
 
-## Federation
+### Product semantics & vocabulary governance
+- Which organization or Domain Working Group (DWG) should steward category vocabularies beyond backpacks (e.g., apparel, electronics, auto parts)?
+- How should test-standard qualifiers (e.g., `IEC 60529 IPX6`, `EN 13594`) be normalized across regional standards?
 
-- Who operates the merchant directory?
-- How does a merchant opt in and revoke participation?
-- What data can a coordinator cache and for how long?
-- Can the agent fan out directly instead?
-- How are rate limits and merchant costs handled?
-- How is cross-border/market-specific availability handled?
-
-## Matching and evidence
-
-- What constitutes a full functional match?
-- Which requirements are hard constraints?
-- Should unknown required features exclude a product or return it as needs-verification?
-- How should evidence hierarchy be defined without overclaiming universal truth?
-- How should confidence be calibrated?
-- Who handles disputes and corrections?
-
-## Governance
-
-- Who maintains the core capability vocabulary?
-- How do vendor extensions graduate to a community proposal?
-- What are namespace and schema-hosting requirements in the current UCP release?
-- What licensing terms apply to contributed schemas and vocabulary?
+### Federation, consent & evidence trust
+- How should a merchant revoke coordinator access or specify per-field caching TTLs beyond HTTP `Cache-Control`?
+- When third-party certifications or independent lab tests are attached as `evidence[]`, should UCP adopt cryptographic signed attestations (matching UCP `signals` JWK verification or W3C Verifiable Credentials) to prevent seller spoofing?
+- What calibration criteria should govern `match_score` across heterogeneous implementations so shoppers can compare scores safely?

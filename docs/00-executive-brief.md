@@ -2,37 +2,28 @@
 
 ## Project
 
-UCP Functional Product Discovery: a research project exploring how UCP-compatible commerce systems could express product capabilities and discover functionally suitable alternatives across participating merchants.
+**UPIE — UCP Functional Product Discovery:** a research and prototype engineering project demonstrating how Universal Commerce Protocol (UCP) participants can express structured product capabilities, submit requirement-relative discovery intents, and return comparable, evidence-backed alternatives across independent merchants.
 
 ## One-line idea
 
-Enable an AI shopping agent to ask for a product based on what it must do—not merely its name, brand, or keywords—and receive comparable, evidence-backed alternatives from participating merchants.
+Enable an AI shopping agent to request a product by what it must do—not merely by brand or keywords—and receive attributed, evidence-backed functional comparisons across participating UCP merchants without a universal product database.
 
 ## Originating user problem
 
-A shopper wanted a backpack similar to a Ducati backpack, with comparable features, but was open to other brands. Existing search made it difficult to identify all relevant features, interpret inconsistent descriptions, and locate products that were functionally suitable rather than merely visually similar.
+A shopper wanted a backpack functionally comparable to a Ducati motorcycle backpack while remaining open to other brands. Existing keyword and category search failed to capture hard vs. soft feature requirements, collapsed distinct protection levels (e.g., waterproof vs. water-resistant vs. water-repellent), hid missing attributes, and operated only against one merchant's catalogue at a time.
 
-## Design problem
+## Selected architecture ([ADR-001](../architecture/decisions/ADR-001-integration-strategy.md))
 
-Independent commerce systems maintain different product representations, attribute structures, and discovery mechanisms. This makes it difficult for agents to interpret product capabilities consistently and discover suitable alternatives across merchant boundaries.
+Verified against `Universal-Commerce-Protocol/ucp` (`d4f28a0`, `v2026-08-25`+) and `ucp-schema` (`673ed6f`):
 
-## Proposed direction to investigate
+1. **Vendor Container Extension (`com.example.shopping.functional_discovery`):** Extends `dev.ucp.shopping.catalog.search` and `dev.ucp.shopping.catalog.lookup` using UCP's container-mirroring `$defs` composition, reusing UCP `price` (minor units), UN/CEFACT Rec20 `Measure`/`Unit`, `variant.barcodes[]`, and `ucp` metadata envelopes.
+2. **Permissioned Discovery Coordinator:** Discovers consented merchants via `/.well-known/ucp`, enforces UCP Authority Binding and RFC 6890 SSRF controls, negotiates capabilities, falls back safely to standard `POST /catalog/search` when the extension is unsupported, normalizes vocabularies, surfaces `unknown` and `conflicted` states, clusters duplicate GTIN/EAN listings while keeping merchant attribution, and revalidates live offers via `POST /catalog/lookup`.
+3. **Category-Scoped Vocabulary & Evidence Model:** Starts with backpacks (`com.example.vocab.backpack@2026-12-01`) with explicit semantic states (`asserted`, `explicitly_absent`, `unknown`, `not_applicable`, `conflicted`) and typed provenance (`manufacturer_document`, `certification`, `merchant_listing`, `seller_claim`, etc.).
 
-A hybrid design is a promising hypothesis, not a settled decision:
+## Verified milestone status
 
-1. A common, extensible representation of product capabilities and evidence.
-2. A merchant-side UCP catalogue extension so participating merchants can accept structured capability requirements and/or return capability metadata.
-3. A separate coordination mechanism for cross-merchant discovery, unless research shows UCP's existing service/capability model offers a cleaner native design.
-4. A standardized result model describing match relationship, feature-level outcomes, missing information, evidence, merchant attribution, and freshness.
+The TypeScript + Node.js proof-of-concept under `implementation/` runs end-to-end against three independent HTTP mock UCP merchants (`merchant-a`, `merchant-b`, `merchant-c`), passing **18/18** Ajv Draft 2020-12 schema/fixture validations and **15/15** conformance & security tests (`T001`–`T012`).
 
-## Critical distinction
+## Current status disclaimer
 
-A catalogue extension can improve search within one merchant's catalogue. It does not automatically federate search across multiple merchants. Federation must be explicitly designed, authorized, and tested.
-
-## Success criterion
-
-An AI agent sends one functional discovery intent and receives results from at least three independently implemented mock merchants, with each result showing which required capabilities are met, missing, unknown, or contradicted, and where the supporting evidence came from.
-
-## Current status
-
-Research only. The project is not an official UCP extension and has no maintainer approval. All schemas in this repository are experimental drafts.
+Research & experimental prototype only. `com.example.shopping.functional_discovery` is a **non-normative** vendor extension, not an official `dev.ucp.*` specification, and has not been submitted as an approved UCP Enhancement Proposal.

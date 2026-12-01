@@ -30,6 +30,14 @@ const checks: Array<{ name: string; run: () => { valid: boolean; errors: string[
       ),
   },
   {
+    name: "examples/fallback-response.json vs draft-discovery-result.schema.json",
+    run: () =>
+      validator.validateByRef(
+        "https://example.com/schemas/draft-discovery-result.schema.json",
+        readJson("fallback-response.json")
+      ),
+  },
+  {
     name: "examples/ucp-profile-merchant-a.json vs UCP profile.json#/$defs/business_schema",
     run: () => validator.validateBusinessProfile(readJson("ucp-profile-merchant-a.json")),
   },
@@ -98,3 +106,4 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log(`\nAll ${checks.length} schema & fixture validation checks passed.`);
+

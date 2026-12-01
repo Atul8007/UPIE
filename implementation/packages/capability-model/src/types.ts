@@ -230,3 +230,4 @@ export interface UcpProduct {
   evidence?: EvidenceRecord[];
   capability_vocabulary_version?: string;
 }
+

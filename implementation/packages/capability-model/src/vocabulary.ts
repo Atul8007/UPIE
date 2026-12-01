@@ -352,3 +352,4 @@ export function normalizeMerchantAttributes(raw: RawMerchantAttributes): {
 
   return { assertions, evidence };
 }
+

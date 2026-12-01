@@ -266,3 +266,4 @@ export function computeCapabilityIntersection(
 export function formatUcpAgentHeader(profileUri: string): string {
   return `profile="${profileUri}"`;
 }
+

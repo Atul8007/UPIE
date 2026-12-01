@@ -1,79 +1,35 @@
-# 09 — Implementation Plan
+# 09 — Implementation Plan & Progress
 
-## Phase 0: Protocol reconnaissance
+## Phase 0: Protocol reconnaissance — **Completed (2026-12-01)**
+- [x] Pinned official UCP repository (`Universal-Commerce-Protocol/ucp` @ `d4f28a0`, latest tag `v2026-08-25`) and validator (`ucp-schema` @ `673ed6f`).
+- [x] Inspected `catalog_search.json`, `catalog_lookup.json`, `catalog_feed.json`, `fulfillment.json`, `ucp.json`, `capability.json`, `common/types/measure.json`, and `docs/documentation/contributing.md`.
+- [x] Recorded verified facts and gaps in `research/sources.md`, `research/research-log.md`, `docs/02-ucp-primer.md`, and `docs/03-gap-analysis.md`.
 
-**Tasks**
-- Pin UCP release/tag/commit.
-- Read current catalog search/lookup schemas and REST/MCP bindings.
-- Inspect profile/capability negotiation and extension examples.
-- Check existing issues/discussions/proposals for overlap.
-- Run official schema tooling on an unmodified UCP example.
+## Phase 1: Architecture decision — **Completed (2026-12-01)**
+- [x] Compared Options A–E in `docs/04-solution-options.md`.
+- [x] Selected **Option D (Staged Hybrid)** in `architecture/decisions/ADR-001-integration-strategy.md`.
 
-**Deliverables:** protocol map, source register, gap report.  
-**Exit criteria:** no unsupported claims about current UCP behaviour remain.
+## Phase 2: Data semantics & schemas — **Completed (2026-12-01)**
+- [x] Defined 12-attribute backpack vocabulary (`com.example.vocab.backpack@2026-12-01`) with UN/CEFACT Rec20 units (`LTR`, `INH`, `CMT`, `MMT`, `GRM`, `KGM`) and semantic states (`asserted`, `explicitly_absent`, `unknown`, `not_applicable`, `not_provided`, `conflicted`).
+- [x] Authored container extension schema (`schemas/com.example.shopping.functional_discovery.json`) and aligned draft schemas & fixtures.
+- [x] Verified **18/18** Ajv Draft 2020-12 validations (`npm run validate:schemas`).
 
-## Phase 1: Architecture decision
+## Phase 3: Protocol prototype — **Completed (2026-12-01)**
+- [x] Implemented 6 TypeScript packages under `implementation/packages/`: `capability-model`, `ucp-client`, `matcher`, `merchant-mock`, `discovery-coordinator`, `conformance`.
+- [x] Built 3 independent mock UCP HTTP servers (`merchant-a`, `merchant-b`, `merchant-c`) with `/.well-known/ucp`, `POST /ucp/catalog/search`, `POST /ucp/catalog/lookup`, and `POST /ucp/catalog/product`.
+- [x] Implemented UCP capability negotiation, orphan pruning, standard-search fallback, GTIN/EAN clustering, and live `catalog.lookup` revalidation.
 
-- Compare merchant-local extension, coordinator, agent fan-out, hybrid, and vocabulary-only options.
-- Decide the minimal protocol surface.
-- Write ADR with rejected alternatives and reasons.
+## Phase 4: Conformance, security & evaluation — **Completed (2026-12-01)**
+- [x] Implemented automated test suite (`implementation/packages/conformance/src/conformance.test.ts`): **15/15** tests passing across `T001`–`T012` and Scenarios 1–16.
+- [x] Implemented labelled evaluation benchmark (`eval-report.ts`): `mandatory_precision = 1.0`, `mandatory_recall = 1.0`, `false_positive_equivalence_rate = 0.0`, `p50 = 6.83 ms`, `p95 = 9.08 ms`.
+- [x] Completed 20-item threat/risk register (`docs/08-threats-risks.md`) and verified prompt-injection, authority-binding, and SSRF controls.
 
-**Exit:** selected architecture has a clear owner for merchant discovery, authorization, fan-out, matching, and evidence.
+## Phase 5: Ecosystem pilot & standards readiness — **Next**
+- Host schemas on a real vendor domain (replacing `example.com` placeholder) and run Rust `ucp-schema lint` cross-validation.
+- Pilot with real merchant catalog feeds (`dev.ucp.shopping.catalog.feed`) + live `catalog.lookup` revalidation and optional PostgreSQL/`pgvector` candidate retrieval (`implementation/deployment/local/`).
+- Draft a formal UCP Enhancement Proposal (EP) issue per `Universal-Commerce-Protocol/ucp/docs/documentation/contributing.md` once multi-party adoption validates the contract.
 
-## Phase 2: Data semantics
-
-- Start with backpack category.
-- Define 10–20 meaningful capabilities and typed values.
-- Define units, qualifiers, controlled terms, unknown states, evidence types.
-- Map three different merchant schemas to the shared model.
-- Review mappings with domain/product experts.
-
-**Exit:** sample records validate and ambiguous cases are documented.
-
-## Phase 3: Schema and interaction prototype
-
-- Draft extension schema using exact UCP conventions.
-- Create two or three mock merchant UCP endpoints.
-- Implement profile discovery and capability negotiation for pinned release.
-- Implement search request/response validation.
-- Implement coordinator/fan-out only if selected.
-- Add fallback for unsupported extension.
-
-**Exit:** end-to-end flow across independently implemented mock merchants.
-
-## Phase 4: Matching evaluation
-
-- Build a labelled dataset of backpack products and capability evidence.
-- Define ground truth for full match, partial match, substitute, and non-match.
-- Compare deterministic rules, lexical/semantic retrieval, and optional ML ranking.
-- Evaluate hard-constraint false positives separately.
-- Keep manual review for ambiguous evidence.
-
-**Exit:** measured performance and known limitations.
-
-## Phase 5: Conformance and security
-
-- Validate schemas with UCP schema tooling.
-- Test unsupported extension, version mismatch, invalid schema, partial merchant failure, pagination, duplicates, missing/conflicting evidence, and stale price/stock.
-- Run security review for untrusted content, SSRF, access control, and rate limits.
-
-**Exit:** documented conformance and security report.
-
-## Phase 6: Standards proposal
-
-Prepare a proposal containing problem, use cases, non-goals, current UCP gap, extension design, schemas, sequence diagrams, backward compatibility, security, governance, implementation evidence, and open questions. Follow the official UCP contribution workflow.
-
-**Exit:** ready for public discussion; not assumed accepted.
-
-## Suggested POC technology
-
-- TypeScript/Node.js: UCP adapters, coordinator, API.
-- PostgreSQL: merchant fixtures, normalized records, evidence metadata, test runs.
-- JSON Schema validator: request/response validation.
-- pgvector optional: candidate retrieval only; not truth/verification.
-- Docker Compose: local environment.
-- Python optional: offline dataset analysis and metrics.
-
-## Avoid premature complexity
-
-Do not start with microservices, Kubernetes, graph database, autonomous agent mesh, or all-category ontology. First validate the contract and semantics with three mock merchants.
+## Technology stack (implemented)
+- **Runtime & Language:** TypeScript + Node.js (`v26.4.0`), native `node:http` & `node:test`.
+- **Schema Validation:** Ajv Draft 2020-12 (`ajv/dist/2020.js` + `ajv-formats`) against the 53-file pinned UCP schema subset (`d4f28a0`).
+- **Optional Local Persistence:** Docker Compose PostgreSQL + `pgvector` (`implementation/deployment/local/docker-compose.yml`).

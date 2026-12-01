@@ -2,7 +2,7 @@
 
 **Status:** Research & Working Prototype (Non-Normative Vendor Extension)  
 **Pinned UCP Baseline:** `Universal-Commerce-Protocol/ucp` @ `d4f28a0` (`v2026-08-25`+) & `ucp-schema` @ `673ed6f` (verified `2026-12-01`)  
-**Primary Use Case:** Discover functionally suitable alternatives to a reference product (e.g., a Ducati-style motorcycle backpack) across participating UCP merchants using requirement-relative capabilities and evidence provenance.
+**Primary Use Case:** Discover functionally suitable alternatives to a reference product (e.g., a Ducati-style motorcycle backpack) across participating UCP merchants using requirement-relative capabilities, explicit uncertainty/conflict handling, and evidence provenance.
 
 > **Disclaimer:** This repository defines a **non-normative** experimental vendor extension (`com.example.shopping.functional_discovery`) and research prototype. It is not an official `dev.ucp.*` specification and is not endorsed by UCP maintainers.
 
@@ -14,7 +14,7 @@ Requires Node.js >= 22 (verified on Node.js `v26.4.0`).
 cd implementation
 npm install
 npm run typecheck         # TypeScript strict check across all 6 workspace packages
-npm run validate:schemas  # Ajv Draft 2020-12 validation of all schemas, UCP profiles & composed container payloads (18 checks)
+npm run validate:schemas  # Ajv Draft 2020-12 validation of all schemas, UCP profiles & composed container payloads (19 checks)
 npm test                  # 15 conformance & security tests (T001-T012, Scenarios 1-16) across 3 mock HTTP UCP servers
 npm run eval              # Labelled evaluation metrics (precision, recall, false-positive rate, p50/p95 latency)
 npm run demo              # End-to-end 3-merchant discovery + fallback + live catalog.lookup revalidation demo
@@ -25,33 +25,22 @@ npm run demo              # End-to-end 3-merchant discovery + fallback + live ca
 1. **Vendor Container Extension (`schemas/com.example.shopping.functional_discovery.json`):**  
    Extends `dev.ucp.shopping.catalog.search` and `dev.ucp.shopping.catalog.lookup` using UCP's mandatory container-mirroring pattern (`$defs["dev.ucp.shopping.catalog.search"].$defs.{search_request, search_response}` and `$defs["dev.ucp.shopping.catalog.lookup"].$defs.*`). Reuses UCP `price` (`amount` minor units + `currency`), UN/CEFACT Rec20 `Measure`/`Unit`, `variant.barcodes[]`, and `ucp` metadata envelopes.
 2. **Permissioned Discovery Coordinator (`implementation/packages/discovery-coordinator`):**  
-   Discovers consented merchants via `/.well-known/ucp`, enforces UCP Authority Binding and RFC 6890 SSRF protections, performs capability intersection and orphan pruning, fans out structured `functional_intent` to supporting merchants, falls back cleanly to standard `POST /catalog/search` (`fallback: true`, `relationship: "unclassified"`) for base merchants, normalizes heterogeneous vocabularies, surfaces `unknown` and `conflicted` states, clusters duplicates by EAN/GTIN while preserving seller attribution, and revalidates live offers via `POST /catalog/lookup`.
+   Discovers consented merchants via `/.well-known/ucp`, enforces UCP Authority Binding and RFC 6890 SSRF protections, performs capability intersection and orphan pruning, fans out structured `functional_intent` to supporting merchants, falls back cleanly to standard `POST /catalog/search` (`fallback: true`, `relationship: "unclassified"`) for base merchants, normalizes heterogeneous vocabularies, surfaces `unknown` and `conflicted` states, clusters duplicate EAN/GTIN listings while preserving seller attribution, and revalidates live offers via `POST /catalog/lookup`.
 
-## Repository Structure
+## Documentation & Navigation Index
 
-```text
-.
-├── README.md
-├── PROJECT_STATUS.md
-├── prompt.md
-├── research/                     # Verified UCP sources and Phase 0 research log
-├── docs/                         # Primer, gap analysis, options, architecture, data model, threats, plans
-├── architecture/                 # Mermaid diagrams (system, component, sequences, data-flow, deployment) & ADR-001
-├── schemas/                      # Non-normative Draft 2020-12 & UCP container extension schemas
-├── examples/                     # Validated Ducati backpack, UCP profile, search request/response fixtures
-├── tests/                        # Conformance scenarios (1-16) and test matrix (T001-T012)
-└── implementation/               # Runnable TypeScript + Node.js proof-of-concept
-    ├── packages/
-    │   ├── capability-model/     # Backpack vocab (2026-12-01), UN/CEFACT Rec20 unit conversion, normalization
-    │   ├── ucp-client/           # Bundled UCP schemas (d4f28a0), Ajv validator, negotiation, authority & SSRF guard
-    │   ├── matcher/              # Deterministic hard-gated matcher, identity clustering, prompt-injection sanitizer
-    │   ├── merchant-mock/        # 3 independent UCP HTTP mock servers (A, B with alt vocab, C legacy fallback)
-    │   ├── discovery-coordinator/# Multi-merchant fan-out coordinator, partial-failure handler, live revalidator
-    │   └── conformance/          # Automated schema validation, 15 conformance tests, and evaluation benchmark
-    └── deployment/local/         # Local run instructions & optional PostgreSQL/pgvector compose file
-```
+| Section | Purpose | Key Files |
+|---|---|---|
+| **Status & Brief** | Current milestones & master prompt | [`PROJECT_STATUS.md`](PROJECT_STATUS.md), [`prompt.md`](prompt.md) |
+| **Research** | Pinned official UCP sources & Phase 0 log | [`research/sources.md`](research/sources.md), [`research/research-log.md`](research/research-log.md) |
+| **Specification & Design Docs** | Problem, UCP primer, gap analysis, options, architecture, data model, protocol, threats, plan, validation, open questions, glossary | [`docs/00-executive-brief.md`](docs/00-executive-brief.md) … [`docs/12-glossary.md`](docs/12-glossary.md) |
+| **Architecture & ADR** | Mermaid diagrams & integration decision | [`ADR-001`](architecture/decisions/ADR-001-integration-strategy.md), [`system-context.mmd`](architecture/system-context.mmd), [`component-architecture.mmd`](architecture/component-architecture.mmd), [`sequence-discovery.mmd`](architecture/sequence-discovery.mmd), [`sequence-fallback.mmd`](architecture/sequence-fallback.mmd), [`sequence-partial-failure.mmd`](architecture/sequence-partial-failure.mmd), [`data-flow.mmd`](architecture/data-flow.mmd), [`deployment-topology.mmd`](architecture/deployment-topology.mmd) |
+| **Schemas (Non-Normative)** | UCP container extension + component JSON Schemas (Draft 2020-12) | [`com.example.shopping.functional_discovery.json`](schemas/com.example.shopping.functional_discovery.json), [`draft-discovery-intent.schema.json`](schemas/draft-discovery-intent.schema.json), [`draft-discovery-result.schema.json`](schemas/draft-discovery-result.schema.json), [`draft-product-capability.schema.json`](schemas/draft-product-capability.schema.json), [`draft-evidence.schema.json`](schemas/draft-evidence.schema.json) |
+| **Examples** | Validated Ducati backpack, UCP profile, search & fallback fixtures | [`discovery-request.json`](examples/discovery-request.json), [`discovery-response.json`](examples/discovery-response.json), [`fallback-response.json`](examples/fallback-response.json), [`merchant-a-product.json`](examples/merchant-a-product.json), [`merchant-b-product.json`](examples/merchant-b-product.json), [`ucp-profile-merchant-a.json`](examples/ucp-profile-merchant-a.json), [`ucp-profile-platform.json`](examples/ucp-profile-platform.json), [`ucp-catalog-search-request.json`](examples/ucp-catalog-search-request.json), [`ucp-catalog-search-response.json`](examples/ucp-catalog-search-response.json), [`backpack-reference.json`](examples/backpack-reference.json) |
+| **Tests** | Conformance scenarios & test status matrix | [`tests/conformance-scenarios.md`](tests/conformance-scenarios.md), [`tests/test-matrix.csv`](tests/test-matrix.csv) |
+| **Prototype (`implementation/`)** | Runnable 6-package TypeScript + Node.js PoC | [`implementation/README.md`](implementation/README.md), [`capability-model`](implementation/packages/capability-model/src/index.ts), [`ucp-client`](implementation/packages/ucp-client/src/index.ts), [`matcher`](implementation/packages/matcher/src/index.ts), [`merchant-mock`](implementation/packages/merchant-mock/src/index.ts), [`discovery-coordinator`](implementation/packages/discovery-coordinator/src/index.ts), [`conformance`](implementation/packages/conformance/src/conformance.test.ts) |
 
-## Key Implementation Principles
+## Key Design Invariants
 
 1. **Unknown is not false, and unknown is not a match.** Missing or generic-scope attributes never yield a confirmed functional match.
 2. **Waterproof != water-resistant != rain-resistant != water-repellent.** Controlled levels and test-standard qualifiers prevent unsafe collapses.

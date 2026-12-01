@@ -13,3 +13,4 @@ npm run demo
 ```
 
 An optional PostgreSQL + `pgvector` container definition is provided in `docker-compose.yml` for future persistent merchant-fixture storage and optional candidate retrieval experiments (never authoritative for functional equivalence).
+

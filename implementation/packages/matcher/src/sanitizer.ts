@@ -37,3 +37,4 @@ export function inspectAndSanitizeUntrustedText(raw: string): SanitizationReport
     matchedPatterns,
   };
 }
+

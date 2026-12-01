@@ -1,7 +1,47 @@
 {
-  "mode": "standard_catalog_search_fallback",
-  "extension_supported": false,
-  "functional_equivalence_claimed": false,
-  "message": "Merchant does not support the optional product discovery extension. Results are ordinary catalogue search results and have not been verified for functional equivalence.",
-  "products": []
+  "merchant": {
+    "merchant_id": "merchant-c",
+    "name": "UrbanRider Legacy Outlet (Example Merchant C)",
+    "profile_uri": "https://merchant-c.example.com/.well-known/ucp",
+    "extension_negotiated": false
+  },
+  "product": {
+    "product_id": "c-300",
+    "variant_id": "c-300-blk",
+    "title": "Urban Sport Motorcycle Backpack",
+    "brand": "UrbanRider",
+    "product_uri": "https://merchant-c.example.com/products/c-300",
+    "price": {
+      "amount": 199900,
+      "currency": "INR",
+      "observed_at": "2026-12-01T10:00:00Z"
+    },
+    "availability": {
+      "available": true,
+      "status": "in_stock"
+    }
+  },
+  "relationship": "unclassified",
+  "fallback": true,
+  "feature_assessments": [
+    {
+      "capability_id": "backpack.helmet_carry.method",
+      "importance": "required",
+      "status": "unknown",
+      "explanation": "Merchant does not support the optional functional discovery extension; standard catalog fallback cannot verify capability.",
+      "evidence_ids": []
+    }
+  ],
+  "unmet_requirements": [],
+  "unknown_requirements": [
+    "backpack.helmet_carry.method"
+  ],
+  "conflicted_requirements": [],
+  "evidence": [],
+  "freshness": {
+    "observed_at": "2026-12-01T10:00:00Z",
+    "stale": false,
+    "revalidate_via": "dev.ucp.shopping.catalog.lookup"
+  },
+  "observed_at": "2026-12-01T10:00:00Z"
 }

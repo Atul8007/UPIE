@@ -490,3 +490,4 @@ test("T012: Schema validator rejects invalid extension payloads and non-mirrored
   const invalidProfile = { ucp: { version: "2026-08-25", services: {} } } as unknown as UcpProfile;
   assert.equal(validator.validateBusinessProfile(invalidProfile).valid, false);
 });
+

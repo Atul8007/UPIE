@@ -673,3 +673,4 @@ export function createDefaultMerchantFixtures(): {
 
   return { merchantA, merchantB, merchantC };
 }
+
