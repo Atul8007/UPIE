@@ -20,3 +20,4 @@ Per `Universal-Commerce-Protocol/ucp/docs/documentation/contributing.md`:
 1. Host and validate under the vendor namespace across independent merchant implementations.
 2. Demonstrate passing `ucp-schema lint`, composed `ucp-schema validate`, and multi-party conformance tests.
 3. Submit a formal Enhancement Proposal (EP) issue for Domain Tech Council (DTC) review (`Proposal` -> `Provisional` -> `Implemented`).
+

@@ -14,3 +14,4 @@ UPIE strictly separates three distinct concerns that MUST NOT be conflated:
 3. **Consent & Scope Activation:** Merchant confirms opt-in and authorized operations (`catalog.search`, `catalog.lookup`, or `catalog.feed`).
 4. **Credential Binding:** API authorization tokens (`auth.scheme`, `auth.token`) are bound per merchant and tested (`401` rejected if missing/invalid).
 5. **Profile Refresh & Consent Withdrawal:** Coordinator periodically re-verifies `profile_sha256`; invoking `revokeMerchantConsent(merchant_id)` immediately transitions future queries to `skipped_unconsented` without calling the merchant endpoint.
+

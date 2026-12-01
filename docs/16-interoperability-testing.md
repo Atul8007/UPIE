@@ -19,3 +19,4 @@ Manual summary numbers MUST NOT diverge from test runs. `npm run validate:schema
 - `tests/evaluation/benchmark-report/latest-benchmark.json`
 
 All reported latency figures (`local_loopback_latency_ms`) explicitly measure in-process loopback HTTP mock servers (`127.0.0.1`), not remote WAN merchant latency.
+

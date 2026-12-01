@@ -9,3 +9,4 @@
 | **Caching vs. Live Offers** | Discovery timestamps `observed_at` + live `POST /catalog/lookup` `revalidateOffer` (`T009`) | Separate long-lived capability cache (`catalog.feed`) from short-TTL/live price & stock checks |
 | **Privacy** | `minimizeOutboundContext` strips PII before merchant calls (`T017`) | Formal GDPR/CCPA retention policies & log redaction |
 | **Audit & Monitoring** | `audit_log[]` & `source_statuses[]` returned per query | OpenTelemetry traces, merchant error/latency dashboards, and persistent audit store |
+

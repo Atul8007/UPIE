@@ -26,3 +26,4 @@ Every `CoordinatorDiscoveryResponse` MUST include `federation_summary` and `cove
 - `rate_limited_or_circuit_open_count`: merchants skipped by rate limiter or open circuit breaker
 - `returned_results_count`: total functional + fallback offers returned
 - `coverage_completeness`: `"complete"` iff all participating merchants succeeded with extension negotiation; `"partial"` otherwise.
+

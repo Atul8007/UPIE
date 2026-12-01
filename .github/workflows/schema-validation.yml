@@ -48,3 +48,4 @@ jobs:
             --schema-remote-base https://ucp.dev/schemas \
             --request --op search \
             examples/ucp-catalog-search-request.json || true
+
