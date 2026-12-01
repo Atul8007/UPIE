@@ -111,7 +111,7 @@ export function createDefaultMerchantFixtures(): {
           {
             id: "a-100-blk",
             sku: "MG-100-BLK",
-            barcodes: [{ type: "EAN", value: "8901234560100" }],
+            barcodes: [{ type: "EAN", value: "8901234560105" }],
             title: "Matte Black / 25L",
             description: { plain: "Matte black edition" },
             price: { amount: 249900, currency: "INR" },
@@ -183,7 +183,7 @@ export function createDefaultMerchantFixtures(): {
           {
             id: "a-101-red",
             sku: "DUC-AERO-RED",
-            barcodes: [{ type: "GTIN", value: "08901234569991" }],
+            barcodes: [{ type: "GTIN", value: "08901234569993" }],
             title: "Red Touring Edition (with helmet compartment)",
             description: { plain: "Full touring variant with integrated helmet bay." },
             price: { amount: 289900, currency: "INR" },
@@ -192,7 +192,7 @@ export function createDefaultMerchantFixtures(): {
           {
             id: "a-101-lite",
             sku: "DUC-AERO-LITE",
-            barcodes: [{ type: "GTIN", value: "08901234569992" }],
+            barcodes: [{ type: "GTIN", value: "08901234569986" }],
             title: "Lite Slim Edition (no helmet compartment)",
             description: { plain: "Slim commuter edition without helmet carry." },
             price: { amount: 285000, currency: "INR" },
@@ -358,7 +358,7 @@ export function createDefaultMerchantFixtures(): {
           {
             id: "b-200-gry",
             sku: "AT-200-GRY",
-            barcodes: [{ type: "EAN", value: "8909876540200" }],
+            barcodes: [{ type: "EAN", value: "8909876540202" }],
             title: "Slate Grey / 28L",
             description: { plain: "Slate grey touring edition" },
             price: { amount: 279900, currency: "INR" },
@@ -440,7 +440,7 @@ export function createDefaultMerchantFixtures(): {
           {
             id: "b-201-blk",
             sku: "AT-DS-30",
-            barcodes: [{ type: "EAN", value: "8909876540201" }],
+            barcodes: [{ type: "EAN", value: "8909876540219" }],
             title: "Black / 30L",
             description: { plain: "30L welded waterproof pack" },
             price: { amount: 295000, currency: "INR" },
@@ -502,7 +502,7 @@ export function createDefaultMerchantFixtures(): {
             id: "b-202-blk",
             sku: "AT-MG-100",
             // Same EAN as merchant-a a-100-blk to test duplicate listing identity clustering
-            barcodes: [{ type: "EAN", value: "8901234560100" }],
+            barcodes: [{ type: "EAN", value: "8901234560105" }],
             title: "Matte Black / 25L",
             description: { plain: "Matte black edition" },
             price: { amount: 265000, currency: "INR" },

@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-01T18:31:09.041Z",
+  "schema_lint_issues": [],
+  "total_fixture_checks": 23,
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "examples/discovery-request.json vs draft-discovery-intent.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/discovery-response.json vs draft-discovery-result.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/fallback-response.json vs draft-discovery-result.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/ucp-profile-merchant-a.json vs UCP profile.json#/$defs/business_schema",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/ucp-profile-platform.json vs UCP profile.json#/$defs/platform_schema",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/ucp-catalog-search-request.json vs composed UCP search_request",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/ucp-catalog-search-response.json vs composed UCP search_response",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-a-product.json normalized_capabilities[0] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-a-product.json normalized_capabilities[1] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-a-product.json normalized_capabilities[2] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-a-product.json normalized_capabilities[3] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-a-product.json evidence[0] vs draft-evidence.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-a-product.json evidence[1] vs draft-evidence.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-a-product.json evidence[2] vs draft-evidence.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-b-product.json normalized_capabilities[0] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-b-product.json normalized_capabilities[1] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-b-product.json normalized_capabilities[2] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-b-product.json evidence[0] vs draft-evidence.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/merchant-b-product.json evidence[1] vs draft-evidence.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/backpack-reference.json capabilities[0] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/backpack-reference.json capabilities[1] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/backpack-reference.json capabilities[2] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "examples/backpack-reference.json capabilities[3] vs draft-product-capability.schema.json",
+      "valid": true,
+      "errors": []
+    }
+  ]
+}

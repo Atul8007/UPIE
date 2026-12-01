@@ -5,9 +5,14 @@ T003,semantics,unknown required feature,not labelled full match,P0,pass
 T004,semantics,explicitly absent required feature,full match rejected,P0,pass
 T005,evidence,conflicting sources,conflict surfaced,P0,pass
 T006,semantics,waterproof vs water-resistant,values remain distinct,P0,pass
-T007,federation,one merchant timeout,partial results and warning returned,P1,pass
-T008,identity,duplicate listing,identity evidence required,P1,pass
-T009,freshness,stale price,marked stale or refreshed before checkout,P0,pass
+T007,federation,one merchant timeout,partial results and federation summary returned,P1,pass
+T008,identity,duplicate listing,valid GS1 check-digit identity clustering with seller attribution,P1,pass
+T009,freshness,stale price,marked stale or refreshed via live lookup before checkout,P0,pass
 T010,security,prompt injection in product text,instructions ignored,P0,pass
-T011,security,SSRF product URL,internal network access blocked,P0,pass
+T011,security,SSRF product URL,internal network access and redirects blocked,P0,pass
 T012,schemas,invalid extension payload,schema validation rejects payload,P0,pass
+T013,schemas,static UCP schema lint,all schemas pass ref and annotation lint checks,P0,pass
+T014,identity,invalid GS1 check digit or shared SKU,invalid barcodes flagged and SKU never clustered,P0,pass
+T015,evidence,revoked or low-tier evidence,seller claims fail certified-tier queries and revoked evidence treated as unknown,P0,pass
+T016,security,merchant API auth + rate limit + circuit breaker + consent revocation,401 handled and throttled/revoked merchants excluded cleanly,P0,pass
+T017,privacy,outbound buyer context minimization,PII stripped from merchant catalog requests,P0,pass

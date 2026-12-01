@@ -5,7 +5,7 @@ import type {
 } from "./types.ts";
 
 export const BACKPACK_VOCAB_VERSION = "2026-12-01";
-export const BACKPACK_VOCAB_ID = `com.example.vocab.backpack@${BACKPACK_VOCAB_VERSION}`;
+export const BACKPACK_VOCAB_ID = `io.github.atul8007.vocab.backpack@${BACKPACK_VOCAB_VERSION}`;
 
 export interface CapabilityDefinition {
   capability_id: string;

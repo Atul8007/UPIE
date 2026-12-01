@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/schemas/draft-discovery-intent.schema.json",
+  "$id": "https://atul8007.github.io/UPIE/schemas/draft-discovery-intent.schema.json",
   "title": "Draft Functional Discovery Intent",
-  "description": "NON-NORMATIVE research schema. Not an official UCP schema. Expresses requirement-relative functional discovery intent.",
+  "description": "NON-NORMATIVE research schema. Expresses requirement-relative functional discovery intent.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -55,6 +55,12 @@
     "brand_denylist": {
       "type": "array",
       "items": { "type": "string" }
+    },
+    "min_evidence_tier": {
+      "type": "string",
+      "enum": ["any", "merchant_listing", "manufacturer_document", "independent_or_certified"],
+      "default": "any",
+      "description": "Minimum evidence tier required for mandatory capabilities to count as verified matches."
     },
     "budget": {
       "type": "object",

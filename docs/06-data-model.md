@@ -2,7 +2,7 @@
 
 ## Design goals
 
-- Category-specific, extensible capability definitions (`com.example.vocab.backpack@2026-12-01`).
+- Category-specific, extensible capability definitions (`io.github.atul8007.vocab.backpack@2026-12-01`).
 - Typed values aligned with UCP `common/types/measure.json` & `unit.json` (UN/CEFACT Rec20 units + integer `scale`) and `common/types/price.json` (`amount` minor units + ISO 4217 `currency`).
 - Preserve original merchant terms and values (`source_value`).
 - Distinguish `asserted`, `explicitly_absent`, `unknown`, `not_applicable`, `not_provided`, and `conflicted`.
@@ -49,7 +49,7 @@
 - `feature_assessments[]`, `unmet_requirements[]`, `unknown_requirements[]`, `conflicted_requirements[]`
 - `evidence[]`, `match_score`, `score_method`, `freshness`, `observed_at`
 
-## Initial backpack capability vocabulary (`com.example.vocab.backpack@2026-12-01`)
+## Initial backpack capability vocabulary (`io.github.atul8007.vocab.backpack@2026-12-01`)
 
 Implemented in `implementation/packages/capability-model/src/vocabulary.ts`:
 - `backpack.helmet_carry.method` (`integrated_compartment`, `external_holder`, `external_net`, `compatible_accessory`, `none`)

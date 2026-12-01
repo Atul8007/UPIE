@@ -5,6 +5,10 @@ import { UcpSchemaValidator } from "@upie/ucp-client";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXAMPLES_DIR = path.resolve(__dirname, "../../../../examples");
+const REPORT_PATH = path.resolve(
+  __dirname,
+  "../../../../tests/evaluation/benchmark-report/latest-validation.json"
+);
 
 function readJson(filename: string): unknown {
   return JSON.parse(fs.readFileSync(path.join(EXAMPLES_DIR, filename), "utf8"));
@@ -12,12 +16,21 @@ function readJson(filename: string): unknown {
 
 const validator = new UcpSchemaValidator();
 
+// 1. Static UCP linter checks on schemas/
+const lintIssues = validator.lintRepositorySchemas();
+for (const issue of lintIssues) {
+  console.error(
+    `${issue.severity.toUpperCase()} [${issue.code}] ${issue.file}#${issue.path}: ${issue.message}`
+  );
+}
+
+// 2. Schema & fixture validation checks
 const checks: Array<{ name: string; run: () => { valid: boolean; errors: string[] } }> = [
   {
     name: "examples/discovery-request.json vs draft-discovery-intent.schema.json",
     run: () =>
       validator.validateByRef(
-        "https://example.com/schemas/draft-discovery-intent.schema.json",
+        "https://atul8007.github.io/UPIE/schemas/draft-discovery-intent.schema.json",
         readJson("discovery-request.json")
       ),
   },
@@ -25,7 +38,7 @@ const checks: Array<{ name: string; run: () => { valid: boolean; errors: string[
     name: "examples/discovery-response.json vs draft-discovery-result.schema.json",
     run: () =>
       validator.validateByRef(
-        "https://example.com/schemas/draft-discovery-result.schema.json",
+        "https://atul8007.github.io/UPIE/schemas/draft-discovery-result.schema.json",
         readJson("discovery-response.json")
       ),
   },
@@ -33,7 +46,7 @@ const checks: Array<{ name: string; run: () => { valid: boolean; errors: string[
     name: "examples/fallback-response.json vs draft-discovery-result.schema.json",
     run: () =>
       validator.validateByRef(
-        "https://example.com/schemas/draft-discovery-result.schema.json",
+        "https://atul8007.github.io/UPIE/schemas/draft-discovery-result.schema.json",
         readJson("fallback-response.json")
       ),
   },
@@ -63,7 +76,6 @@ const checks: Array<{ name: string; run: () => { valid: boolean; errors: string[
   },
 ];
 
-// Also validate individual capability assertions and evidence objects in merchant-a-product.json and merchant-b-product.json
 for (const file of ["merchant-a-product.json", "merchant-b-product.json"]) {
   const doc = readJson(file) as {
     normalized_capabilities: unknown[];
@@ -74,7 +86,7 @@ for (const file of ["merchant-a-product.json", "merchant-b-product.json"]) {
       name: `examples/${file} normalized_capabilities[${idx}] vs draft-product-capability.schema.json`,
       run: () =>
         validator.validateByRef(
-          "https://example.com/schemas/draft-product-capability.schema.json",
+          "https://atul8007.github.io/UPIE/schemas/draft-product-capability.schema.json",
           cap
         ),
     });
@@ -84,26 +96,61 @@ for (const file of ["merchant-a-product.json", "merchant-b-product.json"]) {
       name: `examples/${file} evidence[${idx}] vs draft-evidence.schema.json`,
       run: () =>
         validator.validateByRef(
-          "https://example.com/schemas/draft-evidence.schema.json",
+          "https://atul8007.github.io/UPIE/schemas/draft-evidence.schema.json",
           ev
         ),
     });
   });
 }
 
-let failures = 0;
+const refDoc = readJson("backpack-reference.json") as { capabilities: unknown[] };
+refDoc.capabilities.forEach((cap, idx) => {
+  checks.push({
+    name: `examples/backpack-reference.json capabilities[${idx}] vs draft-product-capability.schema.json`,
+    run: () =>
+      validator.validateByRef(
+        "https://atul8007.github.io/UPIE/schemas/draft-product-capability.schema.json",
+        cap
+      ),
+  });
+});
+
+let passed = 0;
+let failed = 0;
+const results: Array<{ name: string; valid: boolean; errors: string[] }> = [];
+
 for (const check of checks) {
   const res = check.run();
+  results.push({ name: check.name, valid: res.valid, errors: res.errors });
   if (res.valid) {
+    passed++;
     console.log(`PASS: ${check.name}`);
   } else {
-    failures++;
+    failed++;
     console.error(`FAIL: ${check.name}\n  ${res.errors.join("\n  ")}`);
   }
 }
 
-if (failures > 0) {
+fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
+fs.writeFileSync(
+  REPORT_PATH,
+  JSON.stringify(
+    {
+      generated_at: new Date().toISOString(),
+      schema_lint_issues: lintIssues,
+      total_fixture_checks: checks.length,
+      passed,
+      failed,
+      checks: results,
+    },
+    null,
+    2
+  ) + "\n"
+);
+
+if (lintIssues.length > 0 || failed > 0) {
   process.exit(1);
 }
-console.log(`\nAll ${checks.length} schema & fixture validation checks passed.`);
-
+console.log(
+  `\nAll ${checks.length} schema/fixture checks and static UCP lint passed. Report written to ${path.relative(process.cwd(), REPORT_PATH)}`
+);

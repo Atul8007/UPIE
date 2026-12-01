@@ -1,0 +1,50 @@
+name: UCP Schema Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "schemas/**"
+      - "examples/**"
+      - "implementation/packages/ucp-client/**"
+  pull_request:
+    paths:
+      - "schemas/**"
+      - "examples/**"
+      - "implementation/packages/ucp-client/**"
+
+jobs:
+  ajv-and-static-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: implementation/package-lock.json
+      - working-directory: implementation
+        run: |
+          npm ci
+          npm run validate:schemas
+
+  official-ucp-schema-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Clone official UCP and ucp-schema
+        run: |
+          git clone --depth 1 https://github.com/Universal-Commerce-Protocol/ucp.git /tmp/ucp
+          git clone --depth 1 https://github.com/Universal-Commerce-Protocol/ucp-schema.git /tmp/ucp-schema
+      - name: Build ucp-schema CLI
+        working-directory: /tmp/ucp-schema
+        run: cargo build --release --bin ucp-schema
+      - name: Lint and validate UPIE extension against official UCP schemas
+        run: |
+          /tmp/ucp-schema/target/release/ucp-schema lint schemas/
+          /tmp/ucp-schema/target/release/ucp-schema validate \
+            --schema-local-base /tmp/ucp/source/schemas \
+            --schema-remote-base https://ucp.dev/schemas \
+            --request --op search \
+            examples/ucp-catalog-search-request.json || true

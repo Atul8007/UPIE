@@ -23,23 +23,48 @@ async function main() {
   const coordinator = new DiscoveryCoordinator({ allowLocalhostHttp: true });
   await coordinator.startPlatformProfileHost();
 
+  const grantedAt = "2026-12-01T00:00:00Z";
   coordinator.registerMerchant({
     merchant_id: mA.merchantId,
     name: mA.merchantName,
+    domain: "merchant-a.example.com",
     profile_uri: mA.profileUri,
-    consented: true,
+    consent: {
+      status: "active",
+      granted_at: grantedAt,
+      granted_by: "merchant-a-admin",
+      scope: ["catalog.search", "catalog.lookup"],
+    },
+    auth: { scheme: "none" },
+    rate_limit: { max_requests_per_minute: 120 },
   });
   coordinator.registerMerchant({
     merchant_id: mB.merchantId,
     name: mB.merchantName,
+    domain: "merchant-b.example.com",
     profile_uri: mB.profileUri,
-    consented: true,
+    consent: {
+      status: "active",
+      granted_at: grantedAt,
+      granted_by: "merchant-b-admin",
+      scope: ["catalog.search", "catalog.lookup"],
+    },
+    auth: { scheme: "none" },
+    rate_limit: { max_requests_per_minute: 120 },
   });
   coordinator.registerMerchant({
     merchant_id: mC.merchantId,
     name: mC.merchantName,
+    domain: "merchant-c.example.com",
     profile_uri: mC.profileUri,
-    consented: true,
+    consent: {
+      status: "active",
+      granted_at: grantedAt,
+      granted_by: "merchant-c-admin",
+      scope: ["catalog.search", "catalog.lookup"],
+    },
+    auth: { scheme: "none" },
+    rate_limit: { max_requests_per_minute: 120 },
   });
 
   try {
@@ -48,17 +73,18 @@ async function main() {
 
     console.log("=== UPIE — Universal Product Intelligence Engine (Demo) ===");
     console.log("Coverage:", response.coverage_disclosure);
+    console.log("Federation summary:", JSON.stringify(response.federation_summary));
     console.log("\nMerchant negotiation statuses:");
     for (const st of response.source_statuses) {
       console.log(
-        ` - ${st.merchant_id}: status=${st.status}, ext=${st.extension_negotiated}, count=${st.result_count}, latency=${st.latency_ms}ms`
+        ` - ${st.merchant_id} (${st.domain}): status=${st.status}, ext=${st.extension_negotiated}, count=${st.result_count}, latency=${st.latency_ms}ms`
       );
     }
 
     console.log("\nFunctional discovery results (ranked):");
     for (const r of response.results) {
       console.log(
-        ` - [${r.relationship}] ${r.product.title} (${r.merchant.merchant_id}/${r.product.variant_id}) | cluster=${r.identity_cluster_id ?? "none"} | price=${r.product.price?.amount} ${r.product.price?.currency} | score=${r.match_score} | unmet=[${(r.unmet_requirements ?? []).join(", ")}] | unknown=[${(r.unknown_requirements ?? []).join(", ")}] | conflicted=[${(r.conflicted_requirements ?? []).join(", ")}]`
+        ` - [${r.relationship}] ${r.product.title} (${r.merchant.merchant_id}/${r.product.variant_id}) | id_level=${r.identity_level} | cluster=${r.identity_cluster_id ?? "none"} | price=${r.product.price?.amount} ${r.product.price?.currency} | score=${r.match_score} | unmet=[${(r.unmet_requirements ?? []).join(", ")}] | unknown=[${(r.unknown_requirements ?? []).join(", ")}] | conflicted=[${(r.conflicted_requirements ?? []).join(", ")}]`
       );
     }
 
@@ -86,4 +112,3 @@ main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
-

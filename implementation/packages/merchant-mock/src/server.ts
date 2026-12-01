@@ -1,6 +1,12 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
-import type { UcpProduct } from "@upie/capability-model";
+import {
+  BACKPACK_VOCAB_ID,
+  EXTENSION_NAMESPACE,
+  EXTENSION_SCHEMA_URL,
+  EXTENSION_VERSION,
+  type UcpProduct,
+} from "@upie/capability-model";
 import {
   computeCapabilityIntersection,
   safeFetchJson,
@@ -11,6 +17,7 @@ import type { MockMerchantFixture } from "./fixtures.ts";
 export interface MockMerchantControlOptions {
   delayMs?: number;
   forceStatus?: number;
+  requiredAuthToken?: string;
 }
 
 export interface RunningMockMerchant {
@@ -25,8 +32,8 @@ export interface RunningMockMerchant {
 }
 
 const UCP_VERSION = "2026-08-25";
-const EXT_NAME = "com.example.shopping.functional_discovery";
-const EXT_VERSION = "2026-12-01";
+const EXT_NAME = EXTENSION_NAMESPACE;
+const EXT_VERSION = EXTENSION_VERSION;
 
 function buildBusinessProfile(
   baseUrl: string,
@@ -57,10 +64,10 @@ function buildBusinessProfile(
           "dev.ucp.shopping.catalog.search",
           "dev.ucp.shopping.catalog.lookup",
         ],
-        spec: "https://example.com/specs/functional-discovery",
-        schema: `https://example.com/schemas/${EXT_NAME}.json`,
+        spec: "https://atul8007.github.io/UPIE/docs/07-protocol-design",
+        schema: EXTENSION_SCHEMA_URL,
         config: {
-          supported_vocabularies: ["com.example.vocab.backpack@2026-12-01"],
+          supported_vocabularies: [BACKPACK_VOCAB_ID],
           supports_intent_evaluation: true,
         },
       },
@@ -181,6 +188,17 @@ export async function startMockMerchantServer(
     if (req.method !== "POST") {
       sendJson(res, 405, { code: "method_not_allowed" });
       return;
+    }
+
+    if (fault.requiredAuthToken) {
+      const authHeader = req.headers.authorization;
+      if (authHeader !== `Bearer ${fault.requiredAuthToken}`) {
+        sendJson(res, 401, {
+          code: "unauthorized",
+          content: "Missing or invalid merchant API authorization token",
+        });
+        return;
+      }
     }
 
     const platformProfileUri = parseUcpAgentHeader(req.headers["ucp-agent"]);

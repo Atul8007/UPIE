@@ -137,6 +137,31 @@ export async function validateSafeUrl(
   return parsed;
 }
 
+const CONTEXT_ALLOWED_KEYS = new Set([
+  "address_country",
+  "address_region",
+  "language",
+  "currency",
+  "intent",
+]);
+
+/**
+ * Minimizes buyer context before forwarding to external merchants, stripping
+ * unexpected or personally identifying fields.
+ */
+export function minimizeOutboundContext(
+  context: Record<string, unknown> | undefined
+): Record<string, unknown> | undefined {
+  if (!context) return undefined;
+  const minimized: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(context)) {
+    if (CONTEXT_ALLOWED_KEYS.has(k) && v !== undefined && v !== null) {
+      minimized[k] = v;
+    }
+  }
+  return minimized;
+}
+
 /**
  * Fetches JSON with UCP profile/schema safety controls:
  * - SSRF / RFC 6890 check

@@ -11,7 +11,7 @@
     "title": "Motorcycle backpack with helmet holder",
     "brand": "MotoGear",
     "barcodes": [
-      { "type": "EAN", "value": "8901234560100" }
+      { "type": "EAN", "value": "8901234560105" }
     ],
     "product_uri": "https://merchant-a.example.com/products/a-100",
     "price": {

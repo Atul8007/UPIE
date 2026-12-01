@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-01T18:31:13.290Z",
+  "environment": "local_loopback_127.0.0.1_node_v26",
+  "note": "Loopback latency measures local in-process coordinator + 3 HTTP mock servers only; remote WAN merchant latency is not represented here.",
+  "independent_dataset_evaluation": {
+    "dataset_id": "backpacks-eval-v1",
+    "total_cases": 30,
+    "relationship_exact_accuracy": 1,
+    "mandatory_precision": 1,
+    "mandatory_recall": 1,
+    "false_positive_equivalence_rate": 0,
+    "mismatches": []
+  },
+  "mock_federation_check": {
+    "federation_summary": {
+      "participating_merchants_count": 3,
+      "queried_count": 3,
+      "succeeded_extension_count": 2,
+      "fallback_count": 1,
+      "timed_out_count": 0,
+      "failed_or_rejected_count": 0,
+      "skipped_unconsented_or_revoked_count": 0,
+      "rate_limited_or_circuit_open_count": 0,
+      "returned_results_count": 10,
+      "coverage_completeness": "partial"
+    },
+    "local_loopback_latency_ms": {
+      "p50": 6.63,
+      "p95": 8.97
+    }
+  }
+}

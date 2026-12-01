@@ -27,17 +27,17 @@
           "schema": "https://ucp.dev/2026-08-25/schemas/shopping/catalog_lookup.json"
         }
       ],
-      "com.example.shopping.functional_discovery": [
+      "io.github.atul8007.shopping.functional_discovery": [
         {
           "version": "2026-12-01",
           "extends": [
             "dev.ucp.shopping.catalog.search",
             "dev.ucp.shopping.catalog.lookup"
           ],
-          "spec": "https://example.com/specs/functional-discovery",
-          "schema": "https://example.com/schemas/com.example.shopping.functional_discovery.json",
+          "spec": "https://atul8007.github.io/UPIE/docs/07-protocol-design",
+          "schema": "https://atul8007.github.io/UPIE/schemas/io.github.atul8007.shopping.functional_discovery.json",
           "config": {
-            "supported_vocabularies": ["com.example.vocab.backpack@2026-12-01"],
+            "supported_vocabularies": ["io.github.atul8007.vocab.backpack@2026-12-01"],
             "supports_intent_evaluation": true
           }
         }

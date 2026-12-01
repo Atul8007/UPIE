@@ -7,6 +7,8 @@ import {
   type DiscoveryIntent,
   type DiscoveryResult,
   type EvidenceRecord,
+  type EvidenceSourceType,
+  type EvidenceTierFilter,
   type FeatureAssessment,
   type RelationshipType,
   type Requirement,
@@ -14,6 +16,31 @@ import {
   type UcpVariant,
 } from "@upie/capability-model";
 import { inspectAndSanitizeUntrustedText } from "./sanitizer.ts";
+
+const EVIDENCE_SOURCE_RANK: Record<EvidenceSourceType, number> = {
+  certification: 4,
+  independent_test: 4,
+  manufacturer_document: 3,
+  merchant_listing: 2,
+  seller_claim: 2,
+  customer_report: 1,
+  visual_inference: 1,
+  model_extraction: 1,
+  other: 1,
+};
+
+function requiredTierRank(tier: EvidenceTierFilter | undefined): number {
+  switch (tier) {
+    case "independent_or_certified":
+      return 4;
+    case "manufacturer_document":
+      return 3;
+    case "merchant_listing":
+      return 2;
+    default:
+      return 0;
+  }
+}
 
 export interface MatchCandidateInput {
   merchant_id: string;
@@ -191,9 +218,19 @@ function resolveEffectiveAssertions(
       .map((id) => evidenceMap.get(id))
       .filter((e): e is EvidenceRecord => Boolean(e));
 
-    const hasDisputed = linkedEvidence.some((e) => e.status === "disputed");
+    const hasDisputed = linkedEvidence.some(
+      (e) => e.status === "disputed" || e.dispute_status === "open"
+    );
+    const allRevokedOrExpired =
+      linkedEvidence.length > 0 &&
+      linkedEvidence.every(
+        (e) => e.revoked === true || e.status === "revoked" || e.status === "expired"
+      );
+    const activeEvidence = linkedEvidence.filter(
+      (e) => e.revoked !== true && e.status !== "revoked" && e.status !== "expired"
+    );
     const distinctClaims = new Set(
-      linkedEvidence
+      activeEvidence
         .map((e) => e.claim_value)
         .filter((v) => v !== undefined)
         .map((v) => JSON.stringify(v))
@@ -203,6 +240,18 @@ function resolveEffectiveAssertions(
       assertionMap.set(a.capability_id, {
         ...a,
         state: "conflicted",
+      });
+      return;
+    }
+
+    if (allRevokedOrExpired) {
+      scopeWarnings.set(
+        a.capability_id,
+        "All linked evidence records are expired or revoked; treating capability as unknown."
+      );
+      assertionMap.set(a.capability_id, {
+        ...a,
+        state: "unknown",
       });
       return;
     }
@@ -400,17 +449,32 @@ export function evaluateCandidate(
         evIds = assertion.evidence_ids ?? [];
       } else {
         // state === "asserted"
-        const cmp = compareRequirementValue(req, assertion);
-        if (importance === "excluded") {
-          status = cmp.matched ? "no_match" : "match";
-          explanation = cmp.matched
-            ? `Excluded condition matched (${cmp.explanation}).`
-            : `Excluded condition not present (${cmp.explanation}).`;
-        } else {
-          status = cmp.matched ? "match" : "no_match";
-          explanation = cmp.explanation;
-        }
         evIds = assertion.evidence_ids ?? assertion.evidence?.map((e) => e.evidence_id) ?? [];
+        const minRank = requiredTierRank(intent.min_evidence_tier);
+        const linkedEv = evIds
+          .map((id) => evidenceMap.get(id))
+          .filter((e): e is EvidenceRecord => Boolean(e))
+          .filter((e) => e.revoked !== true && e.status !== "revoked" && e.status !== "expired");
+        const bestRank = linkedEv.reduce(
+          (max, ev) => Math.max(max, EVIDENCE_SOURCE_RANK[ev.source_type] ?? 0),
+          0
+        );
+
+        if (minRank > 0 && bestRank < minRank) {
+          status = "unknown";
+          explanation = `Asserted value lacks required evidence tier (${intent.min_evidence_tier}; best available rank=${bestRank}).`;
+        } else {
+          const cmp = compareRequirementValue(req, assertion);
+          if (importance === "excluded") {
+            status = cmp.matched ? "no_match" : "match";
+            explanation = cmp.matched
+              ? `Excluded condition matched (${cmp.explanation}).`
+              : `Excluded condition not present (${cmp.explanation}).`;
+          } else {
+            status = cmp.matched ? "match" : "no_match";
+            explanation = cmp.explanation;
+          }
+        }
       }
 
       for (const id of evIds) referencedEvidenceIds.add(id);
@@ -424,9 +488,16 @@ export function evaluateCandidate(
       });
 
       if (importance === "required" || importance === "excluded") {
-        if (status === "no_match") unmetRequirements.push(req.capability_id);
-        else if (status === "unknown") unknownRequirements.push(req.capability_id);
-        else if (status === "conflicted") conflictedRequirements.push(req.capability_id);
+        if (
+          status === "no_match" ||
+          (importance === "required" && status === "not_applicable")
+        ) {
+          unmetRequirements.push(req.capability_id);
+        } else if (status === "unknown") {
+          unknownRequirements.push(req.capability_id);
+        } else if (status === "conflicted") {
+          conflictedRequirements.push(req.capability_id);
+        }
       }
     }
   };
@@ -529,6 +600,7 @@ export function evaluateCandidate(
     product: {
       product_id: candidate.product.id,
       variant_id: candidate.variant.id,
+      sku: candidate.variant.sku,
       title: titleAudit.sanitized,
       brand: candidate.brand ?? (candidate.product.metadata?.brand as string | undefined),
       barcodes: candidate.variant.barcodes,
@@ -548,7 +620,8 @@ export function evaluateCandidate(
     conflicted_requirements: conflictedRequirements,
     evidence: evidenceList,
     match_score: score,
-    score_method: "deterministic_hard_gate_plus_preferred_ratio_v1",
+    score_method: "deterministic_hard_gate_plus_preferred_ratio",
+    score_version: "1.0.0",
     freshness: {
       observed_at: candidate.observed_at,
       stale: candidate.stale ?? false,

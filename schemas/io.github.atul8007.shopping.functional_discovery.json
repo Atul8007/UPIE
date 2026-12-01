@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/schemas/com.example.shopping.functional_discovery.json",
-  "name": "com.example.shopping.functional_discovery",
+  "$id": "https://atul8007.github.io/UPIE/schemas/io.github.atul8007.shopping.functional_discovery.json",
+  "name": "io.github.atul8007.shopping.functional_discovery",
   "version": "2026-12-01",
-  "title": "Functional Product Discovery Extension (Non-Normative Draft)",
-  "description": "NON-NORMATIVE vendor extension demonstrating UCP container-capability composition over dev.ucp.shopping.catalog.search and dev.ucp.shopping.catalog.lookup. Never claim dev.ucp.* ownership.",
+  "title": "UPIE Functional Product Discovery Extension (Non-Normative Draft)",
+  "description": "NON-NORMATIVE vendor extension demonstrating UCP container-capability composition over dev.ucp.shopping.catalog.search and dev.ucp.shopping.catalog.lookup. Controlled reverse-domain namespace tied to atul8007.github.io (migrate to dedicated registrable domain before production). Never claim dev.ucp.* ownership.",
   "requires": {
     "protocol": { "min": "2026-08-25" },
     "capabilities": {
@@ -59,7 +59,8 @@
         "unknown_requirements": { "type": "array", "items": { "type": "string" } },
         "conflicted_requirements": { "type": "array", "items": { "type": "string" } },
         "match_score": { "type": "number", "minimum": 0, "maximum": 1 },
-        "score_method": { "type": "string" }
+        "score_method": { "type": "string" },
+        "score_version": { "type": "string" }
       }
     },
     "product_extension_fields": {
@@ -235,7 +236,7 @@
         "get_product_response": { "$ref": "#/$defs/functional_get_product_response" }
       }
     },
-    "com.example.shopping.functional_discovery": {
+    "io.github.atul8007.shopping.functional_discovery": {
       "platform_schema": {
         "allOf": [
           { "$ref": "https://ucp.dev/schemas/capability.json#/$defs/platform_schema" },
@@ -276,4 +277,3 @@
     }
   }
 }
-

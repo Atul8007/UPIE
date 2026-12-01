@@ -5,7 +5,7 @@ This document evaluates five architectural options against the verified UCP `d4f
 ## Options Evaluated
 
 ### Option A — Merchant-local `catalog.search` / `catalog.lookup` Extension Only
-Extend `dev.ucp.shopping.catalog.search` and `dev.ucp.shopping.catalog.lookup` using a vendor namespace (`com.example.shopping.functional_discovery`) via UCP container composition (`$defs["dev.ucp.shopping.catalog.search"].$defs.{search_request, search_response}`).
+Extend `dev.ucp.shopping.catalog.search` and `dev.ucp.shopping.catalog.lookup` using a controlled vendor namespace (`io.github.atul8007.shopping.functional_discovery`) via UCP container composition (`$defs["dev.ucp.shopping.catalog.search"].$defs.{search_request, search_response}`).
 - **Strengths:** Uses native UCP discovery (`/.well-known/ucp`), authority binding, capability negotiation, and `allOf` composition; zero new service/transport definitions; backward-compatible fallback when unnegotiated.
 - **Weaknesses:** Strictly single-merchant. Does not solve merchant discovery, cross-merchant fan-out, deduplication, or heterogeneous attribute normalization for merchants that do not adopt the extension.
 
@@ -21,8 +21,8 @@ Each AI shopping agent independently discovers merchants, negotiates capabilitie
 
 ### Option D — Staged Hybrid (Recommended)
 Combine three cleanly separated layers:
-1. **Shared Capability & Evidence Data Model** (`com.example.vocab.backpack`, reusing UCP `Measure`/UN/CEFACT Rec20, `Price`, and `barcodes[]`).
-2. **Merchant-Side Multi-Parent UCP Extension** (`com.example.shopping.functional_discovery` extending `dev.ucp.shopping.catalog.search` and `dev.ucp.shopping.catalog.lookup`) for merchants that can expose structured capabilities and/or evaluate structured `functional_intent` natively.
+1. **Shared Capability & Evidence Data Model** (`io.github.atul8007.vocab.backpack`, reusing UCP `Measure`/UN/CEFACT Rec20, `Price`, and `barcodes[]`).
+2. **Merchant-Side Multi-Parent UCP Extension** (`io.github.atul8007.shopping.functional_discovery` extending `dev.ucp.shopping.catalog.search` and `dev.ucp.shopping.catalog.lookup`) for merchants that can expose structured capabilities and/or evaluate structured `functional_intent` natively.
 3. **Permissioned Cross-Merchant Discovery Coordinator** (operable by a platform or an authorized discovery provider) that:
    - Discovers registered participating merchants via `/.well-known/ucp`
    - Enforces authority binding and negotiates capabilities
@@ -49,7 +49,7 @@ Use unmodified `dev.ucp.shopping.catalog.search` and map `product.categories`, `
 ## Decision
 
 Adopt **Option D (Staged Hybrid)** as the project architecture, starting with:
-1. A non-normative vendor extension (`com.example.shopping.functional_discovery`) built strictly on UCP's container extension pattern (`catalog.search` + `catalog.lookup`), and
+1. A non-normative vendor extension (`io.github.atul8007.shopping.functional_discovery`) built strictly on UCP's container extension pattern (`catalog.search` + `catalog.lookup`), and
 2. A modular Discovery Coordinator that executes real UCP discovery (`/.well-known/ucp`), authority binding, capability negotiation, standard-search fallback, normalization, evidence-preserving deterministic matching, and partial-failure reporting across three independent mock merchants.
 
 See [`architecture/decisions/ADR-001-integration-strategy.md`](../architecture/decisions/ADR-001-integration-strategy.md) for the formal record.

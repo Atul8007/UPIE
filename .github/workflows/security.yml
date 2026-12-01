@@ -1,0 +1,24 @@
+name: Security & Conformance Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  security-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: implementation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: implementation/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: node --test --test-name-pattern="T010|T011|T014|T015|T016|Scenario 14" packages/conformance/src/conformance.test.ts

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/schemas/draft-evidence.schema.json",
+  "$id": "https://atul8007.github.io/UPIE/schemas/draft-evidence.schema.json",
   "title": "Draft Product Evidence",
-  "description": "NON-NORMATIVE research schema. Not an official UCP schema. Captures provenance, verification status, freshness, and scope for a product capability claim.",
+  "description": "NON-NORMATIVE research schema. Captures provenance, verifier identity, document integrity, test conditions, expiration/revocation, and dispute status.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -23,9 +23,9 @@
     "source_type": {
       "type": "string",
       "enum": [
-        "manufacturer_document",
         "certification",
         "independent_test",
+        "manufacturer_document",
         "merchant_listing",
         "seller_claim",
         "customer_report",
@@ -34,18 +34,55 @@
         "other"
       ]
     },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "lab_certificate",
+        "manufacturer_datasheet",
+        "user_manual",
+        "merchant_catalog_entry",
+        "marketplace_listing",
+        "user_review",
+        "model_output",
+        "other"
+      ]
+    },
     "source_uri": {
       "type": "string",
       "format": "uri",
       "description": "HTTPS URI or controlled source identifier. Must be validated for SSRF before any fetch."
     },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256-[a-f0-9]{64}$",
+      "description": "Optional SHA-256 digest of the referenced evidence artifact."
+    },
     "publisher": {
+      "type": "string"
+    },
+    "verifier_id": {
+      "type": "string",
+      "description": "Identifier of the party or lab that verified the claim."
+    },
+    "verifier_name": {
       "type": "string"
     },
     "claim_value": {
       "description": "Raw or quoted claim value from this specific evidence source, preserved for conflict inspection."
     },
+    "test_standard": {
+      "type": "string",
+      "description": "Referenced technical standard (e.g. 'IEC 60529 IPX6')."
+    },
+    "test_conditions": {
+      "type": "string",
+      "description": "Environmental or measurement conditions under which the claim holds."
+    },
     "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verified_at": {
       "type": "string",
       "format": "date-time"
     },
@@ -63,8 +100,26 @@
         "source_attributed",
         "independently_verified",
         "expired",
-        "disputed"
+        "disputed",
+        "revoked"
       ]
+    },
+    "revoked": {
+      "type": "boolean",
+      "default": false
+    },
+    "revocation_reason": {
+      "type": "string"
+    },
+    "dispute_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "open",
+        "resolved_confirmed",
+        "resolved_rejected"
+      ],
+      "default": "none"
     },
     "scope": {
       "type": "string",

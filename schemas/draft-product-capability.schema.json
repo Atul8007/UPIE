@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/schemas/draft-product-capability.schema.json",
+  "$id": "https://atul8007.github.io/UPIE/schemas/draft-product-capability.schema.json",
   "title": "Draft Product Capability Assertion",
-  "description": "NON-NORMATIVE research schema. Not an official UCP schema. Represents a typed, state-explicit capability claim aligned with UCP UN/CEFACT Rec20 Measure conventions.",
+  "description": "NON-NORMATIVE research schema. Represents a typed, state-explicit capability claim aligned with UCP UN/CEFACT Rec20 Measure conventions.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,7 +21,7 @@
       "description": "Vocabulary-scoped stable capability identifier (e.g. backpack.helmet_carry.method)."
     },
     "value": {
-      "description": "Typed capability value (boolean, number, string, or array); interpret according to capability definition."
+      "description": "Typed capability value (boolean, number, string, or array). Required (or `measure`) when state='asserted'; omitted when state is unknown/not_provided/not_applicable."
     },
     "measure": {
       "type": "object",
@@ -49,7 +49,8 @@
         "not_applicable",
         "not_provided",
         "conflicted"
-      ]
+      ],
+      "description": "asserted=source claims a value; explicitly_absent=source confirms absent; unknown=evidence inspected/inconclusive; not_provided=no assertion supplied; not_applicable=does not apply to category; conflicted=sources disagree."
     },
     "source_value": {
       "type": "string",
@@ -69,5 +70,35 @@
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "state": { "const": "asserted" } },
+        "required": ["state"]
+      },
+      "then": {
+        "anyOf": [
+          { "required": ["value"] },
+          { "required": ["measure"] }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": { "enum": ["unknown", "not_provided", "not_applicable"] }
+        },
+        "required": ["state"]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            { "required": ["value"] },
+            { "required": ["measure"] }
+          ]
+        }
+      }
+    }
+  ]
 }

@@ -4,7 +4,7 @@
 
 - UCP remains the commerce interoperability protocol (`dev.ucp.shopping.catalog.search` & `catalog.lookup`).
 - Merchant catalogues remain authoritative for merchant listings, prices, and availability.
-- Product capability vocabulary is category-scoped, versioned, and extensible (`com.example.vocab.backpack@2026-12-01`).
+- Product capability vocabulary is category-scoped, versioned, and extensible (`io.github.atul8007.vocab.backpack@2026-12-01`).
 - Cross-merchant aggregation is explicit and permissioned (`consented: true`), never masquerading as a universal web index.
 - Matching is a replaceable implementation concern; the protocol standardizes semantics, states, evidence, and result contracts.
 - Uncertainty (`unknown`) and disagreement (`conflicted`) travel explicitly with product claims.

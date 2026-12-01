@@ -7,20 +7,28 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  EXTENSION_NAMESPACE,
   normalizeMerchantAttributes,
   type DiscoveryIntent,
 } from "@upie/capability-model";
-import { DiscoveryCoordinator } from "@upie/discovery-coordinator";
 import {
+  DiscoveryCoordinator,
+  type RegisteredMerchant,
+} from "@upie/discovery-coordinator";
+import {
+  assignIdentityClusters,
   evaluateCandidate,
   inspectAndSanitizeUntrustedText,
+  verifyGs1CheckDigit,
 } from "@upie/matcher";
 import {
   createDefaultMerchantFixtures,
   startMockMerchantServer,
+  type RunningMockMerchant,
 } from "@upie/merchant-mock";
 import {
   computeCapabilityIntersection,
+  minimizeOutboundContext,
   safeFetchJson,
   SsrfBlockedError,
   UcpSchemaValidator,
@@ -38,22 +46,39 @@ function loadIntent(): DiscoveryIntent {
   ) as DiscoveryIntent;
 }
 
+function mkRegistryEntry(
+  m: RunningMockMerchant,
+  domain: string,
+  overrides: Partial<RegisteredMerchant> = {}
+): RegisteredMerchant {
+  return {
+    merchant_id: m.merchantId,
+    name: m.merchantName,
+    domain,
+    profile_uri: m.profileUri,
+    consent: {
+      status: "active",
+      granted_at: "2026-12-01T00:00:00Z",
+      granted_by: `${m.merchantId}-admin`,
+      scope: ["catalog.search", "catalog.lookup"],
+    },
+    auth: { scheme: "none" },
+    ...overrides,
+  };
+}
+
 test("T001 / Scenario 1: Extension negotiated and composed schemas validate", async () => {
   const fixtures = createDefaultMerchantFixtures();
   const mA = await startMockMerchantServer(fixtures.merchantA);
   const coord = new DiscoveryCoordinator({ allowLocalhostHttp: true });
   await coord.startPlatformProfileHost();
-  coord.registerMerchant({
-    merchant_id: mA.merchantId,
-    name: mA.merchantName,
-    profile_uri: mA.profileUri,
-    consented: true,
-  });
+  coord.registerMerchant(mkRegistryEntry(mA, "merchant-a.example.com"));
 
   try {
     const res = await coord.discover(loadIntent());
     assert.equal(res.source_statuses[0].status, "ok");
     assert.equal(res.source_statuses[0].extension_negotiated, true);
+    assert.equal(res.federation_summary.coverage_completeness, "complete");
     const a100 = res.results.find((r) => r.product.product_id === "a-100");
     assert.ok(a100, "a-100 should be returned");
     assert.equal(a100.relationship, "functional_equivalent");
@@ -69,17 +94,14 @@ test("T002 / Scenario 2: Unsupported extension falls back to standard catalog se
   const mC = await startMockMerchantServer(fixtures.merchantC);
   const coord = new DiscoveryCoordinator({ allowLocalhostHttp: true });
   await coord.startPlatformProfileHost();
-  coord.registerMerchant({
-    merchant_id: mC.merchantId,
-    name: mC.merchantName,
-    profile_uri: mC.profileUri,
-    consented: true,
-  });
+  coord.registerMerchant(mkRegistryEntry(mC, "merchant-c.example.com"));
 
   try {
     const res = await coord.discover(loadIntent());
     assert.equal(res.source_statuses[0].status, "fallback");
     assert.equal(res.source_statuses[0].extension_negotiated, false);
+    assert.equal(res.federation_summary.fallback_count, 1);
+    assert.equal(res.federation_summary.coverage_completeness, "partial");
     assert.equal(res.results.length, 0);
     assert.equal(res.fallback_results.length, 1);
     assert.equal(res.fallback_results[0].fallback, true);
@@ -95,7 +117,6 @@ test("Scenario 3: Orphan extension is pruned when parent capability is absent fr
   const coord = new DiscoveryCoordinator();
   const platformProfile = coord.buildPlatformProfile();
   const businessProfile = structuredClone(platformProfile);
-  // Remove parent search & lookup from business profile -> extension must be pruned
   delete businessProfile.ucp.capabilities!["dev.ucp.shopping.catalog.search"];
   delete businessProfile.ucp.capabilities!["dev.ucp.shopping.catalog.lookup"];
 
@@ -103,11 +124,11 @@ test("Scenario 3: Orphan extension is pruned when parent capability is absent fr
     businessProfile,
     platformProfile
   );
-  assert.equal(active["com.example.shopping.functional_discovery"], undefined);
+  assert.equal(active[EXTENSION_NAMESPACE], undefined);
   assert.ok(
     rejected.some(
       (r) =>
-        r.name === "com.example.shopping.functional_discovery" &&
+        r.name === EXTENSION_NAMESPACE &&
         r.reason === "orphaned_extension_parent_absent"
     )
   );
@@ -211,7 +232,6 @@ test("T006 / Scenario 7 & 8: Different merchant vocabularies normalize cleanly w
   assert.equal(aWater?.value, "rain_resistant");
   assert.equal(bWater?.value, "water_repellent");
 
-  // Strict waterproof requirement MUST reject rain_resistant and water_repellent
   const strictWaterproofIntent: DiscoveryIntent = {
     category: "backpack",
     required_capabilities: [
@@ -278,26 +298,28 @@ test("Scenario 10: Variant-level assertions override product-level evidence", ()
   assert.deepEqual(liteRes.unmet_requirements, ["backpack.helmet_carry.method"]);
 });
 
-test("T007 / Scenario 11: Merchant timeout returns partial results and per-merchant failure metadata", async () => {
+test("T007 / Scenario 11: Merchant timeout returns partial results and federation coverage summary", async () => {
   const fixtures = createDefaultMerchantFixtures();
   const mA = await startMockMerchantServer(fixtures.merchantA);
   const mB = await startMockMerchantServer(fixtures.merchantB);
   const mC = await startMockMerchantServer(fixtures.merchantC);
-  mC.setFault({ delayMs: 400 }); // exceeds coordinator 150ms timeout
+  mC.setFault({ delayMs: 400 });
 
   const coord = new DiscoveryCoordinator({
     allowLocalhostHttp: true,
     perMerchantTimeoutMs: 150,
   });
   await coord.startPlatformProfileHost();
-  coord.registerMerchant({ merchant_id: mA.merchantId, name: mA.merchantName, profile_uri: mA.profileUri, consented: true });
-  coord.registerMerchant({ merchant_id: mB.merchantId, name: mB.merchantName, profile_uri: mB.profileUri, consented: true });
-  coord.registerMerchant({ merchant_id: mC.merchantId, name: mC.merchantName, profile_uri: mC.profileUri, consented: true });
+  coord.registerMerchant(mkRegistryEntry(mA, "merchant-a.example.com"));
+  coord.registerMerchant(mkRegistryEntry(mB, "merchant-b.example.com"));
+  coord.registerMerchant(mkRegistryEntry(mC, "merchant-c.example.com"));
 
   try {
     const res = await coord.discover(loadIntent());
     const cStatus = res.source_statuses.find((s) => s.merchant_id === "merchant-c");
     assert.equal(cStatus?.status, "timeout");
+    assert.equal(res.federation_summary.timed_out_count, 1);
+    assert.equal(res.federation_summary.coverage_completeness, "partial");
     assert.ok(res.results.length >= 2, "healthy merchants still return results");
   } finally {
     await coord.stop();
@@ -305,14 +327,14 @@ test("T007 / Scenario 11: Merchant timeout returns partial results and per-merch
   }
 });
 
-test("T008 / Scenario 12: Duplicate listing across merchants is clustered via EAN while preserving seller attribution", async () => {
+test("T008 / Scenario 12: Duplicate listing across merchants clustered via valid EAN while preserving attribution", async () => {
   const fixtures = createDefaultMerchantFixtures();
   const mA = await startMockMerchantServer(fixtures.merchantA);
   const mB = await startMockMerchantServer(fixtures.merchantB);
   const coord = new DiscoveryCoordinator({ allowLocalhostHttp: true });
   await coord.startPlatformProfileHost();
-  coord.registerMerchant({ merchant_id: mA.merchantId, name: mA.merchantName, profile_uri: mA.profileUri, consented: true });
-  coord.registerMerchant({ merchant_id: mB.merchantId, name: mB.merchantName, profile_uri: mB.profileUri, consented: true });
+  coord.registerMerchant(mkRegistryEntry(mA, "merchant-a.example.com"));
+  coord.registerMerchant(mkRegistryEntry(mB, "merchant-b.example.com"));
 
   try {
     const res = await coord.discover(loadIntent());
@@ -323,6 +345,8 @@ test("T008 / Scenario 12: Duplicate listing across merchants is clustered via EA
       (r) => r.merchant.merchant_id === "merchant-b" && r.product.product_id === "b-202"
     );
     assert.ok(offerA && offerB);
+    assert.equal(offerA.identity_level, "exact_variant");
+    assert.equal(offerA.product.barcodes?.[0]?.check_digit_valid, true);
     assert.ok(offerA.identity_cluster_id);
     assert.equal(offerA.identity_cluster_id, offerB.identity_cluster_id);
     assert.notEqual(offerA.product.price?.amount, offerB.product.price?.amount);
@@ -337,7 +361,7 @@ test("T009 / Scenario 13: Stale cached price is revalidated live via UCP catalog
   const mA = await startMockMerchantServer(fixtures.merchantA);
   const coord = new DiscoveryCoordinator({ allowLocalhostHttp: true });
   await coord.startPlatformProfileHost();
-  coord.registerMerchant({ merchant_id: mA.merchantId, name: mA.merchantName, profile_uri: mA.profileUri, consented: true });
+  coord.registerMerchant(mkRegistryEntry(mA, "merchant-a.example.com"));
 
   try {
     const initial = await coord.discover(loadIntent());
@@ -345,7 +369,6 @@ test("T009 / Scenario 13: Stale cached price is revalidated live via UCP catalog
     assert.equal(offer.product.price?.amount, 249900);
     assert.ok(offer.observed_at);
 
-    // Merchant price changes before checkout
     mA.setVariantPrice("a-100", "a-100-blk", 269900);
     const revalidated = await coord.revalidateOffer("merchant-a", "a-100-blk");
     assert.equal(revalidated.price.amount, 269900);
@@ -357,15 +380,13 @@ test("T009 / Scenario 13: Stale cached price is revalidated live via UCP catalog
 });
 
 test("Scenario 14: Invalid schema origin rejected under UCP authority binding rules", () => {
-  // Valid exact & prefixed
   assert.equal(
     validateAuthorityBinding(
-      "com.example.shopping.functional_discovery",
-      "https://example.com/schemas/com.example.shopping.functional_discovery.json"
+      EXTENSION_NAMESPACE,
+      "https://atul8007.github.io/UPIE/schemas/io.github.atul8007.shopping.functional_discovery.json"
     ).valid,
     true
   );
-  // Invalid neighboring prefix (examplecorp vs example)
   assert.equal(
     validateAuthorityBinding(
       "com.examplecorp.shopping.functional_discovery",
@@ -373,7 +394,6 @@ test("Scenario 14: Invalid schema origin rejected under UCP authority binding ru
     ).valid,
     false
   );
-  // Invalid CDN subdomain mismatch
   assert.equal(
     validateAuthorityBinding(
       "com.example.pay",
@@ -381,7 +401,6 @@ test("Scenario 14: Invalid schema origin rejected under UCP authority binding ru
     ).valid,
     false
   );
-  // Invalid userinfo spoofing
   assert.equal(
     validateAuthorityBinding(
       "dev.ucp.shopping.catalog.search",
@@ -389,7 +408,6 @@ test("Scenario 14: Invalid schema origin rejected under UCP authority binding ru
     ).valid,
     false
   );
-  // Invalid IP literal
   assert.equal(
     validateAuthorityBinding(
       "com.example.ext",
@@ -453,7 +471,6 @@ test("T011 / Scenario 16: SSRF guard blocks cloud metadata, private IPs, DNS reb
     (err: unknown) => err instanceof SsrfBlockedError && err.code === "ssrf_dns_blocked"
   );
 
-  // Redirect blocking check against a real local server returning 302
   const redirectServer = http.createServer((_req, res) => {
     res.writeHead(302, { Location: "http://169.254.169.254/latest/meta-data/" });
     res.end();
@@ -478,7 +495,6 @@ test("T012: Schema validator rejects invalid extension payloads and non-mirrored
   const invalidSearchReq = {
     query: "backpack",
     functional_intent: {
-      // missing required `category`
       required_capabilities: [],
     },
   };
@@ -486,8 +502,136 @@ test("T012: Schema validator rejects invalid extension payloads and non-mirrored
   assert.equal(check.valid, false);
   assert.ok(check.errors.length > 0);
 
-  // Reject profile missing required payment_handlers
   const invalidProfile = { ucp: { version: "2026-08-25", services: {} } } as unknown as UcpProfile;
   assert.equal(validator.validateBusinessProfile(invalidProfile).valid, false);
 });
 
+test("T013: Static UCP schema linter reports zero errors or warnings", () => {
+  const validator = new UcpSchemaValidator();
+  const issues = validator.lintRepositorySchemas();
+  assert.deepEqual(issues, []);
+});
+
+test("T014: GS1 check digit validation flags corrupted barcodes and never clusters on SKU", () => {
+  assert.equal(verifyGs1CheckDigit("8901234560105"), true);
+  assert.equal(verifyGs1CheckDigit("8901234560100"), false);
+
+  const clustered = assignIdentityClusters([
+    {
+      merchant: { merchant_id: "m1" },
+      product: {
+        product_id: "p1",
+        sku: "SHARED-SKU-1",
+        barcodes: [{ type: "EAN", value: "8901234560100" }],
+      },
+      relationship: "functional_equivalent",
+      feature_assessments: [],
+    },
+    {
+      merchant: { merchant_id: "m2" },
+      product: {
+        product_id: "p2",
+        sku: "SHARED-SKU-1",
+        barcodes: [{ type: "EAN", value: "8901234560100" }],
+      },
+      relationship: "functional_equivalent",
+      feature_assessments: [],
+    },
+  ]);
+
+  assert.equal(clustered[0].identity_cluster_id, undefined);
+  assert.equal(clustered[0].identity_level, "unverified");
+  assert.equal(clustered[0].product.barcodes?.[0]?.check_digit_valid, false);
+  assert.ok(clustered[0].identity_warnings?.length);
+});
+
+test("T015: Evidence tier filtering & revocation prevent unverified seller claims from passing", () => {
+  const fixtures = createDefaultMerchantFixtures();
+  const a100 = fixtures.merchantA.products.find((p) => p.id === "a-100")!;
+
+  const strictTierIntent: DiscoveryIntent = {
+    category: "backpack",
+    min_evidence_tier: "independent_or_certified",
+    required_capabilities: [
+      {
+        capability_id: "backpack.helmet_carry.method",
+        importance: "required",
+        operator: "equals",
+        value: "external_holder",
+      },
+    ],
+  };
+
+  const res = evaluateCandidate(strictTierIntent, {
+    merchant_id: "merchant-a",
+    extension_negotiated: true,
+    fallback: false,
+    product: a100,
+    variant: a100.variants[0],
+    observed_at: "2026-12-01T10:00:00Z",
+  });
+
+  assert.equal(res.relationship, "partial_match");
+  assert.deepEqual(res.unknown_requirements, ["backpack.helmet_carry.method"]);
+});
+
+test("T016 / T017: Merchant authorization, consent revocation, rate limit, circuit breaker & context minimization", async () => {
+  const minimized = minimizeOutboundContext({
+    address_country: "IN",
+    currency: "INR",
+    buyer_email: "secret@example.com",
+    ip_address: "203.0.113.10",
+  });
+  assert.deepEqual(minimized, { address_country: "IN", currency: "INR" });
+
+  const fixtures = createDefaultMerchantFixtures();
+  const mA = await startMockMerchantServer(fixtures.merchantA);
+  mA.setFault({ requiredAuthToken: "valid-secret-token" });
+
+  const coord = new DiscoveryCoordinator({
+    allowLocalhostHttp: true,
+    circuitBreakerThreshold: 2,
+  });
+  await coord.startPlatformProfileHost();
+
+  // 1. Missing/wrong token -> unauthorized (401)
+  coord.registerMerchant(
+    mkRegistryEntry(mA, "merchant-a.example.com", {
+      auth: { scheme: "bearer_token", token: "wrong-token" },
+    })
+  );
+  const unauthRes = await coord.discover(loadIntent());
+  assert.equal(unauthRes.source_statuses[0].status, "unauthorized");
+
+  // 2. Second failure opens circuit breaker -> third call returns circuit_open
+  await coord.discover(loadIntent());
+  const cbRes = await coord.discover(loadIntent());
+  assert.equal(cbRes.source_statuses[0].status, "circuit_open");
+
+  // 3. Reset with valid token & rate limit of 1/min
+  const coord2 = new DiscoveryCoordinator({ allowLocalhostHttp: true });
+  await coord2.startPlatformProfileHost();
+  coord2.registerMerchant(
+    mkRegistryEntry(mA, "merchant-a.example.com", {
+      auth: { scheme: "bearer_token", token: "valid-secret-token" },
+      rate_limit: { max_requests_per_minute: 1 },
+    })
+  );
+
+  try {
+    const okRes = await coord2.discover(loadIntent());
+    assert.equal(okRes.source_statuses[0].status, "ok");
+
+    const rateLimitedRes = await coord2.discover(loadIntent());
+    assert.equal(rateLimitedRes.source_statuses[0].status, "rate_limited");
+
+    coord2.revokeMerchantConsent("merchant-a");
+    const revokedRes = await coord2.discover(loadIntent());
+    assert.equal(revokedRes.source_statuses[0].status, "skipped_unconsented");
+    assert.equal(revokedRes.federation_summary.skipped_unconsented_or_revoked_count, 1);
+  } finally {
+    await coord.stop();
+    await coord2.stop();
+    await mA.close();
+  }
+});

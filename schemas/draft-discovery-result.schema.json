@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/schemas/draft-discovery-result.schema.json",
+  "$id": "https://atul8007.github.io/UPIE/schemas/draft-discovery-result.schema.json",
   "title": "Draft Functional Discovery Result",
-  "description": "NON-NORMATIVE research schema. Not an official UCP schema. Represents one attributed merchant product/variant evaluated against a Functional Discovery Intent.",
+  "description": "NON-NORMATIVE research schema. Represents one attributed merchant product/variant evaluated against a Functional Discovery Intent.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -23,6 +23,7 @@
       "properties": {
         "merchant_id": { "type": "string", "minLength": 1 },
         "name": { "type": "string" },
+        "domain": { "type": "string" },
         "profile_uri": { "type": "string", "format": "uri" },
         "extension_negotiated": { "type": "boolean" }
       },
@@ -34,6 +35,7 @@
       "properties": {
         "product_id": { "type": "string", "minLength": 1 },
         "variant_id": { "type": "string" },
+        "sku": { "type": "string", "description": "Merchant-local SKU only; never treated as globally unique." },
         "title": { "type": "string" },
         "brand": { "type": "string" },
         "barcodes": {
@@ -43,7 +45,8 @@
             "required": ["type", "value"],
             "properties": {
               "type": { "type": "string" },
-              "value": { "type": "string" }
+              "value": { "type": "string" },
+              "check_digit_valid": { "type": "boolean" }
             },
             "additionalProperties": false
           }
@@ -76,7 +79,16 @@
     },
     "identity_cluster_id": {
       "type": "string",
-      "description": "Optional cross-merchant canonical cluster ID when corroborated by GTIN/EAN/MPN evidence; never replaces merchant product_id/variant_id."
+      "description": "Optional cross-merchant cluster ID when corroborated by valid GS1 GTIN/EAN/UPC evidence; never replaces merchant product_id/variant_id."
+    },
+    "identity_level": {
+      "type": "string",
+      "enum": ["exact_variant", "model_family", "unverified"],
+      "description": "Granularity of cross-merchant identity correlation."
+    },
+    "identity_warnings": {
+      "type": "array",
+      "items": { "type": "string" }
     },
     "relationship": {
       "type": "string",
@@ -136,9 +148,13 @@
     "match_score": {
       "type": "number",
       "minimum": 0,
-      "maximum": 1
+      "maximum": 1,
+      "description": "Optional non-normative preference score; MUST NOT override failed mandatory requirements."
     },
     "score_method": {
+      "type": "string"
+    },
+    "score_version": {
       "type": "string"
     },
     "freshness": {

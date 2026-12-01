@@ -5,7 +5,7 @@
       "dev.ucp.shopping.catalog.search": [
         { "version": "2026-08-25" }
       ],
-      "com.example.shopping.functional_discovery": [
+      "io.github.atul8007.shopping.functional_discovery": [
         {
           "version": "2026-12-01",
           "extends": [
@@ -36,7 +36,7 @@
           "id": "a-100-blk",
           "sku": "MG-BP-100-BLK",
           "barcodes": [
-            { "type": "EAN", "value": "8901234560100" }
+            { "type": "EAN", "value": "8901234560105" }
           ],
           "title": "Matte Black / 25L",
           "description": { "plain": "Matte black edition" },

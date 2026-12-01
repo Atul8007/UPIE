@@ -1,7 +1,12 @@
 /**
- * Core domain and UCP-aligned protocol types for Functional Product Discovery.
+ * Core domain and UCP-aligned protocol types for UPIE (Universal Product Intelligence Engine).
  * NON-NORMATIVE research prototype types.
  */
+
+export const EXTENSION_NAMESPACE = "io.github.atul8007.shopping.functional_discovery";
+export const EXTENSION_VERSION = "2026-12-01";
+export const EXTENSION_SCHEMA_URL =
+  "https://atul8007.github.io/UPIE/schemas/io.github.atul8007.shopping.functional_discovery.json";
 
 export type SemanticState =
   | "asserted"
@@ -12,9 +17,9 @@ export type SemanticState =
   | "conflicted";
 
 export type EvidenceSourceType =
-  | "manufacturer_document"
   | "certification"
   | "independent_test"
+  | "manufacturer_document"
   | "merchant_listing"
   | "seller_claim"
   | "customer_report"
@@ -22,12 +27,23 @@ export type EvidenceSourceType =
   | "model_extraction"
   | "other";
 
+export type EvidenceDocumentType =
+  | "lab_certificate"
+  | "manufacturer_datasheet"
+  | "user_manual"
+  | "merchant_catalog_entry"
+  | "marketplace_listing"
+  | "user_review"
+  | "model_output"
+  | "other";
+
 export type EvidenceStatus =
   | "unverified"
   | "source_attributed"
   | "independently_verified"
   | "expired"
-  | "disputed";
+  | "disputed"
+  | "revoked";
 
 export type EvidenceScope =
   | "exact_variant"
@@ -36,16 +52,38 @@ export type EvidenceScope =
   | "batch"
   | "generic_category";
 
+export type DisputeStatus =
+  | "none"
+  | "open"
+  | "resolved_confirmed"
+  | "resolved_rejected";
+
+export type EvidenceTierFilter =
+  | "any"
+  | "merchant_listing"
+  | "manufacturer_document"
+  | "independent_or_certified";
+
 export interface EvidenceRecord {
   evidence_id: string;
   source_type: EvidenceSourceType;
+  document_type?: EvidenceDocumentType;
   source_uri?: string;
+  content_hash?: string;
   publisher?: string;
+  verifier_id?: string;
+  verifier_name?: string;
   claim_value?: unknown;
+  test_standard?: string;
+  test_conditions?: string;
   observed_at?: string;
+  verified_at?: string;
   valid_until?: string;
   verification_method?: string;
   status: EvidenceStatus;
+  revoked?: boolean;
+  revocation_reason?: string;
+  dispute_status?: DisputeStatus;
   scope?: EvidenceScope;
   notes?: string;
 }
@@ -68,6 +106,7 @@ export interface UcpPrice {
 export interface UcpBarcode {
   type: "UPC" | "EAN" | "ISBN" | "GTIN" | "JAN" | string;
   value: string;
+  check_digit_valid?: boolean;
 }
 
 export interface CapabilityAssertion {
@@ -124,6 +163,7 @@ export interface DiscoveryIntent {
   brand_policy?: "any" | "same_brand_only" | "allowlist" | "denylist";
   brand_allowlist?: string[];
   brand_denylist?: string[];
+  min_evidence_tier?: EvidenceTierFilter;
   budget?: {
     currency: string;
     maximum_amount: number;
@@ -162,12 +202,14 @@ export interface DiscoveryResult {
   merchant: {
     merchant_id: string;
     name?: string;
+    domain?: string;
     profile_uri?: string;
     extension_negotiated?: boolean;
   };
   product: {
     product_id: string;
     variant_id?: string;
+    sku?: string;
     title?: string;
     brand?: string;
     barcodes?: UcpBarcode[];
@@ -179,6 +221,8 @@ export interface DiscoveryResult {
     };
   };
   identity_cluster_id?: string;
+  identity_level?: "exact_variant" | "model_family" | "unverified";
+  identity_warnings?: string[];
   relationship: RelationshipType;
   fallback?: boolean;
   feature_assessments: FeatureAssessment[];
@@ -188,6 +232,7 @@ export interface DiscoveryResult {
   evidence?: EvidenceRecord[];
   match_score?: number;
   score_method?: string;
+  score_version?: string;
   freshness?: {
     observed_at?: string;
     stale?: boolean;
@@ -230,4 +275,3 @@ export interface UcpProduct {
   evidence?: EvidenceRecord[];
   capability_vocabulary_version?: string;
 }
-
