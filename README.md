@@ -1,4 +1,4 @@
-# UPIE — UCP Functional Product Discovery
+# UPIE — Universal Product Intelligence Engine
 
 **Status:** Research & Working Prototype (Phases 0–4 Completed; Phase 5 Standards Readiness Next)  
 **Date:** 2026-12-01  
