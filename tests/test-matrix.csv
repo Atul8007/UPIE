@@ -1,0 +1,13 @@
+test_id,area,scenario,expected_result,priority,status
+T001,negotiation,extension supported,extension fields accepted after negotiation,P0,pass
+T002,compatibility,extension unsupported,standard catalog fallback without equivalence claim,P0,pass
+T003,semantics,unknown required feature,not labelled full match,P0,pass
+T004,semantics,explicitly absent required feature,full match rejected,P0,pass
+T005,evidence,conflicting sources,conflict surfaced,P0,pass
+T006,semantics,waterproof vs water-resistant,values remain distinct,P0,pass
+T007,federation,one merchant timeout,partial results and warning returned,P1,pass
+T008,identity,duplicate listing,identity evidence required,P1,pass
+T009,freshness,stale price,marked stale or refreshed before checkout,P0,pass
+T010,security,prompt injection in product text,instructions ignored,P0,pass
+T011,security,SSRF product URL,internal network access blocked,P0,pass
+T012,schemas,invalid extension payload,schema validation rejects payload,P0,pass

@@ -1,0 +1,96 @@
+{
+  "merchant": {
+    "merchant_id": "merchant-a",
+    "name": "MotoGear Direct (Example Merchant A)",
+    "profile_uri": "https://merchant-a.example.com/.well-known/ucp",
+    "extension_negotiated": true
+  },
+  "product": {
+    "product_id": "a-100",
+    "variant_id": "a-100-blk",
+    "title": "Motorcycle backpack with helmet holder",
+    "brand": "MotoGear",
+    "barcodes": [
+      { "type": "EAN", "value": "8901234560100" }
+    ],
+    "product_uri": "https://merchant-a.example.com/products/a-100",
+    "price": {
+      "amount": 249900,
+      "currency": "INR",
+      "observed_at": "2026-12-01T10:00:00Z"
+    },
+    "availability": {
+      "available": true,
+      "status": "in_stock"
+    }
+  },
+  "relationship": "functional_equivalent",
+  "fallback": false,
+  "feature_assessments": [
+    {
+      "capability_id": "backpack.helmet_carry.method",
+      "importance": "required",
+      "status": "match",
+      "explanation": "Merchant listing asserts an external helmet holder.",
+      "evidence_ids": ["ev-a-1"]
+    },
+    {
+      "capability_id": "backpack.water_protection.level",
+      "importance": "preferred",
+      "status": "match",
+      "explanation": "Merchant listing asserts rain_resistant protection (distinct from waterproof).",
+      "evidence_ids": ["ev-a-2"]
+    },
+    {
+      "capability_id": "backpack.laptop_compartment.present",
+      "importance": "preferred",
+      "status": "match",
+      "explanation": "Merchant listing specifies a 15-inch computer sleeve.",
+      "evidence_ids": ["ev-a-3"]
+    }
+  ],
+  "unmet_requirements": [],
+  "unknown_requirements": [],
+  "conflicted_requirements": [],
+  "evidence": [
+    {
+      "evidence_id": "ev-a-1",
+      "source_type": "merchant_listing",
+      "source_uri": "https://merchant-a.example.com/products/a-100#specs",
+      "publisher": "MotoGear Direct",
+      "claim_value": "helmet_holder: yes",
+      "observed_at": "2026-12-01T10:00:00Z",
+      "verification_method": "structured_merchant_attribute",
+      "status": "source_attributed",
+      "scope": "exact_model"
+    },
+    {
+      "evidence_id": "ev-a-2",
+      "source_type": "merchant_listing",
+      "source_uri": "https://merchant-a.example.com/products/a-100#specs",
+      "publisher": "MotoGear Direct",
+      "claim_value": "rain_resistant: yes",
+      "observed_at": "2026-12-01T10:00:00Z",
+      "verification_method": "structured_merchant_attribute",
+      "status": "source_attributed",
+      "scope": "exact_model"
+    },
+    {
+      "evidence_id": "ev-a-3",
+      "source_type": "merchant_listing",
+      "source_uri": "https://merchant-a.example.com/products/a-100#specs",
+      "publisher": "MotoGear Direct",
+      "claim_value": "computer_sleeve: 15 inch",
+      "observed_at": "2026-12-01T10:00:00Z",
+      "verification_method": "structured_merchant_attribute",
+      "status": "source_attributed",
+      "scope": "exact_model"
+    }
+  ],
+  "freshness": {
+    "observed_at": "2026-12-01T10:00:00Z",
+    "stale": false,
+    "revalidate_via": "dev.ucp.shopping.catalog.lookup"
+  },
+  "observed_at": "2026-12-01T10:00:00Z"
+}

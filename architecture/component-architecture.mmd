@@ -1,0 +1,31 @@
+flowchart LR
+  subgraph Client[Platform side]
+    Intent[Intent parser]
+    UCPClient[UCP client / profile resolver]
+    Presenter[Result presenter]
+    Intent --> UCPClient
+    UCPClient --> Presenter
+  end
+  subgraph Discovery[Optional discovery service]
+    Registry[Participating merchant registry]
+    Fanout[Query coordinator]
+    Normalize[Attribute normalization]
+    Identity[Identity resolution]
+    Evidence[Evidence/provenance]
+    Matcher[Functional matcher]
+    Aggregate[Deduplication and pagination]
+    Registry --> Fanout --> Normalize --> Identity --> Evidence --> Matcher --> Aggregate
+  end
+  subgraph Merchants[Merchant systems]
+    M1[UCP catalog A]
+    M2[UCP catalog B]
+    M3[UCP catalog C]
+  end
+  UCPClient --> Fanout
+  Fanout --> M1
+  Fanout --> M2
+  Fanout --> M3
+  M1 --> Normalize
+  M2 --> Normalize
+  M3 --> Normalize
+  Aggregate --> Presenter

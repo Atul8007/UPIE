@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/com.example.shopping.functional_discovery.json",
+  "name": "com.example.shopping.functional_discovery",
+  "version": "2026-12-01",
+  "title": "Functional Product Discovery Extension (Non-Normative Draft)",
+  "description": "NON-NORMATIVE vendor extension demonstrating UCP container-capability composition over dev.ucp.shopping.catalog.search and dev.ucp.shopping.catalog.lookup. Never claim dev.ucp.* ownership.",
+  "requires": {
+    "protocol": { "min": "2026-08-25" },
+    "capabilities": {
+      "dev.ucp.shopping.catalog.search": { "min": "2026-08-25" },
+      "dev.ucp.shopping.catalog.lookup": { "min": "2026-08-25" }
+    }
+  },
+  "$defs": {
+    "functional_intent": {
+      "$ref": "draft-discovery-intent.schema.json"
+    },
+    "capability_assertion": {
+      "$ref": "draft-product-capability.schema.json"
+    },
+    "evidence_record": {
+      "$ref": "draft-evidence.schema.json"
+    },
+    "functional_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relationship", "feature_assessments"],
+      "properties": {
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "exact_identity",
+            "same_model_variant",
+            "functional_equivalent",
+            "functional_substitute",
+            "partial_match",
+            "visual_similarity",
+            "category_match",
+            "unclassified"
+          ]
+        },
+        "feature_assessments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["capability_id", "status"],
+            "properties": {
+              "capability_id": { "type": "string" },
+              "importance": { "type": "string", "enum": ["required", "preferred", "excluded"] },
+              "status": { "type": "string", "enum": ["match", "no_match", "unknown", "conflicted", "not_applicable"] },
+              "explanation": { "type": "string" },
+              "evidence_ids": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "unmet_requirements": { "type": "array", "items": { "type": "string" } },
+        "unknown_requirements": { "type": "array", "items": { "type": "string" } },
+        "conflicted_requirements": { "type": "array", "items": { "type": "string" } },
+        "match_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "score_method": { "type": "string" }
+      }
+    },
+    "product_extension_fields": {
+      "type": "object",
+      "description": "Extension properties composed onto catalog Product and Variant objects.",
+      "properties": {
+        "capability_assertions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/capability_assertion" },
+          "ucp_request": "omit"
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_record" },
+          "ucp_request": "omit"
+        },
+        "functional_assessment": {
+          "$ref": "#/$defs/functional_assessment",
+          "ucp_request": "omit"
+        },
+        "capability_vocabulary_version": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "ucp_request": "omit"
+        }
+      }
+    },
+    "functional_variant": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/types/variant.json" },
+        { "$ref": "#/$defs/product_extension_fields" }
+      ]
+    },
+    "functional_product": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/types/product.json" },
+        { "$ref": "#/$defs/product_extension_fields" },
+        {
+          "type": "object",
+          "properties": {
+            "variants": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/functional_variant" }
+            }
+          }
+        }
+      ]
+    },
+    "functional_lookup_variant": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/lookup_variant" },
+        { "$ref": "#/$defs/product_extension_fields" }
+      ]
+    },
+    "functional_lookup_product": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/types/product.json" },
+        { "$ref": "#/$defs/product_extension_fields" },
+        {
+          "type": "object",
+          "properties": {
+            "variants": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/functional_lookup_variant" }
+            }
+          }
+        }
+      ]
+    },
+    "functional_detail_product": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/detail_product" },
+        { "$ref": "#/$defs/product_extension_fields" },
+        {
+          "type": "object",
+          "properties": {
+            "variants": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/functional_variant" }
+            }
+          }
+        }
+      ]
+    },
+    "functional_search_request": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/catalog_search.json#/$defs/search_request" },
+        {
+          "type": "object",
+          "properties": {
+            "functional_intent": {
+              "$ref": "#/$defs/functional_intent",
+              "description": "Structured functional product discovery intent."
+            }
+          }
+        }
+      ]
+    },
+    "functional_search_response": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/catalog_search.json#/$defs/search_response" },
+        {
+          "type": "object",
+          "properties": {
+            "products": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/functional_product" }
+            }
+          }
+        }
+      ]
+    },
+    "functional_lookup_request": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/lookup_request" },
+        {
+          "type": "object",
+          "properties": {
+            "include_capability_assertions": { "type": "boolean", "default": true }
+          }
+        }
+      ]
+    },
+    "functional_lookup_response": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/lookup_response" },
+        {
+          "type": "object",
+          "properties": {
+            "products": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/functional_lookup_product" }
+            }
+          }
+        }
+      ]
+    },
+    "functional_get_product_request": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/get_product_request" },
+        {
+          "type": "object",
+          "properties": {
+            "include_capability_assertions": { "type": "boolean", "default": true }
+          }
+        }
+      ]
+    },
+    "functional_get_product_response": {
+      "allOf": [
+        { "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/get_product_response" },
+        {
+          "type": "object",
+          "properties": {
+            "product": { "$ref": "#/$defs/functional_detail_product" }
+          }
+        }
+      ]
+    },
+    "dev.ucp.shopping.catalog.search": {
+      "description": "Mirrors dev.ucp.shopping.catalog.search container operations per UCP container extension rules.",
+      "$defs": {
+        "search_request": { "$ref": "#/$defs/functional_search_request" },
+        "search_response": { "$ref": "#/$defs/functional_search_response" }
+      }
+    },
+    "dev.ucp.shopping.catalog.lookup": {
+      "description": "Mirrors dev.ucp.shopping.catalog.lookup container operations per UCP container extension rules.",
+      "$defs": {
+        "lookup_request": { "$ref": "#/$defs/functional_lookup_request" },
+        "lookup_response": { "$ref": "#/$defs/functional_lookup_response" },
+        "get_product_request": { "$ref": "#/$defs/functional_get_product_request" },
+        "get_product_response": { "$ref": "#/$defs/functional_get_product_response" }
+      }
+    },
+    "com.example.shopping.functional_discovery": {
+      "platform_schema": {
+        "allOf": [
+          { "$ref": "https://ucp.dev/schemas/capability.json#/$defs/platform_schema" },
+          {
+            "properties": {
+              "config": {
+                "type": "object",
+                "properties": {
+                  "supported_vocabularies": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "business_schema": {
+        "allOf": [
+          { "$ref": "https://ucp.dev/schemas/capability.json#/$defs/business_schema" },
+          {
+            "properties": {
+              "config": {
+                "type": "object",
+                "properties": {
+                  "supported_vocabularies": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+                  "supports_intent_evaluation": { "type": "boolean", "default": true }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

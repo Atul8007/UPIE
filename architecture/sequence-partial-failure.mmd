@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant Coord as Coordinator
+  participant A as Merchant A
+  participant B as Merchant B
+  participant C as Merchant C
+  Coord->>A: Search
+  Coord->>B: Search
+  Coord->>C: Search
+  A-->>Coord: Results
+  B--xCoord: Timeout
+  C-->>Coord: Results
+  Coord->>Coord: Merge successful results; record B failure
+  Coord-->>Coord: Return partial result set and coverage warning

@@ -1,0 +1,7 @@
+{
+  "mode": "standard_catalog_search_fallback",
+  "extension_supported": false,
+  "functional_equivalence_claimed": false,
+  "message": "Merchant does not support the optional product discovery extension. Results are ordinary catalogue search results and have not been verified for functional equivalence.",
+  "products": []
+}

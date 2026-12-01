@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/draft-discovery-intent.schema.json",
+  "title": "Draft Functional Discovery Intent",
+  "description": "NON-NORMATIVE research schema. Not an official UCP schema. Expresses requirement-relative functional discovery intent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category"
+  ],
+  "properties": {
+    "ucp": {
+      "type": "object",
+      "description": "Reserved UCP ambient protocol namespace.",
+      "additionalProperties": true
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_product": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "gtin": { "type": "string" },
+        "mpn": { "type": "string" },
+        "product_uri": { "type": "string", "format": "uri" },
+        "merchant_id": { "type": "string" },
+        "product_id": { "type": "string" },
+        "variant_id": { "type": "string" }
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/requirement" }
+    },
+    "preferred_capabilities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/requirement" }
+    },
+    "excluded_constraints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/requirement" }
+    },
+    "brand_policy": {
+      "type": "string",
+      "enum": ["any", "same_brand_only", "allowlist", "denylist"]
+    },
+    "brand_allowlist": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "brand_denylist": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "budget": {
+      "type": "object",
+      "required": ["currency", "maximum_amount"],
+      "properties": {
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "maximum_amount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum price in ISO 4217 minor units, aligned with UCP common/types/price.json."
+        }
+      },
+      "additionalProperties": false
+    },
+    "condition": {
+      "type": "string",
+      "enum": ["new", "used", "refurbished", "any"]
+    },
+    "market": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country/market code."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    }
+  },
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability_id", "importance"],
+      "properties": {
+        "capability_id": { "type": "string", "minLength": 1 },
+        "importance": { "type": "string", "enum": ["required", "preferred", "excluded"] },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "equals",
+            "not_equals",
+            "greater_than",
+            "greater_than_or_equal",
+            "less_than",
+            "less_than_or_equal",
+            "contains",
+            "in",
+            "range"
+          ]
+        },
+        "value": {},
+        "unit": {
+          "type": "string",
+          "description": "UN/CEFACT Rec20 Common Code (e.g. LTR, INH, CMT, GRM) when numeric comparison requires unit conversion."
+        },
+        "qualifiers": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

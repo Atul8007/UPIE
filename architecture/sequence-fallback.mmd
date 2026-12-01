@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant Agent as AI Agent
+  participant Merchant as Merchant UCP
+  Agent->>Merchant: Resolve profile
+  Merchant-->>Agent: Profile without proposed extension
+  Agent->>Agent: Compute negotiated capability intersection
+  Agent->>Merchant: Standard catalog search only
+  Merchant-->>Agent: Standard catalogue products
+  Agent->>Agent: Mark functional evidence unavailable / do not claim verified equivalence
+  Agent-->>Agent: Present ordinary search results with limitation disclosed

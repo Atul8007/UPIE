@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph Local["Local Prototype Topology (Node.js + Optional Docker Compose)"]
+    L_Test["Conformance & Eval Runner"]
+    L_Coord["Discovery Coordinator (:4000)"]
+    L_MA["Merchant A Mock (:4001) - Ext Supported"]
+    L_MB["Merchant B Mock (:4002) - Ext Supported (Alt Vocab)"]
+    L_MC["Merchant C Mock (:4003) - Base UCP Fallback"]
+    L_PG[("Optional PostgreSQL / Fixtures")]
+    L_Test --> L_Coord
+    L_Coord --> L_MA
+    L_Coord --> L_MB
+    L_Coord --> L_MC
+    L_Coord -.-> L_PG
+  end
+
+  subgraph Scalable["Scalable Production Topology"]
+    S_Agent["AI Shopping Agent"]
+    S_GW["API Gateway + Rate Limiter + Auth"]
+    S_Coord["Stateless Coordinator Cluster"]
+    S_Cache[("Redis Profile & Schema Cache")]
+    S_DB[("PostgreSQL + Optional pgvector Candidate Index")]
+    S_Feed["Catalog Feed Ingest Worker (dev.ucp.shopping.catalog.feed)"]
+    S_Merch["Participating UCP Merchants (HTTPS + /.well-known/ucp)"]
+    S_Agent --> S_GW --> S_Coord
+    S_Coord --> S_Cache
+    S_Coord --> S_DB
+    S_Feed --> S_DB
+    S_Feed -->|Authorized bulk snapshots| S_Merch
+    S_Coord -->|Live Search + Lookup revalidation| S_Merch
+  end

@@ -1,0 +1,56 @@
+{
+  "merchant_id": "merchant-b",
+  "product_id": "b-200",
+  "title": "Touring backpack with helmet carrier",
+  "original_attributes": {
+    "helmet_net": "included",
+    "fabric_finish": "water repellent",
+    "device_pocket": "unknown"
+  },
+  "normalized_capabilities": [
+    {
+      "capability_id": "backpack.helmet_carry.method",
+      "value": "external_net",
+      "state": "asserted",
+      "source_value": "helmet_net: included",
+      "evidence_ids": ["ev-b-1"],
+      "vocabulary_version": "2026-12-01"
+    },
+    {
+      "capability_id": "backpack.water_protection.level",
+      "value": "water_repellent",
+      "state": "asserted",
+      "source_value": "fabric_finish: water repellent",
+      "evidence_ids": ["ev-b-2"],
+      "vocabulary_version": "2026-12-01"
+    },
+    {
+      "capability_id": "backpack.laptop_compartment.present",
+      "state": "unknown",
+      "source_value": "device_pocket: unknown",
+      "vocabulary_version": "2026-12-01"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-b-1",
+      "source_type": "merchant_listing",
+      "source_uri": "https://merchant-b.example.com/products/b-200",
+      "publisher": "AlpineTouring Co.",
+      "claim_value": "helmet_net: included",
+      "observed_at": "2026-12-01T10:00:00Z",
+      "status": "source_attributed",
+      "scope": "exact_model"
+    },
+    {
+      "evidence_id": "ev-b-2",
+      "source_type": "merchant_listing",
+      "source_uri": "https://merchant-b.example.com/products/b-200",
+      "publisher": "AlpineTouring Co.",
+      "claim_value": "fabric_finish: water repellent",
+      "observed_at": "2026-12-01T10:00:00Z",
+      "status": "source_attributed",
+      "scope": "exact_model"
+    }
+  ]
+}

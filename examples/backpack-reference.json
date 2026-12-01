@@ -1,0 +1,31 @@
+{
+  "reference_product": {
+    "brand": "Ducati",
+    "category": "backpack",
+    "model": "unknown",
+    "source": "user-provided reference listing/image"
+  },
+  "capabilities": [
+    {
+      "capability_id": "backpack.helmet_carry.method",
+      "value": "unknown",
+      "state": "unknown"
+    },
+    {
+      "capability_id": "backpack.water_protection.level",
+      "value": "unknown",
+      "state": "unknown"
+    },
+    {
+      "capability_id": "backpack.laptop_compartment.present",
+      "value": "unknown",
+      "state": "unknown"
+    },
+    {
+      "capability_id": "backpack.expandable.present",
+      "value": "unknown",
+      "state": "unknown"
+    }
+  ],
+  "note": "Illustrative reference only. No actual Ducati model specifications have been asserted."
+}

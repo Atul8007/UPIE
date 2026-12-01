@@ -1,0 +1,88 @@
+{
+  "ucp": {
+    "version": "2026-08-25",
+    "capabilities": {
+      "dev.ucp.shopping.catalog.search": [
+        { "version": "2026-08-25" }
+      ],
+      "com.example.shopping.functional_discovery": [
+        {
+          "version": "2026-12-01",
+          "extends": [
+            "dev.ucp.shopping.catalog.search",
+            "dev.ucp.shopping.catalog.lookup"
+          ]
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "a-100",
+      "title": "Motorcycle backpack with helmet holder",
+      "description": {
+        "plain": "Aerodynamic motorcycle backpack featuring an integrated external helmet holder, rain-resistant shell, and 15-inch padded laptop sleeve."
+      },
+      "url": "https://merchant-a.example.com/products/a-100",
+      "categories": [
+        { "value": "Luggage & Bags > Backpacks > Motorcycle Backpacks", "taxonomy": "merchant" }
+      ],
+      "price_range": {
+        "min": { "amount": 249900, "currency": "INR" },
+        "max": { "amount": 249900, "currency": "INR" }
+      },
+      "variants": [
+        {
+          "id": "a-100-blk",
+          "sku": "MG-BP-100-BLK",
+          "barcodes": [
+            { "type": "EAN", "value": "8901234560100" }
+          ],
+          "title": "Matte Black / 25L",
+          "description": { "plain": "Matte black edition" },
+          "price": { "amount": 249900, "currency": "INR" },
+          "availability": { "available": true, "status": "in_stock" }
+        }
+      ],
+      "capability_vocabulary_version": "2026-12-01",
+      "capability_assertions": [
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "value": "external_holder",
+          "state": "asserted",
+          "source_value": "helmet_holder: yes",
+          "evidence_ids": ["ev-a-1"],
+          "vocabulary_version": "2026-12-01"
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "rain_resistant",
+          "state": "asserted",
+          "source_value": "rain_resistant: yes",
+          "evidence_ids": ["ev-a-2"],
+          "vocabulary_version": "2026-12-01"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev-a-1",
+          "source_type": "merchant_listing",
+          "source_uri": "https://merchant-a.example.com/products/a-100",
+          "publisher": "MotoGear Direct",
+          "observed_at": "2026-12-01T10:00:00Z",
+          "status": "source_attributed",
+          "scope": "exact_model"
+        },
+        {
+          "evidence_id": "ev-a-2",
+          "source_type": "merchant_listing",
+          "source_uri": "https://merchant-a.example.com/products/a-100",
+          "publisher": "MotoGear Direct",
+          "observed_at": "2026-12-01T10:00:00Z",
+          "status": "source_attributed",
+          "scope": "exact_model"
+        }
+      ]
+    }
+  ]
+}

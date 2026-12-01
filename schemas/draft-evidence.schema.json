@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/draft-evidence.schema.json",
+  "title": "Draft Product Evidence",
+  "description": "NON-NORMATIVE research schema. Not an official UCP schema. Captures provenance, verification status, freshness, and scope for a product capability claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "source_type",
+    "status"
+  ],
+  "properties": {
+    "ucp": {
+      "type": "object",
+      "description": "Reserved UCP ambient protocol namespace.",
+      "additionalProperties": true
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "manufacturer_document",
+        "certification",
+        "independent_test",
+        "merchant_listing",
+        "seller_claim",
+        "customer_report",
+        "visual_inference",
+        "model_extraction",
+        "other"
+      ]
+    },
+    "source_uri": {
+      "type": "string",
+      "format": "uri",
+      "description": "HTTPS URI or controlled source identifier. Must be validated for SSRF before any fetch."
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "claim_value": {
+      "description": "Raw or quoted claim value from this specific evidence source, preserved for conflict inspection."
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verification_method": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "source_attributed",
+        "independently_verified",
+        "expired",
+        "disputed"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "exact_variant",
+        "exact_model",
+        "product_family",
+        "batch",
+        "generic_category"
+      ],
+      "description": "Specificity of this evidence relative to product vs variant."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

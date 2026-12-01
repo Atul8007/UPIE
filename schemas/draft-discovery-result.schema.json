@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/draft-discovery-result.schema.json",
+  "title": "Draft Functional Discovery Result",
+  "description": "NON-NORMATIVE research schema. Not an official UCP schema. Represents one attributed merchant product/variant evaluated against a Functional Discovery Intent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "merchant",
+    "product",
+    "relationship",
+    "feature_assessments"
+  ],
+  "properties": {
+    "ucp": {
+      "type": "object",
+      "description": "Reserved UCP ambient protocol namespace.",
+      "additionalProperties": true
+    },
+    "merchant": {
+      "type": "object",
+      "required": ["merchant_id"],
+      "properties": {
+        "merchant_id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "profile_uri": { "type": "string", "format": "uri" },
+        "extension_negotiated": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "product": {
+      "type": "object",
+      "required": ["product_id"],
+      "properties": {
+        "product_id": { "type": "string", "minLength": 1 },
+        "variant_id": { "type": "string" },
+        "title": { "type": "string" },
+        "brand": { "type": "string" },
+        "barcodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "value"],
+            "properties": {
+              "type": { "type": "string" },
+              "value": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "product_uri": { "type": "string", "format": "uri" },
+        "price": {
+          "type": "object",
+          "required": ["amount", "currency"],
+          "properties": {
+            "amount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Selling price in ISO 4217 minor units, aligned with UCP common/types/price.json."
+            },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "observed_at": { "type": "string", "format": "date-time" }
+          },
+          "additionalProperties": false
+        },
+        "availability": {
+          "type": "object",
+          "properties": {
+            "available": { "type": "boolean" },
+            "status": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "identity_cluster_id": {
+      "type": "string",
+      "description": "Optional cross-merchant canonical cluster ID when corroborated by GTIN/EAN/MPN evidence; never replaces merchant product_id/variant_id."
+    },
+    "relationship": {
+      "type": "string",
+      "enum": [
+        "exact_identity",
+        "same_model_variant",
+        "functional_equivalent",
+        "functional_substitute",
+        "partial_match",
+        "visual_similarity",
+        "category_match",
+        "unclassified"
+      ]
+    },
+    "fallback": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when returned via standard UCP catalog.search fallback without functional capability negotiation."
+    },
+    "feature_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["capability_id", "status"],
+        "properties": {
+          "capability_id": { "type": "string" },
+          "importance": { "type": "string", "enum": ["required", "preferred", "excluded"] },
+          "status": {
+            "type": "string",
+            "enum": ["match", "no_match", "unknown", "conflicted", "not_applicable"]
+          },
+          "explanation": { "type": "string" },
+          "evidence_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "unmet_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unknown_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "conflicted_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "draft-evidence.schema.json" }
+    },
+    "match_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "score_method": {
+      "type": "string"
+    },
+    "freshness": {
+      "type": "object",
+      "properties": {
+        "observed_at": { "type": "string", "format": "date-time" },
+        "stale": { "type": "boolean" },
+        "revalidate_via": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

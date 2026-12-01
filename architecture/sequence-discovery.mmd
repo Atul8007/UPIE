@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant User as Shopper
+  participant Agent as AI Agent
+  participant Coord as Discovery Coordinator
+  participant A as Merchant A UCP
+  participant B as Merchant B UCP
+  participant Match as Normalizer/Matcher
+  User->>Agent: Find backpack with required capabilities
+  Agent->>Coord: Submit structured discovery intent
+  Coord->>A: Resolve profile and negotiate capabilities
+  Coord->>B: Resolve profile and negotiate capabilities
+  Coord->>A: Catalog search + negotiated extension inputs
+  Coord->>B: Catalog search + negotiated extension inputs
+  A-->>Coord: Merchant A products and assertions
+  B-->>Coord: Merchant B products and assertions
+  Coord->>Match: Normalize values, preserve evidence/source
+  Match-->>Coord: Feature assessments and relationship types
+  Coord-->>Agent: Attributed results + unknowns + partial failures
+  Agent-->>User: Explain alternatives and limitations
+  Note over Agent,A: Revalidate price, availability and variant with merchant before checkout

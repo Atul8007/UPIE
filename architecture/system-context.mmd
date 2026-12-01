@@ -1,0 +1,16 @@
+flowchart TD
+  Shopper[Shopper] --> Agent[AI shopping agent / platform]
+  Agent --> UCP[UCP profile discovery and capability negotiation]
+  UCP --> Coord[Optional cross-merchant discovery coordinator]
+  Coord --> A[Merchant A UCP catalogue]
+  Coord --> B[Merchant B UCP catalogue]
+  Coord --> C[Merchant C UCP catalogue]
+  A --> DataA[(Merchant A catalogue source of truth)]
+  B --> DataB[(Merchant B catalogue source of truth)]
+  C --> DataC[(Merchant C catalogue source of truth)]
+  A --> Norm[Normalization, identity and evidence processing]
+  B --> Norm
+  C --> Norm
+  Norm --> Match[Functional matching and result aggregation]
+  Match --> Agent
+  Agent --> Checkout[Merchant UCP checkout / transaction revalidation]

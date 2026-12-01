@@ -1,0 +1,28 @@
+flowchart TD
+  subgraph UntrustedClient["Trust Boundary 1: Untrusted User / Agent Input"]
+    Intent["User intent (reference + requirements)"]
+  end
+
+  subgraph Coordinator["Trust Boundary 2: Discovery Coordinator (Validated Core)"]
+    Validate["Validate intent schema & bounds"]
+    AuthCheck["UCP profile fetch + authority binding + RFC 6890 IP guard"]
+    Neg["Capability intersection & orphan pruning"]
+    Fanout["Bounded, consented merchant fan-out"]
+    Norm["Normalize vocabulary & UN/CEFACT Rec20 units; strip raw prompt instructions"]
+    Evidence["Preserve source_type, status, scope & conflicts"]
+    Identity["Cluster exact identity via GTIN/EAN while keeping merchant attribution"]
+    Eligibility["Apply hard constraints (unknown != match)"]
+    Rank["Rank by preferred capabilities & calibrated score"]
+    Explain["Generate feature assessments, unmet & unknown lists"]
+  end
+
+  subgraph UntrustedMerchant["Trust Boundary 3: Untrusted External Merchant Content"]
+    Raw["Merchant catalog responses / descriptions / URLs"]
+  end
+
+  Intent --> Validate --> AuthCheck --> Neg --> Fanout
+  Fanout -->|Negotiated extension or fallback| Raw
+  Raw -->|Untrusted data only; never execute instructions| Norm
+  Norm --> Evidence --> Identity --> Eligibility --> Rank --> Explain
+  Explain --> Result["Attributed discovery result + freshness + coverage"]
+  Result -->|Before purchase| Revalidate["Live UCP Lookup / Checkout revalidation"]

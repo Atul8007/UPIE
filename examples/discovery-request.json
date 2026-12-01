@@ -1,0 +1,45 @@
+{
+  "category": "backpack",
+  "reference_product": {
+    "brand": "Ducati",
+    "category": "backpack"
+  },
+  "required_capabilities": [
+    {
+      "capability_id": "backpack.helmet_carry.method",
+      "importance": "required",
+      "operator": "in",
+      "value": [
+        "integrated_compartment",
+        "external_holder",
+        "external_net"
+      ]
+    }
+  ],
+  "preferred_capabilities": [
+    {
+      "capability_id": "backpack.water_protection.level",
+      "importance": "preferred",
+      "operator": "in",
+      "value": [
+        "waterproof",
+        "water_resistant",
+        "rain_resistant"
+      ]
+    },
+    {
+      "capability_id": "backpack.laptop_compartment.present",
+      "importance": "preferred",
+      "operator": "equals",
+      "value": true
+    }
+  ],
+  "brand_policy": "any",
+  "budget": {
+    "currency": "INR",
+    "maximum_amount": 300000
+  },
+  "condition": "new",
+  "market": "IN",
+  "limit": 20
+}

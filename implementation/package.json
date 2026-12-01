@@ -1,0 +1,25 @@
+{
+  "name": "upie-ucp-functional-discovery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Research prototype for UCP Functional Product Discovery (non-normative)",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate:schemas": "node --experimental-strip-types packages/conformance/src/validate-fixtures.ts",
+    "test": "node --test packages/conformance/src/conformance.test.ts",
+    "eval": "node --experimental-strip-types packages/conformance/src/eval-report.ts",
+    "demo": "node --experimental-strip-types packages/discovery-coordinator/src/demo.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
