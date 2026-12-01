@@ -23,3 +23,4 @@
 - How should a merchant revoke coordinator access or specify per-field caching TTLs beyond HTTP `Cache-Control`?
 - When third-party certifications or independent lab tests are attached as `evidence[]`, should UCP adopt cryptographic signed attestations (matching UCP `signals` JWK verification or W3C Verifiable Credentials) to prevent seller spoofing?
 - What calibration criteria should govern `match_score` across heterogeneous implementations so shoppers can compare scores safely?
+

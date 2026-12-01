@@ -40,3 +40,4 @@ The local proof-of-concept runs in-process over real loopback HTTP servers (`127
 - **Extension unsupported:** Standard `POST /catalog/search` fallback runs without `functional_intent`; results are tagged `fallback: true`, `relationship: "unclassified"`.
 - **Merchant timeout / outage:** Coordinator returns healthy merchant results alongside per-merchant `source_statuses[]` (`timeout`/`error`) and `coverage_disclosure`.
 - **Missing or conflicting attributes:** Missing/generic-scope stays `unknown`; conflicting claims stay `conflicted`; neither is promoted to a full match.
+

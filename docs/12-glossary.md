@@ -24,3 +24,4 @@
 - **Hard constraint:** Mandatory or excluded requirement that gates full-match eligibility.
 - **Soft preference:** Desirable feature affecting ranking within an eligibility tier without disqualifying.
 - **Conformance:** Demonstrated compliance with composed UCP schemas, negotiation rules, semantic invariants, and security boundaries.
+

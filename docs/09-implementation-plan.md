@@ -33,3 +33,4 @@
 - **Runtime & Language:** TypeScript + Node.js (`v26.4.0`), native `node:http` & `node:test`.
 - **Schema Validation:** Ajv Draft 2020-12 (`ajv/dist/2020.js` + `ajv-formats`) against the 53-file pinned UCP schema subset (`d4f28a0`).
 - **Optional Local Persistence:** Docker Compose PostgreSQL + `pgvector` (`implementation/deployment/local/docker-compose.yml`).
+

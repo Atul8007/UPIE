@@ -27,3 +27,4 @@ The TypeScript + Node.js proof-of-concept under `implementation/` runs end-to-en
 ## Current status disclaimer
 
 Research & experimental prototype only. `com.example.shopping.functional_discovery` is a **non-normative** vendor extension, not an official `dev.ucp.*` specification, and has not been submitted as an approved UCP Enhancement Proposal.
+
