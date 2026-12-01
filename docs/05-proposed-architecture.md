@@ -1,4 +1,4 @@
-# 05 — Proposed Architecture
+# 05 — Proposed Architecture (UPIE — Universal Product Intelligence Engine)
 
 ## Architecture principles
 

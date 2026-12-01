@@ -46,7 +46,7 @@ async function main() {
     const intent = JSON.parse(fs.readFileSync(INTENT_PATH, "utf8")) as DiscoveryIntent;
     const response = await coordinator.discover(intent);
 
-    console.log("=== UCP Functional Product Discovery Demo ===");
+    console.log("=== UPIE — Universal Product Intelligence Engine (Demo) ===");
     console.log("Coverage:", response.coverage_disclosure);
     console.log("\nMerchant negotiation statuses:");
     for (const st of response.source_statuses) {

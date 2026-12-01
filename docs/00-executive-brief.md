@@ -2,7 +2,7 @@
 
 ## Project
 
-**UPIE — UCP Functional Product Discovery:** a research and prototype engineering project demonstrating how Universal Commerce Protocol (UCP) participants can express structured product capabilities, submit requirement-relative discovery intents, and return comparable, evidence-backed alternatives across independent merchants.
+**UPIE — Universal Product Intelligence Engine:** a research and prototype engineering project demonstrating how Universal Commerce Protocol (UCP) participants can express structured product capabilities, submit requirement-relative discovery intents, and return comparable, evidence-backed alternatives across independent merchants.
 
 ## One-line idea
 

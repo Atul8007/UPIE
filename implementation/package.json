@@ -2,7 +2,7 @@
   "name": "upie-ucp-functional-discovery",
   "version": "0.1.0",
   "private": true,
-  "description": "Research prototype for UCP Functional Product Discovery (non-normative)",
+  "description": "UPIE (Universal Product Intelligence Engine) — research prototype for UCP functional product discovery (non-normative)",
   "type": "module",
   "workspaces": [
     "packages/*"

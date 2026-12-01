@@ -1,6 +1,6 @@
-# Implementation Packages
+# UPIE — Universal Product Intelligence Engine (Implementation Packages)
 
-Runnable TypeScript + Node.js proof-of-concept implementing [ADR-001](../architecture/decisions/ADR-001-integration-strategy.md) against the pinned UCP baseline (`Universal-Commerce-Protocol/ucp` @ `d4f28a0`).
+Runnable TypeScript + Node.js proof-of-concept for **UPIE (Universal Product Intelligence Engine)** implementing [ADR-001](../architecture/decisions/ADR-001-integration-strategy.md) against the pinned UCP baseline (`Universal-Commerce-Protocol/ucp` @ `d4f28a0`).
 
 ## Packages
 

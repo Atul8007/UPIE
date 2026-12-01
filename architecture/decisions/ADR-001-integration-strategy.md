@@ -1,4 +1,4 @@
-# ADR-001 — Integration Strategy for Functional Product Discovery
+# ADR-001 — Integration Strategy for UPIE (Universal Product Intelligence Engine)
 
 - **Status:** Accepted for Research & Prototype (Non-Normative Vendor Extension)
 - **Date:** 2026-12-01

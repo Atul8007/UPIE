@@ -1,4 +1,4 @@
-# 07 — Protocol Design (Non-Normative Vendor Extension)
+# 07 — Protocol Design — UPIE (Universal Product Intelligence Engine)
 
 ## Status
 
