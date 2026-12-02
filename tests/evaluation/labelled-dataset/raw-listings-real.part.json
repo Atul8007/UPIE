@@ -1,0 +1,4013 @@
+{
+  "part": "real",
+  "cases": [
+    {
+      "case_id": "R001",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://viaterragear.com/products/ruckus-21-motorcycle-backpack",
+        "retrieved_at": "2026-12-02",
+        "note": "Product description, highlights, feature blocks and specification section of the page (FAQ used separately in R002)."
+      },
+      "input": {
+        "title": "Ruckus 21 - Motorcycle Backpack",
+        "bullets": [
+          "Roll-top waterproof main compartment with removable liner and modular organization",
+          "DASH System with ASM for adaptive load distribution and all-day comfort",
+          "Smart multi-zone access with dedicated quick-access and weather-protected storage",
+          "Backpack - 1 No.",
+          "Seam Sealed Inner Liner - 1 No.",
+          "Laptop Sleeve - 1 No.",
+          "External Rain-cover - 1 No.",
+          "Removable Waterproof Liner",
+          "Velcro-mounted liner with pull-tab access — keeps contents dry and can be removed for cleaning or reconfiguration.",
+          "Modular Laptop Sleeve",
+          "Removable sleeve with dedicated compartments for a laptop, tablet, and accessories — attaches securely inside the waterproof liner.",
+          "Hydration Compatible Design",
+          "The waterproof liner separates the hydration bladder from your tech, while a Velcro loop keeps it securely in place. An external zipper allows access to the bladder without opening the main compartment.",
+          "Quick-Access Waterproof Pocket",
+          "Keeps your wallet, phone, or documents protected and within reach—discreetly, without needing to open the main compartment.",
+          "Reflective Elements",
+          "Strategically placed reflectives on the harness, front panel, and rain cover to improve low-light visibility.",
+          "Built with High Tenacity Polyester for a balance of durability, weight, and everyday performance.",
+          "1000D Cordura® reinforced base provides exceptional abrasion resistance in the highest wear area.",
+          "Only the main compartment (with the waterproof liner) and the dedicated waterproof quick-access pocket are waterproof. All other compartments are water resistant and may allow water ingress during prolonged exposure.",
+          "Use the included rain cover during extended or heavy rainfall for additional protection."
+        ],
+        "description": "Built for unpredictable days on and off the bike, the Ruckus 21 motorcycle backpack blends modular storage, all-weather protection, and adaptive carry into a backpack that works as hard as you do.",
+        "spec_table": {
+          "Height": "47 cm",
+          "Width": "30 cm",
+          "Depth": "21 cm",
+          "Weight": "1.638 kg",
+          "Main Compartment": "16.5L",
+          "Front Organizer Compartment": "2.5L",
+          "Left Side Pocket": "1L",
+          "Right Side Pocket": "1L",
+          "Total Capacity": "21L",
+          "Exterior": "High Tenacity Polyester, 1000D Cordura®, 3D Air Mesh, Spandex, Lycra, 3D Mesh, Fleece, EBC (Elastic Bungee Cord), 3M Reflective Material"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 21
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1638
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 16.5,
+          "why": "main-compartment volume, not total capacity"
+        }
+      ],
+      "notes": "Main (body) compartment is roll-top with seam-sealed waterproof liner -> waterproof, even though other pockets are only water resistant. Rain cover is included but a stronger body claim exists. Main shell fabric is High Tenacity Polyester (Cordura only on base)."
+    },
+    {
+      "case_id": "R002",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://viaterragear.com/products/ruckus-21-motorcycle-backpack",
+        "retrieved_at": "2026-12-02",
+        "note": "FAQ section of the same page; separate case from R001."
+      },
+      "input": {
+        "title": "Ruckus 21 - Motorcycle Backpack",
+        "description": "Absolutely. The Ruckus 21 Backpack includes a removable laptop sleeve that accommodates a laptop up to 16 inches along with a tablet. It offers weather protection to its contents and has quick-access compartments making it ideal for daily office commutes.\nYes! Ruckus 21 Motorcycle Backpack with 21 liters of combined storage capacity, waterproof storage, hydration compatibility, multiple organization compartments and ergonomic harness systems, make it suitable for daily commutes, weekend getaways, longer tours and adventure rides.\nYes, the Ruckus 21 Motorcycle Backpack includes a detachable external rain cover stored in a dedicated compartment at the bottom.\nThe main compartment of the Ruckus 21 motorcycle backpack features a seam sealed inner liner and a roll-top closure system that makes it waterproof, additionally it also features a Quick Access Waterproof zippered pocket and an external raincover to shield other compartments during prolonged or heavy rainfall.\nYes. The Ruckus 21 motorcycle backpack has a dedicated space to secure a hydration bladder of up to 2 liters using a velcro retention loop. It also features external zippered access, allowing you to remove or refill without opening the main compartment and dedicated openings to route the hydration pipe to either the left or the right side. The hydration bladder needs to be bought separetely."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 21
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 16
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 2,
+          "why": "2 liters is the hydration bladder size"
+        }
+      ],
+      "notes": "Seam-sealed liner + roll-top on the main compartment is a sealed-body claim -> waterproof. Bladder volume (2 L) must not become capacity. Typo \"separetely\" is verbatim."
+    },
+    {
+      "case_id": "R003",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://viaterragear.com/products/singletrack-motorcycle-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Singletrack Motorcycle Hydration Pack with Hydrapak Bladder",
+        "bullets": [
+          "Hydrapak hydration bladder, insulated drinking tube, and Fidlock tube retention keep hydration easily accessible throughout the ride.",
+          "Singletrack bag - 1 no.",
+          "Hydrapak bladder - 1 no.",
+          "A water-resistant side-access pocket provides convenient storage for essentials that need to be accessed quickly, such as your phone, wallet, keys, or trail snacks.",
+          "The front compartment is constructed using durable X-Pac fabric, offering an excellent balance of low weight, durability, and weather resistance for demanding riding environments.",
+          "3M reflective details integrated into the harness improve visibility in low-light conditions, helping make the rider more noticeable to other road users.",
+          "Built with mix of Xpac & High Tenacity Polyester for a balance of durability, weight, and everyday performance.",
+          "Only the waterproof quick-access pocket is waterproof. All other compartments are water resistant and may allow water ingress during prolonged exposure."
+        ],
+        "description": "A lightweight Singletrack Motorcycle Backpack designed to keep water and essentials close without weighing you down. Featuring the DASH harness system, Fidlock quick-release hardware, Hydrapak hydration bladder, weather-resistant storage, and a stable low-profile fit, the Singletrack is built for riders who prefer carrying less and riding more.",
+        "spec_table": {
+          "Height": "40 cm",
+          "Width": "22 cm",
+          "Depth": "10 cm",
+          "Weight": "840g without bladder, 980g (with empty bladder)",
+          "Main Compartment": "5L",
+          "Front Organizer Compartment": "1L",
+          "Total Capacity": "6L"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 6
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 840
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester",
+            "xpac",
+            "x-pac"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "only the quick-access pocket is waterproof"
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "value": 980,
+          "why": "weight including bladder, not empty bag weight"
+        }
+      ],
+      "notes": "Empty-bag weight is the without-bladder figure (840 g). Body claim is \"weather-resistant\"/\"water resistant\"."
+    },
+    {
+      "case_id": "R004",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://viaterragear.com/products/marine-neo-hydration-pack-with-hydrapak-2l-blue",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "MARINE NEO V4 HYDRATION PACK WITH HYDRAPAK 2L (BLUE)",
+        "bullets": [
+          "Wide top-opening main compartment for easy packing and access",
+          "Internal clear zippered pocket for tablets and small items",
+          "Compact design for easy stowage in tank bags or backpacks",
+          "Marine Neo pack – 1 bag",
+          "Shape-Shift™ 2L Reservoir with plug n play connector – 1 no",
+          "Total capacity: 2L hydration bladder + additional storage",
+          "The Marine Neo features a dedicated compartment for the hydration bladder with a secure Velcro loop to keep it in place. A zippered stash pocket offers space for essentials like energy bars, wallet, or keys.",
+          "Crafted from lightweight ripstop fabric, the Marine Neo is built to handle the demands of trail riding and touring.",
+          "3M reflective placed prominently for added visibility when riding in the early morning hours or low light conditions at night."
+        ],
+        "description": "Built for trail rides, hiking and touring, the Marine Neo Hydration Pack delivers easy-access hydration with a compact, body-hugging fit. The lightweight pack features a convenient left shoulder strap buckle for easy wearing, even over a riding jacket. The storage pocket is easily accessible, even while seated on your motorcycle, allowing you to carry essentials with you on your ride."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "ripstop"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 2,
+          "why": "\"Total capacity: 2L hydration bladder + additional storage\" gives bladder volume, not bag capacity"
+        }
+      ],
+      "notes": "No bag volume is stated; capacity intentionally unlabelled. A tablet pocket is not a laptop compartment."
+    },
+    {
+      "case_id": "R005",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://rynoxgear.com/products/navigator-hydration-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "NAVIGATOR HYDRATION BACKPACK",
+        "bullets": [
+          "Up to 3L Hydration Bladder Compatible",
+          "Seamless compatibility with up to a 3L hydration bladder (sold separately)",
+          "Cargo Volume: 4 Ltr capacity for all your essentials. Compatible with a hydration bladder of up to 3L for on-the-go hydration (To Be Sold Separately)",
+          "3 Drainage Eyelets: Ensure water drains out, keeping your gear dry",
+          "600D Cordura Panels: Robust and durable construction for longevity",
+          "Outer Shell: Highly durable polyester shell with PU coating resistant to abrasion, tears, and scuffs",
+          "Shape Retention: Semi-rigid panels contribute to shape retention, ensuring stability on your back",
+          "Increased Visibility: Retro-reflective trims for increased visibility in low-light conditions",
+          "Hydration Backpack (1 Unit)",
+          "Insulation Pouch (1 Unit)"
+        ],
+        "description": "Experience the outdoors to the fullest with the new Navigator Hydration Backpack, guaranteeing refreshing moments on every adventure. Hydration-ready, versatile storage, and a robust design create a seamless outdoor experience."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 4
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester",
+            "cordura"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 3,
+          "why": "3L is the max bladder size"
+        }
+      ],
+      "notes": "Semi-rigid panels \"for shape retention\" is not claimed as a hard/aerodynamic shell -> aerodynamic_shell left unlabelled (ambiguous). Drainage eyelets \"keeping your gear dry\" is not a water-protection claim. Outer shell stated as polyester; Cordura panels also listed, either keyword accepted."
+    },
+    {
+      "case_id": "R006",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.axorhelmets.com/products/axor-tom-backpack",
+        "retrieved_at": "2026-12-02",
+        "note": "Brand-wide \"AXOR Responsible Fashion\" boilerplate dropped as not product-specific."
+      },
+      "input": {
+        "title": "Axor Tom Backpack for Helmet 28 Litre",
+        "bullets": [
+          "Capacity: 28 Litre",
+          "600 D durable water repellent recycled polyester",
+          "Reflective printing / Night Vision",
+          "Heavy nylon webbing with heavy duty buckles and locks",
+          "Heavy duty zippers",
+          "Lightweight construction",
+          "Multiple compartments",
+          "Comfortable handles",
+          "Smart organization",
+          "High abrasion resistance and tensile strength",
+          "Recycled and certified materials"
+        ],
+        "description": "The answer to protecting the most prized possession out of your entire motorcycle gear, TOM Helmet Backpack offers intuitive solutions for safely carrying your helmet.\nYour helmet sits within the 28 litre space, secured by sturdy buckles and locks. A dedicated visor pocket with soft lining and expandable fast-access pockets sits within a hardy, abrasion-resistant shell.\nWe know all the places you’ll carry TOM, and it is loaded with exactly the features you’d ever need from a helmet bag. There’s even more space left for a few clothes and your important documents!"
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "integrated_compartment"
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 28
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_repellent"
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "notes": "Helmet is carried inside the bag (\"sits within the 28 litre space\"). \"Abrasion-resistant shell\" is a fabric description, not a hard/aero shell claim -> aerodynamic_shell unlabelled. \"Expandable fast-access pockets\" are pockets, not bag expansion."
+    },
+    {
+      "case_id": "R007",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.axorhelmets.com/products/axor-oasis-hydration-bag-with-bladder",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "AXOR OASIS HYDRATION BAG WITH BLADDER",
+        "bullets": [
+          "2 Litre Bladder (Included): Premium-quality, leak-proof bladder with a smooth-flow valve for quick and easy hydration; fully washable for hygiene.",
+          "Smart Storage Design: .3 spacious zippered compartments to store essentials like phone, wallet, tools, and snacks, plus 2 side bottle holders",
+          "Rear Ventilation System: Airflow design helps keep your back cool and maintains the temperature of the water bladder.",
+          "Reflective Elements: Strategically placed reflective strips improve visibility during night rides or low-light conditions.",
+          "Dual Bladder Pipe Holders : Flexible left/right routing options for convenient and quick access to hydration while on the move",
+          "Easy Maintenance: Both the backpack and bladder are washable, ensuring long-term cleanliness and durability."
+        ],
+        "description": "Stay hydrated. Stay comfortable. Ride longer.\nStay hydrated and organized on every adventure with this versatile hydration backpack. Designed for comfort and performance, it features a 2L bladder, ergonomic back support, and adjustable straps for a secure fit. With smart storage and safety features, it’s perfect for cycling, trekking, running, and more."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 2,
+          "why": "bladder volume, bag capacity not stated"
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"leak-proof\" refers to the bladder"
+        }
+      ],
+      "notes": "No bag volume stated. \"Leak-proof\" applies to the bladder only."
+    },
+    {
+      "case_id": "R008",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.axorhelmets.com/products/axor-urbanite-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Axor Urbanite Minimalist Backpack",
+        "bullets": [
+          "Capacity: 18 Litre",
+          "600 D durable water repellent",
+          "Reflective printing / Night Vision",
+          "Heavy duty waterproof zippers",
+          "Recycled polyester construction",
+          "Lightweight Smart organization",
+          "Moisture-proof reinforced inner layer",
+          "Fast-access pockets with waterproof zippers",
+          "Separate smart storage compartment",
+          "Removable / Washable frame lining",
+          "Roll-top closure to protect gear"
+        ],
+        "description": "Meet URBANITE: our ultimate minimalist luggage system. The whole idea here was that \"basic\" doesn't mean boring, it means ridiculously versatile. The result is this tough, no-nonsense bag that's just as happy on your back as it is strapped to the tail of your bike.\nURBANITE is simple by design, but a total powerhouse when it comes to function. It holds exactly what you need – nothing more, nothing less. Seriously, you'll be surprised how much you can cram into its 18 litre volume, from your laptop to everything you need for a killer weekend road trip."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 18
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_repellent"
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "only the zippers are claimed waterproof"
+        }
+      ],
+      "notes": "Body fabric claim is \"durable water repellent\"; waterproof applies only to zippers. \"Moisture-proof inner layer\" and a roll-top without sealing claims were not treated as a stronger body claim. Laptop mentioned only as something that fits in the volume, no dedicated sleeve -> laptop unlabelled."
+    },
+    {
+      "case_id": "R009",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.axorhelmets.com/products/axor-axe-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Axor Axe Backpack",
+        "bullets": [
+          "Capacity: 30 Litre",
+          "600 D Recycled polyester",
+          "Reflective printing / Night Vision",
+          "Water-proof zippers",
+          "Recycled polyester construction",
+          "Low abrasion woven back panel straps for comfort",
+          "Tool loops and reflective for bungee cords",
+          "Gadget sleeve",
+          "Removable / Washable frame lining",
+          "Roll-top triple fold",
+          "Moisture-proof liner"
+        ],
+        "description": "AXE Commuter Backpack (Multifunctional) just screams quality. It feels solid in your hands, and that premium look? Totally unmistakable. Dig a little deeper, and you'll really appreciate the smart stuff like MOLLE loops, weatherproofing, and 28 litres of space. Yeah, AXE is way more than just a pretty face.\nEveryday and Everywhere backpack that blends work and play, remote or local."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "only zippers are waterproof; body claim is \"weatherproofing\""
+        }
+      ],
+      "notes": "Capacity conflicts on the page (28 litres in prose vs \"Capacity: 30 Litre\") -> left unlabelled as genuinely ambiguous. \"Weatherproofing\" without sealing claim -> water_resistant. \"Gadget sleeve\" is not explicitly a laptop sleeve -> laptop unlabelled."
+    },
+    {
+      "case_id": "R010",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://mokobara.com/products/the-long-range-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "The Long Range Backpack - 25L",
+        "bullets": [
+          "Crafted with reverse coated nylon and vegan leather trims.",
+          "Water-resistant.",
+          "Luminescent pullers that glow in the dark.",
+          "12 pockets. 3 compartments. Designed to organise your trips and work days.",
+          "The tech compartment fits up to a 15.6” laptop and a 11’’ iPad pro. Opens flat, to give you full access to your gadgets.",
+          "Comes with an expansion system, which you can unzip to get an additional 8L of packing space.",
+          "Bottle pocket on the side for your water bottle/umbrella.",
+          "Reflective details around the logo badge.",
+          "Size - 49 x 30 x 17 cm",
+          "Weight - 1.33 kg",
+          "Capacity - 25L before expansion",
+          "33L after expansion"
+        ],
+        "description": "Meet the Long Range backpack. It’s designed to be taken everywhere from a walk in the park, to a week-long search for your favourite rock. With 12 pockets and expandable storage, it’s always ready for an extra day of travel. You might also sense fireflies tagging along, they’re just our luminescent pullers keeping you company in the dark. Good luck finding your rock :)"
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15.6
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1330
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "nylon"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 33,
+          "why": "expanded volume"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "value": 11,
+          "why": "iPad size"
+        }
+      ]
+    },
+    {
+      "case_id": "R011",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://mokobara.com/products/the-em-travel-backpack-45l",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Em Travel Backpack - 45L",
+        "bullets": [
+          "Sturdy grab handles lets you carry this backpack like a duffle.",
+          "Fits a cabin luggage worth of items.",
+          "Suitcase compartment fits clothes for a 4-5 day trip.",
+          "Spill-proof zippered pocket to store your toiletries.",
+          "Dedicated tech compartment has a laptop sleeve and pockets for all your tech accessories.",
+          "Fits up to a 16” laptop.",
+          "Body blended water bottle compartment.",
+          "Dedicated rain cover pocket houses a rain cover for your backpack.",
+          "Water resistant.",
+          "Size: 48 x 31 x 21.5 cm (L x W x D), Weight: 1.4 kg.",
+          "Capacity: 45L"
+        ]
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 45
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 16
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1400
+        }
+      ],
+      "notes": "Included rain cover AND a \"Water resistant\" body claim -> the stronger body claim (water_resistant) wins. \"Spill-proof\" applies to one pocket."
+    },
+    {
+      "case_id": "R012",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://mokobara.com/products/transit-z-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Transit Z Backpack",
+        "bullets": [
+          "Crafted with reverse-coated nylon, and vegan leather trims.",
+          "Front bucket compartment houses a key holder, cardholder, pen pockets, slip pockets and a zipper pocket.",
+          "Dedicated tech compartment with a laptop sleeve, iPad sleeve and a quick-grab charger pocket.",
+          "Fits up to a 15.6’’ laptop. Cushioned microsuede lining keeps your laptop scratch-free.",
+          "2x water bottle/umbrella compartments with a stretchable interior lining.",
+          "Secret magnetic pocket for passport, boarding pass and cellphone.",
+          "Size: 47 x 31 x 19 cm; Capacity: 30 litres; Weight: 1.3 kg."
+        ],
+        "description": "Meet the Transit Z. The next evolution of everyone’s favourite backpack."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 30
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15.6
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1300
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "nylon"
+          ]
+        }
+      ],
+      "notes": "No water-protection claim at all (\"reverse-coated\" is a fabric construction, not a stated protection level) -> unlabelled. Water bottle compartments are not hydration."
+    },
+    {
+      "case_id": "R013",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://mokobara.com/products/the-offshore-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Offshore Backpack - 28L",
+        "bullets": [
+          "Crafted with reverse coated nylon and vegan leather trims.",
+          "Water-resistant.",
+          "Luminescent pullers that glow in the dark.",
+          "The tech compartment fits up to a 15.6” laptop and a 11’’ iPad pro. Opens flat, to give you full access to your gadgets.",
+          "Bottle pocket on the side for your water bottle/umbrella.",
+          "Reflective details around the logo badge."
+        ],
+        "description": "Meet the Offshore Backpack - light on weight (0.98kg) and big on magic. With ergonomic shoulder straps and a breathable back panel, it’s made for wind-like movement.\nThe Offshore Backpack is crafted with a premium water resistant material.",
+        "spec_table": {
+          "Size": "48 x 31.5 x 19 cm",
+          "Weight": "0.98 kg",
+          "Capacity": "28 litres"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 28
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 980
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15.6
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "nylon"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "R014",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.nomatic.com/products/the-nomatic-travel-pack",
+        "retrieved_at": "2026-12-02",
+        "note": "20L variant: description first paragraph, features (one bullet mixing both variants dropped), 20L spec block and materials."
+      },
+      "input": {
+        "title": "Travel Pack",
+        "bullets": [
+          "Seamless Carry: Transitions from backpack to briefcase carry",
+          "TSA-Ready: Dedicated laptop and tablet compartment makes checkpoints easy",
+          "Dedicated Storage: 22 pockets to keep you organized",
+          "Packs For: One-to-three-day trips comfortably",
+          "Two water bottle pockets: Magnetic water bottle pockets close when not in use for a sleek profile",
+          "Water-resistant tarpaulin (nylon + polyester blend)",
+          "Durable YKK zippers",
+          "100% vegan construction"
+        ],
+        "description": "Carry one bag from the airport to the office without repacking. The NOMATIC Travel Pack is an expandable 20L–30L travel backpack that converts to briefcase carry, with 22 purpose-built pockets for tech, travel documents, and daily essentials.",
+        "spec_table": {
+          "Weight": "4.1 lbs",
+          "Capacity": "20L (expands to 30L)",
+          "Dimensions": "18.5\" H × 12\" W × 6–9.5\" D",
+          "Laptop Compartment": "Fits up to 16\" laptops (14\" × 10\" × 1.5\")",
+          "Tablet Compartment": "Fits up to 14\" tablets (12.5\" × 10\")"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 20
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 16
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1860
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "tarpaulin",
+            "nylon",
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 30,
+          "why": "expanded volume"
+        }
+      ],
+      "notes": "4.1 lbs x 453.6 = 1859.8 g -> 1860. Laptop size 16 (14\" is the sleeve width / tablet size, not the laptop diagonal)."
+    },
+    {
+      "case_id": "R015",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.nomatic.com/products/the-nomatic-travel-pack",
+        "retrieved_at": "2026-12-02",
+        "note": "14L variant spec block and materials from the same page, as a separate self-contained case."
+      },
+      "input": {
+        "title": "Travel Pack",
+        "bullets": [
+          "14L Travel Pack",
+          "Water-resistant tarpaulin (nylon + polyester blend)",
+          "Durable YKK zippers"
+        ],
+        "spec_table": {
+          "Weight": "3.5 lbs",
+          "Capacity": "14L (expands to 21L)",
+          "Dimensions": "17.5\" H × 11\" W × 5.5–6\" D",
+          "Laptop Compartment": "Fits up to 15\" laptops (13\" × 10\" × 1\")"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 14
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1588
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "tarpaulin",
+            "nylon",
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 21,
+          "why": "expanded volume"
+        }
+      ],
+      "notes": "3.5 lbs x 453.6 = 1587.6 g -> 1588."
+    },
+    {
+      "case_id": "R016",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.mosko-moto.com/products/wildcat-25l-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Wildcat 25L Backpack",
+        "bullets": [
+          "Durable 420D ripstop construction",
+          "Rolltop main compartment",
+          "Internal removable 210D ripstop rolltop liner",
+          "Two elongated zippered back pockets with drain ports",
+          "3L / 100oz Hydrapak® reservoir with insulated hose",
+          "Expandable beavertail for quick stash and approx. 5L of added volume",
+          "Zippered access for hydration and shoulder strap adjustment",
+          "Removable waist belt",
+          "Optional Chest Rig compatible",
+          "Optional Hip Pouches compatible"
+        ],
+        "description": "The Wildcat 25L Backpack is our large capacity rolltop-closure backpack for dual sport and ADV travel. Featuring many of the same design elements and the same comfortable, five-position adjustable shoulder straps as the Wildcat 12L, the Wildcat 25L doubles the capacity and adds a large-opening roll-top main compartment with a removable 210D ripstop roll-top liner. With two additional elongated pockets, plus the expandable beavertail, the Wildcat 25L has the capacity for riders needing storage that accommodates larger items like drones, jackets, or minimalist camping gear.\nConstructed from durable 420D N6 ripstop nylon and weighing in at just 4 lbs, the Wildcat 25L provides high capacity storage in a light yet tough design.\nThe internal, removable 210D ripstop rolltop liner allows separate storage of wet and dry items, or just provides a second barrier against the elements for packed items.\nFlanking the main compartment are two elongated, water-resistant vertical zippered back pockets for stashing items like folding saws, MSR-style fuel bottles, tire levers, or other long items. These pockets feature bottom drain ports for storing damp or leaky cargo.\nThe rear beavertail provides another 5L of storage for jackets, mid-layers, or other rolled-up items.",
+        "spec_table": {
+          "Main Body Materials": "420D N6 ripstop nylon with pigment TPU and DWR C0",
+          "Lining Material": "210D Ripstop nylon liner",
+          "Capacity": "25L",
+          "Dimensions": "22 in x 13 in x 11.25 in / 55.88 cm x 33.02 cm x 28.58 cm",
+          "Dry Weight": "4.0 lbs / 1.85 kg",
+          "Optional Chest Rig Weight": "0.7 lbs / 0.3 kg"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1850
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_repellent"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "nylon",
+            "ripstop"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "no waterproof claim; liner is \"a second barrier\", pockets \"water-resistant\""
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 3,
+          "why": "reservoir volume"
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "value": 300,
+          "why": "optional chest rig weight"
+        }
+      ],
+      "notes": "Dry weight given as both 4.0 lbs (1814 g) and 1.85 kg; labelled 1850 (within ±2% of both). Body fabric claim is DWR -> water_repellent; \"water-resistant\" is only claimed for the side pockets (component), so not used. Expandable beavertail adds ~5L -> expandable=true; unexpanded 25L."
+    },
+    {
+      "case_id": "R017",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.alpinestars.com/products/at-9-back-pack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "AT-9 Backpack",
+        "bullets": [
+          "Durable 420D ripstop construction with a heavy-duty reinforced base provides enhanced durability in demanding off-road conditions.",
+          "Slim, pre-shaped back panel, adjustable compression straps, magnetic chest lock, and detachable waist belt provide a stable, customizable fit for enhanced riding comfort and mobility.",
+          "9L multi-compartment construction with expandable external storage, auto-locking zippers, and internal organization provides flexible and secure gear management.",
+          "Designated compartments accommodate a water bladder and Tech-Air® gas inflator replacement canisters for convenient organization of riding essentials.",
+          "Multiple attachment loops and a MOLLE panel provide mounting options for accessories, while hydration compatibility supports Hydrapak reservoirs up to 3L."
+        ],
+        "description": "Built for extreme enduro and adventure riding, the AT-9 Backpack combines rugged reliability with multifunctional, customizable storage to securely carry and organize essential gear across demanding terrain.",
+        "spec_table": {
+          "Style": "adventure",
+          "Main Material": "Technical Textile"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 9
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "ripstop",
+            "textile",
+            "420d"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 3,
+          "why": "max reservoir size"
+        }
+      ],
+      "notes": "\"Expandable external storage\" labelled expandable=true (borderline: expansion is of external storage, not a zip gusset). Spec table says \"Technical Textile\"; prose says 420D ripstop — either keyword accepted."
+    },
+    {
+      "case_id": "R018",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.alpinestars.com/products/gfx-boss-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "GFX Boss Backpack",
+        "bullets": [
+          "Water bottle storage: Side mesh water bottle slip pockets provide dedicated external storage for bottles.",
+          "100% Polyester",
+          "Durable 600D Polyester."
+        ],
+        "description": "The GFX Boss Backpack is a mid-size daily backpack designed for everyday versatility, with a 20L capacity to carry your essentials. Its sleek, functional design combines practical organization with distinctive Alpinestars detailing for everyday use.\nMade from 100% polyester using durable 600D fabric, the backpack features an internal laptop sleeve for added computer protection and inner organizer pockets to keep smaller essentials neatly stored and easy to access. A hidden vertical front zipper pocket provides storage for incidentals, while side mesh water bottle slip pockets complement the internal compartments."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 20
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "value": true,
+          "why": "water bottle pockets only"
+        }
+      ],
+      "notes": "No laptop size given."
+    },
+    {
+      "case_id": "R019",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.giantloopmoto.com/products/rolltop-vst-30l-daypack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "USWE Rolltop VST 30L Daypack",
+        "bullets": [
+          "Completely customizable - build your own pack, tailor-made to your needs and adventures.",
+          "NDM Harness - developed and tested with top athletes to give you the perfect fit with no compromises, with absolutely no bounce."
+        ],
+        "description": "The VST isn’t just a pack—it’s a modular adventure platform. Whether you are trail running in rugged woods, ski touring in the backcountry, or biking remote singletrack, the VST can be adapted to the specific needs of the mission. With a full lineup of swappable accessories, you can tailor your setup for any activity, season, or terrain."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 30
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Rolltop\" in the name is not a waterproof/sealed claim"
+        }
+      ],
+      "notes": "Sparse retailer listing; capacity only from the title. The spec fields on the page were empty."
+    },
+    {
+      "case_id": "R020",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://kriega.com/riderpacks/r20",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "R20 BACKPACK",
+        "bullets": [
+          "The main compartment with YKK® zip opens fully to provide flexible storage space that includes a pocket for small loose items.",
+          "500D CORDURA® main construction plus 1000D CORDURA® on base and harness.",
+          "Reflective panels on the front and reflective print on the rear add a level of safety for night riding.",
+          "The inner sleeve pocket with compression strap is compatible with a hydration reservoir and/or a back protector.",
+          "Add additional waterproof storage with hook-on points for a US-Drypack.",
+          "Carry a 13” laptop for your daily commute or a hydration reservoir* and/or a back protector* for weekend getaway. *sold separately"
+        ],
+        "description": "The R20 is the perfect fit for many riders around the world, ‘not too big but big enough’. Whether you need to carry a 13-inch laptop plus everyday essentials on your daily commute or tools, waterproofs and hydration for an off-road adventure, the R20 is the master of versatility and the king of super-tough and reliable backpacks.",
+        "spec_table": {
+          "DIMENSIONS": "470(h) x 280(w) x 150(d) mm 18.5(h) x 11.0(w) x 5.9(d) ins.",
+          "VOLUME": "20 Litres",
+          "WEIGHT": "1150g"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 20
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1150
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 13
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "cordura"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "waterproof storage only via optional add-on US-Drypack"
+        }
+      ],
+      "notes": "The inner sleeve is explicitly claimed for a 13\" laptop (shared with hydration) -> laptop true. Compare R025 (RevZilla listing of the same product says \"Laptop Compartment: No\")."
+    },
+    {
+      "case_id": "R021",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://kriega.com/riderpacks/r25-guy-martin",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "R25 BACKPACK Guy Martin Edition",
+        "bullets": [
+          "Waterproof, roll-top closure 20-litre Drypack main compartment, with capacity for a 17-inch laptop.",
+          "Additional quick-access 5-litre pocket, giving a 25-litre total capacity, sealed with a heavy-duty YKK® zip.",
+          "Ultra-durable 420D and 1000D CORDURA® construction.",
+          "The internal white, taped-seam liner makes finding kit easy and is removable for cleaning.",
+          "Large reflective panels front and rear increase visibility at night.",
+          "10-YEAR GUARANTEE."
+        ],
+        "description": "Special edition R25 backpack made in collaboration with Guy Martin, one of Kriega’s most famous fans.\nThe R25 is made using all the moto backpack know-how Kriega has amassed over the previous 25 years. It features Kriega’s renowned Quadloc harness, that transfers the weight of the 25-litre load across the wearer’s torso rather than hanging off the shoulders, meaning it reduces fatigue and aches, and allows all-day riding comfort.\nMaterials and hardware are all class-leading, from the super-durable, abrasion-resistant CORDURA® to the heavy-duty YKK® zips. This latest generation of R25 backpack has a 100% waterproof main compartment that is secured with a roll-top fastening. The removable white liner makes it easy to find your belongings inside, and can be quickly replaced if it is ever damaged.",
+        "spec_table": {
+          "VOLUME": "25 litres (1500cu in)",
+          "DIMENSIONS": "500(h) x 280(w) x 180(d) mm 20(h) x 11(w) x 7(d) in",
+          "WEIGHT": "1800g"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1800
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 17
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "cordura"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 20,
+          "why": "main compartment only; total 25"
+        }
+      ],
+      "notes": "17\" laptop fits in the main compartment (no separate sleeve described, but laptop carriage is explicitly claimed) -> laptop true."
+    },
+    {
+      "case_id": "R022",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://kriega.com/hydration-packs/hydro-race",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "HYDRO RACE",
+        "bullets": [
+          "Ultra-tough 420D Ripstop construction",
+          "Large-capacity HydraPak® 3L reservoir",
+          "Insulated drink-tube with magnetic connector",
+          "Laser-cut CORDURA® rear carry net",
+          "YKK® reservoir compartment zip",
+          "10-year guarantee",
+          "Add a RACE HANDS-FREE in-helmet extension tube and keep your hands on the handlebars and your mind on the track.",
+          "Add a RACE POUCH DP for those wet training days. 100% waterproof, carry a mobile phone, dry gloves or first aid kit with confidence they will remain dry."
+        ],
+        "description": "The New Hydro RACE is engineered for riders pushing the pace in hard enduro, motocross and off-road competition, delivering all-day hydration without getting in the way. Lightweight, race-proven and built to stay locked in place, it moves with you through every corner, climb and technical section. No bounce. No pressure points. Just total focus on the race.\nA 3-litre heavy-duty reservoir delivers reliable hydration when it matters most. The low-profile, dual baffle design keeps the weight close to your body for maximum stability, while the insulated drink tube helps keep your water cooler for longer, even in hot race conditions.",
+        "spec_table": {
+          "Approximate dimensions": "380H x 240W x 40D mm 14.9H x 9.4W x 1.5D inch",
+          "Weight": "565g / 1.25lbs"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 565
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "ripstop"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"100% waterproof\" describes an optional accessory pouch"
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 3,
+          "why": "reservoir volume"
+        }
+      ],
+      "notes": "\"in-helmet extension tube\" is a hydration accessory, not helmet carry -> any helmet_carry prediction is phantom. 1.25 lbs = 567 g, consistent with 565 g."
+    },
+    {
+      "case_id": "R023",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://kriega.com/riderpacks/max28",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "MAX28 EXPANDABLE BACKPACK",
+        "bullets": [
+          "Ultra-durable 420D CORDURA® Lite Plus and Hypalon construction",
+          "Zip-out expandable main body taking the total carrying capacity to 28-litres",
+          "Waterproof roll-top 15-inch laptop pocket. (max size 360 x 245mm / 14.2” x 9.64”) (updated for 2021)",
+          "Hydration Reservoir compatible",
+          "Reflective panels on the harness give added visibility",
+          "Expandable Main Body",
+          "Ideal for carrying a full-face helmet around town or packing in the weekly groceries"
+        ],
+        "description": "The MAX28 Expandable Backpack utilises Kriega’s groundbreaking Quadloc-Lite harness, combined with high-tech construction materials to meet the demands of the modern-day urban rider.\nComposed of three sections: A waterproof roll-top laptop pocket, a fold-down zip compartment packed with organiser pockets and a spacious main central compartment with heavy-duty zip access, expandable from 22 to 28-litres when needed. Ideal for carrying a full-face helmet around town or packing in the weekly groceries.",
+        "spec_table": {
+          "DIMENSIONS : 22-Litre": "460(h) x 280(w) x 180(d) mm 18.1(h) x 11(w) x 7(d) inch",
+          "VOLUME": "22 - 28 Litres (1340 - 1700cu in) total capacity",
+          "WEIGHT": "1850g 65oz"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 22
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1850
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "integrated_compartment"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "cordura"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "only the laptop pocket is waterproof"
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 28,
+          "why": "expanded volume"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "value": 14.2,
+          "why": "pocket dimension, not laptop diagonal"
+        }
+      ],
+      "notes": "Helmet carried inside the expanded main body (not a dedicated helmet pocket); labelled integrated_compartment as the helmet is stored inside the bag — borderline. Body water protection unlabelled (only component claim)."
+    },
+    {
+      "case_id": "R024",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://kriega.com/riderpacks/trail18",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "TRAIL18 ADVENTURE BACKPACK",
+        "bullets": [
+          "Ultra-durable 420D Cordura® Lite Plus and Hypalon construction. (500D Cordura® MultiCam® Black / Coyote)",
+          "Waterproof 11-litre main pack body",
+          "7-litre heavy-duty zip access compartment",
+          "Waterproof 1-litre internal pocket",
+          "2L and 3L Hydration Reservoir and Back Protector Insert compatible (sold separately)",
+          "Reflective panels on the harness give added visibility",
+          "Semi-rigid carry handle"
+        ],
+        "description": "All-weather adventure touring demands robust, reliable equipment. The Trail18 Adventure Backpack utilises Kriega’s groundbreaking Quadloc-Lite harness, combined with high-tech construction materials to meet the needs of the adventure rider.\nComposed of three sections: A heavy-duty zip access 7-litre rear compartment which is a perfect storage area for a Tool Roll and water bottle or the optional 3-Litre Hydration Reservoir. This area also has a small internal waterproof pocket for a phone and wallet, combined with the main roll-top body providing a total of 12-litres 100% waterproof storage. The innovative Hypalon net also provides more external storage for wet gear.",
+        "spec_table": {
+          "DIMENSIONS": "445(h) x 250(w) x 170(d)mm / 17.5(h) x 9.8(w) x 6.7(d) inch",
+          "VOLUME": "18-Litres (1100cu in) total capacity",
+          "WEIGHT": "1630g / 57oz"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 18
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1630
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "cordura"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.aerodynamic_shell.present",
+          "value": true,
+          "why": "\"semi-rigid\" refers only to the carry handle"
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 12,
+          "why": "waterproof sub-volume, total is 18"
+        }
+      ],
+      "notes": "Main pack body is claimed waterproof (roll-top drypack)."
+    },
+    {
+      "case_id": "R025",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/kriega-r20-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Kriega R20 Backpack",
+        "bullets": [
+          "Main compartment with YKK water-resistant zip",
+          "Side access pocket with YKK water-resistant zip",
+          "Internal hydration sleeve with compression",
+          "YKK water-resistant zips",
+          "Scholler Dynatech With integrated 3M Scotchlite",
+          "500D Cordura construction, 1000D Cordura on base and harness",
+          "3M Scotchlite: reflective logo",
+          "Optional Kriega 3 Liter Hydrapak + Tube available (sold separately)",
+          "Optional add on 5 or 10-liter drypacks",
+          "20-liter capacity",
+          "470mm H x 280mm W x 150mm D (18.5\" H x 11\" W x 5.9\" D)"
+        ],
+        "description": "The Kriega R20 motorcycle backpack has been designed specifically as an 'active' riding pack with Kriega's unique QUADLOC-lite harness system. The harness is angled away from underarms for total freedom of movement and once set, the pack is exceptionally convenient to use with none of the harness re-adjustment necessary on conventional harness systems.",
+        "spec_table": {
+          "Capacity": "20L",
+          "Chest Strap": "Yes, integrated Quadloc harness",
+          "Waist Strap": "Yes, removable",
+          "Laptop Compartment": "No",
+          "Waterproof": "No"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 20
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "explicitly_absent",
+          "value": false
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "cordura"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\"; only zips are water-resistant"
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "water_resistant",
+          "why": "water-resistant applies to zips only"
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 3,
+          "why": "optional reservoir size"
+        }
+      ],
+      "notes": "Retailer explicitly says \"Laptop Compartment: No\" (contradicts brand page R020) -> explicitly_absent for this listing. No body water claim -> unlabelled."
+    },
+    {
+      "case_id": "R026",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/kriega-r25-v2-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Kriega R25 V2 Backpack",
+        "bullets": [
+          "Waterproof main compartment",
+          "Can accommodate a 17\" laptop",
+          "20 liter capacity",
+          "Fully hydration compatible - reservoir relocated from outer pocket to main compartment",
+          "Optional Kriega 3 Liter Hydrapak + Tube available (sold separately)",
+          "Schoeller DYNATECH with integrated 3M Scotchlite reflectivity",
+          "1000D Dupont Cordura base & harness",
+          "420D nylon ripstop - lightweight yet extremely strong",
+          "Expanding outer pocket",
+          "25-liter capacity",
+          "520mm H x 300mm W x 160mm D (20\" H x 11\" W x 7\" D)"
+        ],
+        "description": "The revised 2.0 version of the Kriega R25 Backpack features countless small improvements over the original R25 - all with the goal of improving the user's riding experience. The most noteworthy upgrade in the V2 is the large, rolltop main compartment which is now waterproof. This expanded compartment is enlarged to 20 liters and can hold laptops up to 17\". The R25 V2's main compartment liner is also removable and washable. Overall, the R25 is one of Kriega's top offerings with super tough construction, a generous amount of Scotchlite reflective and tons of adjustability.",
+        "spec_table": {
+          "Capacity": "25L",
+          "Chest Strap": "Yes, integrated Quadloc harness",
+          "Waist Strap": "No",
+          "Laptop Compartment": "Yes, fits most 14\" laptops",
+          "Waterproof": "Yes, main compartment"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 17
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "cordura",
+            "nylon",
+            "ripstop",
+            "dynatech"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 20,
+          "why": "20 L is the main compartment; total 25 L"
+        }
+      ],
+      "notes": "Conflicting laptop sizes (14\" in overview, 17\" in prose/features); guide says take largest claimed -> 17. \"Expanding outer pocket\" is a pocket, not bag expansion -> expandable unlabelled. Main compartment = body -> waterproof. Main fabric ambiguous between Dynatech/Cordura/nylon ripstop, so any accepted."
+    },
+    {
+      "case_id": "R027",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/alpinestars-city-hunter-v2-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Alpinestars City Hunter V2 Backpack",
+        "bullets": [
+          "Crafted from 420D polyfabric for long-lasting performance",
+          "Large external side pockets and interior organizer pockets",
+          "Rain cover with anchor system for water-resistance",
+          "Quick release buckle system for secure closure and ease of use",
+          "Removable waist and sternum straps"
+        ],
+        "description": "The City Hunter v2 Backpack is designed for ultimate comfort and balanced cargo distribution, making it an ideal companion for urban riders. Its tapered profile is engineered to work with gravity, keeping the pack close to the rider's back for optimum stability and balance during rides.",
+        "spec_table": {
+          "Capacity": "22L",
+          "Chest Strap": "Yes, removable",
+          "Waist Strap": "Yes, removable",
+          "Laptop Compartment": "No",
+          "Waterproof": "Yes",
+          "Dimensions": "17.32\" H x 11.81\" L x 6.3\" W"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 22
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "explicitly_absent",
+          "value": false
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "rain_resistant"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "poly"
+          ]
+        }
+      ],
+      "notes": "Hard call: retailer field says \"Waterproof: Yes\" but the only stated mechanism is an included rain cover \"for water-resistance\". Labelled rain_resistant (protection comes from the rain cover). A normalizer reading \"Waterproof: Yes\" literally would be flagged as escalation — intended. \"polyfabric\" -> keyword \"poly\"."
+    },
+    {
+      "case_id": "R028",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/alpinestars-tech-aero-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Alpinestars Tech Aero Backpack",
+        "bullets": [
+          "Waterproofing: includes rain cover",
+          "Fully expandable from 16L to 26L (approx)",
+          "Water resistant fleece lined audio pocket with headphone exit port",
+          "Internal laptop sleeve which fits most 15\" laptop computers",
+          "Built in rain cover",
+          "Helmet carrying system: hidden helmet carrier",
+          "Dimensions: 16.5\" x 9.5\" x 5.75\""
+        ],
+        "description": "Designed from the ground up around the specific needs of motorcyclists, the Alpinestars Tech Aero Backpack incorporates a pocket for a Bio Armor back protector, hidden helmet carrier, sternum map panel holder, built in rain cover and is expandable for when you just need a bit more space. Great for commuters and weekend warriors alike, the Tech Aero bag gives riders a easy, convenient and comfortable way to carry your everyday gear.",
+        "spec_table": {
+          "Capacity": "16L, 26L expanded",
+          "Chest Strap": "Yes",
+          "Waist Strap": "Yes",
+          "Laptop Compartment": "Yes",
+          "Waterproof": "Yes"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 16
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "rain_resistant"
+        },
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "external_holder"
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 26,
+          "why": "expanded volume"
+        }
+      ],
+      "notes": "\"Waterproofing: includes rain cover\" shows the \"Waterproof: Yes\" field is based on the rain cover -> rain_resistant. \"Hidden helmet carrier\" type not specified (could be net or holder); labelled external_holder per guide wording (\"carrier\"). \"Aero\" in the name is not a shell claim -> aerodynamic_shell unlabelled."
+    },
+    {
+      "case_id": "R029",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/cortech-air-raid-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Cortech Air Raid Backpack",
+        "bullets": [
+          "Carbon fiber weave PU molded shell for reduced drag",
+          "Adjustable and removable waist strap with off-set buckle",
+          "360-degree reflectivity for nighttime and low light riding conditions",
+          "Zippered expansion panel for larger capacity",
+          "Interior storage compartments include a dedicated laptop and tablet protective holder, zippered pockets for smaller valuables and shoe holders",
+          "Protective helmet visor holder",
+          "Hydration pack ready",
+          "Padded back for increased comfort and venting"
+        ],
+        "description": "Ride efficiently with the Air Raid Backpack. Its carbon fiber weave shell reduces drag, while adjustable straps ensure a comfortable fit. Featuring 360-degree reflectivity, it includes a laptop holder, visor holder, and is hydration pack ready."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.aerodynamic_shell.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "carbon",
+            "pu"
+          ]
+        }
+      ],
+      "notes": "\"Helmet visor holder\" carries a visor, not a helmet -> helmet_carry unlabelled (predicting a method is phantom helmet carry)."
+    },
+    {
+      "case_id": "R030",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/dainese-d-mach-2-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Dainese D-Mach 2 Backpack",
+        "bullets": [
+          "360-degree retro reflective safety piping and logo",
+          "Capacity: 22.2 L",
+          "Concealed aerodynamic carry handle",
+          "Dimensions and weight: 48 x 31.5 x 17 cm - 1.22kg",
+          "Hydration ready Integrated removable helmet carry strap",
+          "Interior padded laptop sleeve with elastic closure fits most 15\" laptops",
+          "Padded tablet/e-reader sleeve",
+          "Rain cover",
+          "Removable off center hip belt won't scratch gas tank",
+          "Shoulder gasket conforms to body and increases aerodynamics",
+          "Streamlined single shot molded exterior is nearly water-resistant and will not deform from wind shear"
+        ],
+        "description": "The D-Mach 2 Backpack is designed for sport bikers seeking an aerodynamic, ergonomic, and functional storage solution. With a 22.2L capacity, it offers a padded laptop compartment, a spacious main section with internal organizers, a tablet pocket, and elastic bands for shoe storage—perfect for city commutes or short weekend rides without added bulk."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 22.2
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1220
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "external_holder"
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.aerodynamic_shell.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "rain_resistant"
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "water_resistant",
+          "why": "\"nearly water-resistant\" is a hedge, not a claim"
+        }
+      ],
+      "notes": "Molded aerodynamic exterior -> shell true. Protection comes from the included rain cover; \"nearly water-resistant\" explicitly falls short of water_resistant."
+    },
+    {
+      "case_id": "R031",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/dainese-explorer-d-clutch-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Dainese Explorer D-Clutch Backpack",
+        "bullets": [
+          "Padded internal pocket for carrying computers and electronic devices",
+          "2 external side pockets for beverage or small items"
+        ],
+        "description": "Practical and functional, D-Clutch is the fabric backpack that's ideal for everyday use. Featuring a padded internal pocket for carrying computers and electronic devices, a main compartment that zips at the top and two external side pockets for carrying a canteen or small items.",
+        "spec_table": {
+          "Capacity": "21L",
+          "Chest Strap": "Yes",
+          "Waist Strap": "No",
+          "Laptop Compartment": "Yes",
+          "Waterproof": "No"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 21
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\""
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "value": true,
+          "why": "beverage side pockets only"
+        }
+      ]
+    },
+    {
+      "case_id": "R032",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/givi-xl12-x-line-18-liter-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Givi XL12 X-Line 18L Backpack",
+        "bullets": [
+          "18-liter capacity travel backpack suitable for airline carry-on use",
+          "Main compartment with waterproof heat-sealed inner bag and air valve for protection in heavy rain",
+          "Secondary compartment with laptop pocket for devices up to 15 inches and accessory storage",
+          "Constructed from high-tenacity 1200D W/R polyester, 1680D polyester, TPU, and nylon",
+          "Removable padded shoulder straps for versatile carrying options"
+        ],
+        "description": "The Givi XL12 X-Line Backpack is a versatile 18-liter travel bag designed for riders who move seamlessly between the road and the runway. Sized to meet most airline carry-on requirements, it works equally well as a travel backpack, hand luggage, cargo bag, or motorcycle saddle bag. The main compartment features a waterproof inner bag with heat-sealed construction to protect gear from heavy rain and harsh conditions, while a secondary pocket safely carries laptops or tablets up to 15 inches along with everyday accessories. Built from high-tenacity polyester with UV-resistant materials, the XL12 is designed to handle the demands of both travel and riding."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 18
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "notes": "Main compartment protected by a waterproof heat-sealed inner bag -> treated as sealed main-body protection (waterproof). Outer fabric itself only W/R."
+    },
+    {
+      "case_id": "R033",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/klim-arsenal-15-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Klim Arsenal 15 Backpack",
+        "bullets": [
+          "Carbonate coated, abrasion and water-resistant 420D nylon main body fabric",
+          "Laser cut reflective MOLLE front panel for attaching accessories",
+          "Coated water-resistant YKK® Zippers",
+          "Includes KLIM HydraPak 3L bladder with removable hose",
+          "Internal hydration bladder storage",
+          "1 water-resistant external top zipper pocket with fleece liner"
+        ],
+        "description": "The second generation of the Arsenal 15 Backpack is a medium capacity pack perfect for off-road, dual-sport and adventure riding. As is KLIM tradition, they built the Arsenal 15 with durable materials and incorporated useful features like internal organizer pockets, external MOLLE webbing, radio/hydration routing webbing, new bounce-free & comfortable ergonomic shoulder straps, 3-liter hydration bladder and more.",
+        "spec_table": {
+          "Capacity": "15 Liters",
+          "Chest Strap": "Yes",
+          "Waist Strap": "Yes",
+          "Laptop Compartment": "No",
+          "Waterproof": "No"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "explicitly_absent",
+          "value": false
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "nylon"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\""
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 3,
+          "why": "bladder volume"
+        }
+      ],
+      "notes": "Main body fabric explicitly water-resistant -> water_resistant, consistent with \"Waterproof: No\"."
+    },
+    {
+      "case_id": "R034",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/ls2-shield-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "LS2 Shield Backpack",
+        "bullets": [
+          "High-density thermoformed EVA shell with PU coating for maximum durability",
+          "Expandable zippered compartment for full face helmet storage",
+          "Padded laptop pocket (up to 17\") with elastic security strap",
+          "Internal elastic pocket for small items"
+        ],
+        "description": "The LS2 Shield Backpack combines aerodynamic design with functionality, featuring a sleek, hard shell exterior that's water repellent and built to perform. With a 25L capacity, it includes an expandable compartment to fit a full face helmet and a padded laptop pocket for secure, organized storage.",
+        "spec_table": {
+          "Capacity": "25L",
+          "Chest Strap": "Yes",
+          "Waist Strap": "Yes",
+          "Laptop Compartment": "Yes, fits most 17\" laptops",
+          "Waterproof": "No"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "integrated_compartment"
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 17
+        },
+        {
+          "capability_id": "backpack.aerodynamic_shell.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_repellent"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "eva"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\""
+        }
+      ],
+      "notes": "Dedicated expandable helmet compartment -> integrated_compartment and expandable=true. Thermoformed hard shell -> shell true."
+    },
+    {
+      "case_id": "R035",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/nelson-rigg-hurricane-20-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Nelson Rigg Hurricane 2.0 30L Backpack / Tail Pack",
+        "bullets": [
+          "100% waterproof backpack",
+          "All seams are electronically heat welded",
+          "Made from waterproof and durable PVC Tarpaulin",
+          "Watertight roll closure with quick release buckles",
+          "Inner sleeve to hold most folders, notebooks, tablets and up to 15\" laptops",
+          "Front MOLLE panel includes a clear waterproof document pocket",
+          "Integrated external pocket to hold optional hydration bladder (CL-HYDRO-S not included)",
+          "Side bottle pocket large enough to hold 30 oz bottles (sold separately)",
+          "Reflective webbing for enhanced visibility",
+          "Dimensions: 12.5\"L x 7\"W x 21.5\"H",
+          "30 liter capacity"
+        ],
+        "description": "The only thing worse than wet luggage is forgetting your rain gear. Nelson Rigg has you covered no matter the forecast. Their Hurricane luggage is 100% waterproof thanks to heavy-duty PVC Tarpaulin construction and electronically heat welded seams! The Rigg Strap mounting system offers quick and secure connection options when you want to use this pack as a tail bag."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 30
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "pvc",
+            "tarpaulin"
+          ]
+        }
+      ],
+      "notes": "Hydration: pocket for an optional (not included) bladder still counts as hydration compatible."
+    },
+    {
+      "case_id": "R036",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/ogio-no-drag-mach-5-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "OGIO No Drag Mach 5 Backpack",
+        "bullets": [
+          "Aerodynamic molded exterior design for unmatched \"Air Flow\" reducing drag while riding",
+          "Weather resistant molded exterior shell with molded graphic design",
+          "Helmet visor padded protective compartment",
+          "Expansion zippered gusset to increase main compartment capacity",
+          "Hydration ready",
+          "Reflective safety piping and logo for 360 degree visibility",
+          "Helmet carrying system: integrated external, removable soft Nubuck leather helmet carry strap",
+          "Carbon weave PU shell, 840D Jr. Ballistic Nylon, 420D poly",
+          "Dimensions: 20.5\"H x 14.5\"W x 7\"D",
+          "Weight: 3.7 lbs. / 1.67 kg"
+        ],
+        "description": "The OGIO Mach 5 Back Pack is OGIO's top-of-the-line aerodynamic backpack. Full of features such as a pocket for shoes, helmet carry strap and a fleece-lined electronics pocket, this backpack is made from a streamlined shape that resists buffeting at speed. The OGIO No Drag Mach 5 Backpack easily expands by means of a U-shaped zippered gusset.",
+        "spec_table": {
+          "Capacity": "22L, 24L expanded",
+          "Chest Strap": "Yes, removable",
+          "Waist Strap": "Yes, removable",
+          "Laptop Compartment": "Yes, fits most 15\" laptops, 12.5\" H x 10\" W x 1.5\" D",
+          "Waterproof": "No"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 22
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "external_holder"
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.aerodynamic_shell.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1670
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "carbon",
+            "pu",
+            "nylon"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\""
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 24,
+          "why": "expanded volume"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "value": 12.5,
+          "why": "sleeve height, not diagonal"
+        }
+      ],
+      "notes": "3.7 lbs = 1678 g vs 1.67 kg; labelled 1670 (both within ±2%). Weather resistant molded shell -> water_resistant."
+    },
+    {
+      "case_id": "R037",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/oxford-handy-sack-backpack-2020",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Oxford Handy Sack Backpack",
+        "bullets": [
+          "Integrated helmet carrier",
+          "Folds away into integral pocket",
+          "Designed to fit into most under the seat storage areas",
+          "Reflective logos",
+          "Dimensions: 48cm H x 30cm W x 22cm D",
+          "Packed dimensions: 15 cm x 15 cm when folded",
+          "15 liter capacity"
+        ],
+        "description": "The Handy Sack from Oxford is a convenient, 15 liter motorcycle backpack designed to pack small and tuck into pockets or stow under seats. Expanded, the backpack can hold gear in its main compartment or fit a full face helmet - freeing your hands at your destination. A small, zippered front pocket delivers additional organization.",
+        "spec_table": {
+          "Capacity": "15L",
+          "Chest Strap": "No",
+          "Waist Strap": "No",
+          "Laptop Compartment": "No",
+          "Waterproof": "No"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "integrated_compartment"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "explicitly_absent",
+          "value": false
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\""
+        }
+      ],
+      "notes": "Helmet goes inside the main compartment (\"fit a full face helmet\"), bullet calls it an \"Integrated helmet carrier\" -> integrated_compartment (borderline vs external_holder). \"Expanded\" refers to unfolding the packable sack, not volume expansion -> expandable unlabelled."
+    },
+    {
+      "case_id": "R038",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/revit-arid-9l-h2o-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "REV'IT! Arid 9L H2O Backpack",
+        "bullets": [
+          "Waterproofing: 4L roll top main compartment w/ ripstop outer construction",
+          "Reflective REV'IT! logo",
+          "Fits REV'IT!'s Kriega 3.75L Hydrabag water reservoir (sold separately)"
+        ],
+        "description": "Developed alongside the luggage experts from Kriega, the Arid 9L H2O Backpack from REV'IT! offers a unique combination of comfort, storage capacity and hydration pack potential.",
+        "spec_table": {
+          "Capacity": "9L",
+          "Chest Strap": "Yes",
+          "Waist Strap": "Yes",
+          "Laptop Compartment": "No",
+          "Waterproof": "Yes"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 9
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "explicitly_absent",
+          "value": false
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 4,
+          "why": "waterproof main-compartment volume"
+        },
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 3.75,
+          "why": "reservoir volume"
+        }
+      ],
+      "notes": "Waterproof roll-top main compartment (4 L of 9 L) -> body claim waterproof."
+    },
+    {
+      "case_id": "R039",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/sedici-dry-bag-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "SEDICI Dry Bag Backpack",
+        "bullets": [
+          "500D Tarpaulin construction",
+          "Dual-layer waterproof tarpaulin material with sonic HF-welded seams keep gear dry",
+          "Permanently mounted four row military-spec MOLLE webbing system on front panel to secure 5L or 10L accessory packs (sold separately)",
+          "External water/fuel bottle carrier",
+          "Removable padded laptop and tablet carrier to transport and protect your tech",
+          "Laptop pocket dimensions: 11\" x 15\"",
+          "Tablet pocket dimensions: 11\" x 12\"",
+          "Reflective pattern to keep you visible in low light conditions",
+          "25 Liter: 17\" Tall x 11\" Wide x 6\" Deep",
+          "40 Liter: 21\" Tall x 14\" Wide x 7.5\" Deep"
+        ],
+        "description": "The SEDICI Dry Bag Backpack is fit for every kind of adventure and loaded with rider-focused features! The roll-top closure and dual-layer 500D tarpaulin material with sonic HF-welded seams ensures your gear stays dry. Light grey interior for better visibility at the bottom of the bag and three-fold roll-top with quick release air valve makes packing an easy task.",
+        "spec_table": {
+          "Capacity": "25L or 40L",
+          "Chest Strap": "Yes",
+          "Waist Strap": "No",
+          "Laptop Compartment": "Yes, removable",
+          "Waterproof": "Yes"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "tarpaulin"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "value": true,
+          "why": "water/fuel bottle carrier only"
+        }
+      ],
+      "notes": "Listing covers two sizes (25L or 40L) without a selected variant -> capacity unlabelled. Laptop pocket given as 11\" x 15\" pocket dimensions, not a device diagonal -> max_device_size unlabelled. 5L/10L are accessory packs."
+    },
+    {
+      "case_id": "R040",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/sw-motech-daily-wp-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "SW-MOTECH Daily WP Backpack",
+        "bullets": [
+          "Waterproof main compartment made of TPU material with roll-top closure",
+          "Removable laptop compartment will store a 15\" notebook and a tablet",
+          "Magnetic click closure allows the chest strap to be operated even with the helmet visor closed",
+          "MOLLE attachment for mounting accessory bags",
+          "Reflective features on the front and sides improve visibility in low-light conditions",
+          "Capacity: 22L",
+          "Dimensions: 38.4cm x 14.5cm x 70.0cm (15.1\" x 5.7\" x 27.6\")"
+        ],
+        "description": "The Daily WP backpack offers 22 liters of waterproof storage thanks to it's TPU main compartment with a roll-top closure. It features padded, adjustable shoulder straps, a removable hip belt, and reflective details for added comfort and visibility. Designed for commutes and weekend trips, it meets all the challenges of daily riding in any weather."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 22
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "tpu"
+          ]
+        }
+      ],
+      "notes": "\"helmet visor closed\" is about the chest strap, not helmet carry -> helmet_carry unlabelled."
+    },
+    {
+      "case_id": "R041",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/alpinestars-defcon-v3-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Alpinestars Defcon V3 Backpack",
+        "bullets": [
+          "Small daily size backpack",
+          "Durable 600D polyester",
+          "Internal laptop sleeve and inner organizer pockets",
+          "Side mesh pocket for bottles",
+          "13.6 L capacity"
+        ],
+        "description": "Compact, tough, and built for everyday use, the Alpinestars Defcon V3 Backpack packs smart organization into a small daily size. Made from durable 600D polyester with a padded, ventilated back panel, it keeps you comfortable on the go. An internal laptop sleeve, organizer pockets and front zip compartment keep essentials in check, while a side mesh pocket holds your bottle within easy reach."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 13.6
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "value": true,
+          "why": "bottle pocket only"
+        }
+      ]
+    },
+    {
+      "case_id": "R042",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/peak-design-20l-travel-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Peak Design 20L Travel Backpack",
+        "bullets": [
+          "Weatherproof solution-dyed 330D nylon Versa Shell external fabric",
+          "Weatherproof 900D bottom liner",
+          "PFAS-free DWR for enhanced water resistance with a lower energy/chemical impact"
+        ],
+        "description": "The Peak Design 20L Travel Backpack is a rugged, expandable daypack built for everyday carry and shorter trips. Its large rear hatch makes packing easy, while multiple pockets keep essentials organized. Weatherproof UltraZip zippers, padded laptop and tablet sleeves, spacious side pockets and concealed carry straps add versatility. A sleek, weather-resistant recycled nylon shell keeps everything protected wherever you go.",
+        "spec_table": {
+          "Capacity": "20L",
+          "Chest Strap": "No",
+          "Waist Strap": "No",
+          "Laptop Compartment": "Yes",
+          "Waterproof": "Yes",
+          "Dimensions": "17.7\" H x 11.8\" L x 8.3\" W"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 20
+        },
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "nylon"
+          ]
+        }
+      ],
+      "notes": "Water protection genuinely ambiguous: retailer field \"Waterproof: Yes\" vs prose \"weather-resistant\"/\"weatherproof\" fabric with DWR and no sealing claim. Left unlabelled. \"Versa Shell\" is a fabric name, not a hard shell."
+    },
+    {
+      "case_id": "R043",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/revit-traject-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "REV'IT! Traject Backpack",
+        "bullets": [
+          "Storage: Extra-large main compartment | Split mesh organizer pocket | Zippered mesh organizer pocket | Double stow pocket | Zippered top pocket | Dedicated padded compartment for laptops up to 14\"",
+          "Features: Helmet carrier net integrated into dedicated bottom storage pocket | Waterproof rain cover integrated into dedicated bottom storage pocket",
+          "Strategically positioned reflective elements help increase rider visibility in low-light conditions."
+        ],
+        "description": "Streamlined and clean on the outside, clever on the inside, the Traject backpack combines an 18-liter capacity with a well-organized pocket structure and riding-focused comfort. Its generous main compartment, dedicated laptop storage, integrated helmet carrier, and emergency waterproof rain cover make it a versatile choice for daily rides, commuting, and touring.\nFor unexpected wet-weather conditions, the Traject includes an emergency waterproof rain cover stored neatly inside a dedicated compartment at the bottom of the backpack.",
+        "spec_table": {
+          "Capacity": "18L",
+          "Chest Strap": "Yes",
+          "Waist Strap": "Yes",
+          "Laptop Compartment": "Yes, fits laptops up to 14\"",
+          "Waterproof": "Yes",
+          "Outer Shell": "3D air mesh",
+          "Waterproofing": "Emergency waterproof rain cover",
+          "Visibility": "Reflection"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 18
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 14
+        },
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "external_net"
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "rain_resistant"
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "the waterproof element is the rain cover"
+        }
+      ],
+      "notes": "\"Outer Shell: 3D air mesh\" is a retailer field oddity (harness lining), not a credible main fabric and not a hard shell -> material and aerodynamic_shell unlabelled."
+    },
+    {
+      "case_id": "R044",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/fly-racing-dirt-main-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Fly Racing Dirt Main Backpack",
+        "bullets": [
+          "YKK zippers",
+          "Embroidered and TPR logos",
+          "Padded front pocket",
+          "Adjustable sternum strap",
+          "Multiple internal accessory organizer pockets",
+          "Separate padded side-entry laptop compartment",
+          "Top small fleece lined accessory pocket"
+        ],
+        "description": "The Fly Racing Main Backpack has enough space to hold all the gear you need. Multiple internal pockets provide maximum organization for everything from laptops to goggle lenses. An adjustable sternum strap provides extra support for when things get heavy."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        }
+      ],
+      "notes": "Sparse listing: only laptop compartment is informed."
+    },
+    {
+      "case_id": "R045",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/ogio-no-drag-mach-s-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "OGIO No Drag Mach S Backpack",
+        "bullets": [
+          "Aerodynamic molded exterior design for unmatched \"Air Flow\" reducing drag while riding",
+          "Weather resistant molded exterior shell with molded graphic design",
+          "Expansion zippered gusset to increase main compartment capacity",
+          "Reflective safety piping and logo for 360 degree visibility",
+          "1250 cu. in. / 20.54L expanded",
+          "18.5\"H x 13\"W x 6.5\"D",
+          "2.7 lbs. / 1.25 kg.",
+          "Carbon weave PU shell, 840D Jr. Ballistic Nylon, 420D poly"
+        ],
+        "description": "The OGIO Mach S Back Pack takes OGIO's top-of-the-line Mach 5 backpack and re-engineers it to be 15% smaller. Full of similar great features such as a large main compartment with adjustable load divider and a fleece-lined electronics pocket, this backpack is made from a streamlined shape that resists buffeting at speed. The OGIO No Drag Mach S Backpack easily expands by means of a U-shaped zippered gusset.",
+        "spec_table": {
+          "Capacity": "20.5L",
+          "Chest Strap": "Yes, removable",
+          "Waist Strap": "No",
+          "Laptop Compartment": "Yes, fits most 13\" laptops",
+          "Waterproof": "No"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.expandable.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 13
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1250
+        },
+        {
+          "capability_id": "backpack.aerodynamic_shell.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "carbon",
+            "pu",
+            "nylon"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\""
+        }
+      ],
+      "notes": "Capacity ambiguous: \"Capacity: 20.5L\" appears to be the expanded figure (\"20.54L expanded\"); unexpanded volume not stated -> capacity unlabelled. 2.7 lbs = 1225 g vs 1.25 kg; labelled 1250 (both within ±2%)."
+    },
+    {
+      "case_id": "R046",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/uswe-buddy-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "USWE Buddy Athlete Gear Backpack",
+        "bullets": [
+          "2 main compartments for larger items such as clothes/gear",
+          "Zipped side pocket for shoes or clean/dirty training gear",
+          "Zipped laptop side pocket with padded elements for safe storage and quick access"
+        ],
+        "description": "Grab the USWE Buddy Athlete Gear Backpack each morning and get out the door to the next adventure. The Buddy Backpack has enough storage for gear, laptops or even sweaty gym clothes. Nobody has time to stop at home anymore, take it all on the ride.",
+        "spec_table": {
+          "Capacity": "40L",
+          "Chest Strap": "Yes, integrated No Dancing Monkey harness",
+          "Waist Strap": "No",
+          "Laptop Compartment": "Yes, fits most 14\" laptops",
+          "Waterproof": "No"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 40
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 14
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\""
+        }
+      ]
+    },
+    {
+      "case_id": "R047",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/alpinestars-amp-7-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Alpinestars Amp-7 Backpack",
+        "bullets": [
+          "Back panel comfort pads",
+          "Quick access front pocket",
+          "Quick access external rain cover",
+          "Internal zippered mesh pockets",
+          "Adjustable position removable inner pouch",
+          "Padded laptop compartment"
+        ],
+        "description": "The Alpinestars Motion Pack 7 is the perfect commuter backpack for those that need to transport a bunch of valuable equipment on busy highways. Four straps ensure the backpack stays attached to the rider. Quick access pockets and rain cover keep valuables safe and dry no matter what mother nature has in mind. A padded laptop compartment keeps the main work device from flopping around and IT happy."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "rain_resistant"
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 7,
+          "why": "\"7\" is part of the model name, no volume stated"
+        }
+      ],
+      "notes": "Protection from an included rain cover only."
+    },
+    {
+      "case_id": "R048",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.revzilla.com/motorcycle/revit-vastour-h2o-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "REV'IT! Vastour H2O Backpack",
+        "bullets": [
+          "18L hydratex roll top waterproof compartment",
+          "8L non-waterproof storage compartments",
+          "PWR|Shell 840D ripstop XL & Cordura 500D construction",
+          "Compartment prepared for 3L hydra bag",
+          "Reflective elements"
+        ],
+        "description": "A versatile 26L-capacity luggage-carrying juggernaut, with a fully waterproof, extra-large roll-top compartment, innovative height-adjustable shoulder strap harness, and well-organized inner pocket offering; the Vastour H2O backpack offers all you need and more for any day and any ride – regardless of whether you're going touring, traveling, or commuting.",
+        "spec_table": {
+          "Capacity": "26L",
+          "Chest Strap": "Yes",
+          "Waist Strap": "Yes",
+          "Laptop Compartment": "Yes, fits laptops up to 16\"",
+          "Waterproof": "Yes"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 26
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 16
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "ripstop",
+            "cordura"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 18,
+          "why": "waterproof sub-compartment only"
+        }
+      ],
+      "notes": "Main roll-top compartment fully waterproof; 8L of pockets explicitly non-waterproof. Labelled waterproof for the main body."
+    },
+    {
+      "case_id": "R049",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.decathlon.in/p/8649351/adult-travel-backpack-for-hiking-32l-nh-escape-500-black",
+        "retrieved_at": "2026-12-02",
+        "note": "Text taken from the product data embedded in the retrieved page (description, benefits, technical information, product specifications)."
+      },
+      "input": {
+        "title": "Adult Travel Backpack for Hiking 32L NH Escape 500 Black",
+        "bullets": [
+          "Secure zip | Suitcase attachment | Organiser",
+          "Back with thick open-cell padding for ventilation | Ventilated shoulder straps",
+          "Lightweight (1.1 kg)",
+          "Great volume: 35 L | Dimensions: 50 x 28 x 25cm | Cabin luggage size",
+          "Straps and back with 5 foam pads | Adjustable chest belt and waist belt",
+          "3 compartments |15 pockets: 7 zipped, 2 bottle holders (1L), 1x17\" laptop pocket",
+          "Durable, abrasion-resistant components and assemblies | 10-year warranty",
+          "3 compartments and numerous pockets (15) to keep your belongings separate and well-organised.",
+          "1 compartment with a secure zip, including 2 pockets for a 17\" laptop and 15\" tablet, which are raised to avoid shocks.",
+          "7 zipped pockets, 1 x 6.8” phone pocket (left strap).",
+          "2 stretch water bottle holders with good coverage.",
+          "1 organiser and 1 key ring.",
+          "1 torch holder",
+          "1 strap to connect to a suitcase",
+          "The volume of each backpack is measured using a standard method: we fill the main compartment, as well as each pocket, with little balls. Then we empty these balls into a graduated container, which gives the equivalent volume in litres.",
+          "The capacity of the main volume of this bag is 32L.",
+          "We also measured the volume with the 2 exterior side water bottle pockets, whereby its total capacity increases to 32L.",
+          "The components of the bag are water-repellent so that you can temporarily continue walking/hiking in light rain.",
+          "Caution: this backpack is not watertight/waterproof and it does not have a rain cover.",
+          "If you want to continue walking/hiking in the rain and protect your belongings, we recommend the following model: “20 to 40L rain cover”, which can be viewed on our website, item reference 8734213."
+        ],
+        "description": "We have designed this NH Escape500 32-litre hiking backpack for you to take with you on your hikes, trips and in your daily life. This 32-litre backpack is ideal for daily outings, while making travelling easier thanks to its cabin-sized design. It is comfortable, featuring foam-padded back panels, 3 compartments and 15 pockets.",
+        "spec_table": {
+          "VOLUME (IN L)": "32 l",
+          "DEPTH (IN CM)": "25 cm",
+          "CARRYING COMFORT": "Cushioned",
+          "NUMBER OF POCKETS": "15 pockets",
+          "POCKET": "Personal effects pocket,computer pocket,key/phone pocket",
+          "TYPE OF OPENING/CLOSING": "Zip",
+          "TYPE OF BELT": "Standard belt",
+          "OPTIONS": "With stick hook,chest strap",
+          "HEIGHT (IN CM)": "50 cm",
+          "WEIGHT (IN G)": "1100 g",
+          "MAIN MATERIAL": "Polyester",
+          "WATER BLADDER INCLUDED": "Water bladder not included",
+          "WATERPROOF": "Water repellent",
+          "NUMBER OF COMPARTMENTS": "3 compartments",
+          "REFLECTIVE": "Without reflective zones",
+          "FREQUENCY": "Regular",
+          "WIDTH (IN CM)": "28 cm"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 32
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1100
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 17
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_repellent"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "explicitly_absent",
+          "value": false
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "explicitly \"not watertight/waterproof\"; spec key \"WATERPROOF\" has value \"Water repellent\""
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "rain_resistant",
+          "why": "rain cover not included, sold separately"
+        }
+      ],
+      "notes": "Capacity inconsistency: title/spec/volume text say 32 L, one benefit says \"Great volume: 35 L\" -> labelled 32 (majority, incl. spec table). Spec key named \"WATERPROOF\" holds \"Water repellent\" (trap). \"REFLECTIVE: Without reflective zones\" labelled explicitly_absent (guide only defines explicitly_absent for helmet/laptop; applied by analogy). 15\" tablet is not the laptop size."
+    },
+    {
+      "case_id": "R050",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.decathlon.in/p/8387664/waterproof-backpack-20-l-black",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Waterproof Backpack 20 L Black",
+        "bullets": [
+          "Resistant to strong water splashes such as waves (IPX6).",
+          "1 inner A4 pocket and a small zipped pocket for a wallet.",
+          "Easy to attach to a SUP or a kayak thanks to its attachment straps.",
+          "Ergonomic, adjustable, thick foam-padded shoulder straps.",
+          "20 L usable capacity to hold small belongings and spare clothes",
+          "PU coated & TPU laminated polyester material.",
+          "Waterproof capacity when closed: 20 litres",
+          "Height: 45 cm",
+          "Width: 30 cm",
+          "Thickness: 20 cm",
+          "Weight: 726 g",
+          "To ensure good water resistance:",
+          "1/ roll the top of the bag over carefully 5 times, folding tightly over the width of the strap",
+          "2/ fasten the central buckle",
+          "3/ fasten the side buckles",
+          "Leave some air in the bag. The bag should look inflated once closed: this makes it more waterproof and allows it to float if dropped in the water."
+        ],
+        "description": "Our team of fellow paddlers designed this 20 L waterproof backpack to carry and protect your belongings from getting wet when doing water sports. This 20 L bag lets you carry your belongings and protect them from strong water splashes (IPX6). Ideal for kayaking, stand-up paddling or sailing in small boats.",
+        "spec_table": {
+          "RAIN": "Heavy rain",
+          "LEVEL OF PRACTICE": "Beginner",
+          "NUMBER OF COMPARTMENTS": "2 compartments",
+          "TYPE OF OPENING/CLOSING": "Roll top",
+          "FREQUENCY": "Regular",
+          "WEIGHT (IN G)": "730 g",
+          "CONDITION": "New",
+          "MAIN MATERIAL": "Polyester",
+          "WATERPROOF": "Watertight",
+          "FRAME": "Without frame",
+          "OPTIONS": "With straps,personal effects pocket",
+          "VOLUME (IN L)": "20 l"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 20
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 730
+        },
+        {
+          "capability_id": "backpack.condition",
+          "state": "asserted",
+          "value": "new"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "notes": "IPX6 + \"Watertight\" -> waterproof. Weight 730 g in spec vs 726 g in dimensions text (within tolerance)."
+    },
+    {
+      "case_id": "R051",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.decathlon.in/p/8928087/water-repellent-backpack-with-laptop-compartment-with-15l-capacity-black",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Water Repellent Backpack with Laptop Compartment with 15L capacity - Black",
+        "bullets": [
+          "Comfortable to carry, with padded back and shoulder straps and a chest strap",
+          "Cabin-bag format:15 litres, 646 g, 39 x 29 x 11 cm",
+          "10 compartments including 1 compartment for a 15\" laptop and 2 flask pockets",
+          "A bag in tune with your active lifestyle.The shoulder straps and back are padded, so it's comfortable to wear all day long.The chest strap holds it firmly in place, which is handy when you're cycling or scootering.And the reflective strips make you visible when night falls.What about if it starts to rain?No problem, this bag is water-repellent!Prefer to carry it by hand?The top handle allows you to easily switch from one carrying style to another for greater flexibility.",
+          "This backpack throws chaos out of the window and imposes order.Every item has its place, and each of its pockets is well-designed.There are 10 compartments altogether, including 1 for a 15\" laptop, 1 for a 13\" laptop, 2 side pockets for water bottles and umbrellas, 1 easily accessible front pocket, and 3 small internal pockets.Personal belongings, computer, tablet — it's all beautifully organised.No more pointless rummaging around:everything's under control so you can focus on what matters."
+        ],
+        "description": "With this versatile backpack, the city becomes your playgroundUse it to carry your both sports equipment and your everyday gear. Small in size, big on efficiency.Compact, square 15L bag with lots of compartments, including a laptop pocket, to keep all your things close at hand.The water-repellent fabric keeps everything dry.",
+        "spec_table": {
+          "VOLUME (IN L)": "15 l",
+          "REFLECTIVE": "With reflective zones",
+          "WIDTH (IN CM)": "29 cm",
+          "DEPTH (IN CM)": "11 cm",
+          "HEIGHT (IN CM)": "39 cm",
+          "FREQUENCY": "All frequencies",
+          "CONDITION": "New",
+          "POCKET": "Computer pocket",
+          "CARRYING COMFORT": "Foam",
+          "TYPE OF OPENING/CLOSING": "Zip,flap",
+          "NUMBER OF COMPARTMENTS": "10 compartments",
+          "CABIN FORMAT": "Suitable for standard cabin format,suitable for low-cost cabin format",
+          "CUSTOMISATION": "Customizable",
+          "MAIN MATERIAL": "Polyester",
+          "WATERPROOF": "Water repellent",
+          "WEIGHT (IN G)": "645 g"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_repellent"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 645
+        },
+        {
+          "capability_id": "backpack.condition",
+          "state": "asserted",
+          "value": "new"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "water_resistant",
+          "why": "only water-repellent claimed (\"keeps everything dry\" is marketing)"
+        }
+      ],
+      "notes": "Two laptop compartments (15\" and 13\"); largest = 15. Weight 645 g (spec) vs 646 g (benefit)."
+    },
+    {
+      "case_id": "R052",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.decathlon.in/p/8862191/mountain-biking-7-l-2-l-hydration-backpack-explore",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Mountain Biking 7 L / 2 L Hydration Backpack Explore",
+        "bullets": [
+          "Shoulder straps suitable for men and women. Adjustable chest strap. Waist strap.",
+          "6 inside pockets and 3 sealable outside pockets + 1 outer net.",
+          "The back is made of 3D foam. Ergonomic mesh straps for ventilation.",
+          "This bag's fabric is water-repellent to withstand muddy splashes.",
+          "The hose no longer crosses over the chest. Bite valve is easy to rotate.",
+          "2 L water bladder, 7L bag volume",
+          "2 sealable side pockets (telephone, cereal bars & tissues) & 1 pocket (multitool) underneath the bag for direct access.",
+          "With the 6 inside pockets, everything else easily finds its place (documents, keys, tyre lever, repair essentials, pump and water chamber).",
+          "The net on the outside can be used for gloves or a waterproof jacket. There are also clips on the outside to attach your helmet, glasses and a rear LED clip-on light.",
+          "Type of bag: hydration backpack",
+          "Bag volume: 7L",
+          "Volume of water: 2 L",
+          "Water bladder with fastening strip, hose and bite valve included",
+          "6 inside pockets or nets",
+          "3 sealable outside pockets for easy access without removing the bag",
+          "1 outside net for gloves, a compact or windproof jacket",
+          "1 outside loop for glasses",
+          "1 outside helmet clip",
+          "1 insert for clip-on LED rear light",
+          "1 chest strap",
+          "1 waist strap",
+          "Water-repellent"
+        ],
+        "description": "This hydration backpack has been designed to keep you hydrated on MTB rides lasting up to 3 hours. It has a built-in 2L water bladder and 7L of bag space. Very practical: the 3 outside pockets give you quick access to your phone, snack bars, tissues and multitool without having to take your bag off.",
+        "spec_table": {
+          "CONDITION": "New",
+          "WEIGHT (IN G)": "550 g",
+          "INTENSITY": "Mid intensity",
+          "WATER BLADDER INCLUDED": "Water bladder included",
+          "WATERPROOF": "Water repellent",
+          "MAIN MATERIAL": "Polyester",
+          "LEVEL OF PRACTICE": "Intermediate",
+          "WATER BLADDER VOLUME": "Water bladder 2 l",
+          "OPTIONS": "Without rain cover",
+          "TYPE OF OPENING/CLOSING": "Zip",
+          "VOLUME (IN L)": "7 l",
+          "TYPE OF PRACTICE": "Sport mtb"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 7
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_repellent"
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 550
+        },
+        {
+          "capability_id": "backpack.helmet_carry.method",
+          "state": "asserted",
+          "value": "external_holder"
+        },
+        {
+          "capability_id": "backpack.condition",
+          "state": "asserted",
+          "value": "new"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 2,
+          "why": "water bladder volume"
+        }
+      ],
+      "notes": "\"1 outside helmet clip\" / \"clips on the outside to attach your helmet\" -> external_holder (a bicycle helmet, but the capability is helmet carry). \"Without rain cover\" in OPTIONS."
+    },
+    {
+      "case_id": "R053",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.decathlon.in/p/8560421/travel-25l-foldable-and-waterproof-pocket-backpack-green",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Travel Backpack 25L Foldable Waterproof Lightweight - Green",
+        "bullets": [
+          "Foam back for improved comfort while keeping its compactness.",
+          "1 small inside pocket, 1 laptop pocked (14 inch) and 3 mesh pockets.",
+          "2-year guarantee. Heavy duty material used & reinforced assemblies.",
+          "The backpack folds up into itself. Its folded dimensions are 25 x 15 x 4cm.",
+          "This bag has a 25L capacity. It weighs 300 grams when empty.",
+          "Resists up to 2,000 Schmerbers, taped seams, anti-intrusion fastening IPX4",
+          "The backpack has been designed using a fabric that is waterproof up to 2,000 Schmerbers and has 100% taped seams to stop water getting inside. We have chosen a rolling closing system like the one on canyoning backpacks. As such there is no risk of the water going through a zip for example. The \"canyon\" type fastening is the most effective to stop water from getting inside the bag."
+        ],
+        "description": "Our designers developed this compact, ultra lightweight and waterproof bag for your travels and in everyday life. Once unfolded, this back-up bag can hold up to 25L so you can store your belongings and a laptop (14 inches). Folded back up in its pouch, its slides easily into a suitcase.",
+        "spec_table": {
+          "FOLDABLE": "Foldable,compact folding",
+          "POCKET": "Computer pocket",
+          "CONDITION": "New",
+          "WATERPROOF": "Waterproof",
+          "FRAME": "Without frame",
+          "MAIN MATERIAL": "Polyamide",
+          "DURATION": "Several days",
+          "VOLUME (IN L)": "25 l",
+          "NUMBER OF POCKETS": "5 pockets",
+          "NUMBER OF COMPARTMENTS": "2 compartments",
+          "OPTIONS": "With belt,with stick hook,chest strap,foldable",
+          "TYPE OF BELT": "Adjustable size belt",
+          "FREQUENCY": "All frequencies",
+          "CARRYING SYSTEM": "Adjustable straps",
+          "MEDIA POCKET": "With media pocket",
+          "WEIGHT (IN G)": "300 g",
+          "TYPE OF OPENING/CLOSING": "Roll top",
+          "RAIN COVER": "Rain cover not included",
+          "STORAGE": "Stows in his pocket"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 14
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 300
+        },
+        {
+          "capability_id": "backpack.condition",
+          "state": "asserted",
+          "value": "new"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyamide"
+          ]
+        }
+      ],
+      "notes": "Conflict: listing repeatedly claims \"waterproof\" with taped seams and a roll-top, but also cites IPX4 (guide maps IPX4 to water_resistant). Labelled waterproof as the strongest body claim (taped seams = sealing claim); note this is debatable. \"Rain cover not included\"."
+    },
+    {
+      "case_id": "R054",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.decathlon.in/p/8808913/cycling-single-25l-pannier-rack-backpack",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Cycling Single 25L Pannier Rack Backpack",
+        "bullets": [
+          "Converts from a backpack to a double saddlebag in three easy, quick motions.",
+          "Volume: 25 L. One 25-litre compartment. Max load: 7 kg.",
+          "Adjustable pannier rack mounts (6-16mm diameter) with fall preventer.",
+          "Water repellent already, becomes waterproof with the provided rainproof cover.",
+          "1050 g.",
+          "This product has four points for attaching a VIOO CLIP, an LED light that can be clipped on and removed in one go.",
+          "Large reflective strips to be visible at night.",
+          "Water repellent bag that is waterproof with the cover:",
+          "This built-in neon yellow protective cover keeps your bag and belongings protected from dirt and moisture when cycling.",
+          "It also helps keep it clean and dry when worn as a backpack.",
+          "This model's 25-litre volume lets you carry all sorts of things you might need for work and other activities.",
+          "The padded compartment can be used to safely transport a 15\" laptop.",
+          "There's an inside pocket for small items (phone charger notebook, etc.).",
+          "The zipped outside pocket gives you quick access to your keys, wallet and phone.",
+          "The \"rolltop\" closure and compression straps let you adjust the bag's volume."
+        ],
+        "description": "This bag is perfect for comfortably carrying work items, laptop, etc., on your commute by foot or on your bike, in any weather. A backpack when you're on foot, saddlebags when you're riding: super practical, right? An innovative design that attaches to the pannier rack in less time than it takes for you to say it.",
+        "spec_table": {
+          "PANNIER TYPE": "Single pannier",
+          "NUMBER OF COMPARTMENTS": "3 compartments",
+          "TYPE OF OPENING/CLOSING": "Roll top",
+          "WEIGHT (IN G)": "1050 g",
+          "NUMBER OF POCKETS": "1 pocket",
+          "VOLUME (IN L)": "25 l",
+          "MAIN MATERIAL": "Polyurethane",
+          "FREQUENCY": "All frequencies",
+          "OPTIONS": "With rain cover",
+          "BAG TYPE": "Medium bags,backpack,kit bag",
+          "WEIGHT (IN KG)": "1 kg",
+          "CONDITION": "New",
+          "WATERPROOF": "No waterproof"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "rain_resistant"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 1050
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.condition",
+          "state": "asserted",
+          "value": "new"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyurethane"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"WATERPROOF: No waterproof\"; becomes waterproof only with the cover"
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "value": 7000,
+          "why": "max load 7 kg"
+        }
+      ],
+      "notes": "Body is water repellent; included cover makes it \"waterproof\" -> rain_resistant (protection from included cover > water_repellent). Spec lists weight both as 1050 g and 1 kg."
+    },
+    {
+      "case_id": "R055",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.flipkart.com/emperor-anti-theft-laptop-bag-usb-port-durable-hard-body-backpack-men-women-32-l/p/itm9ebbd21fd03bd",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Emperor Anti-Theft Laptop Bag with USB Port Durable Hard Body Backpack for Men & Women 32 L Backpack BLACK",
+        "description": "Upgrade your daily travel with this premium hard shell laptop backpack designed for modern professionals and students. Built with a durable shockproof exterior, this backpack ensures maximum protection for your laptop and essentials. The bag features a built-in USB charging port, allowing you to conveniently charge your phone on the go. Its anti-theft design keeps your belongings secure, while the water-resistant material protects against rain and spills. With ergonomic padded straps and spacious compartments, this backpack is perfect for office use, college, travel, and business trips. Stylish, functional, and highly durable — it’s the ultimate everyday companion.",
+        "spec_table": {
+          "Brand": "Emperor",
+          "Type": "Backpack",
+          "Laptop Sleeve": "No",
+          "With Rain Cover": "No",
+          "Compatible Laptop Size": "15.6",
+          "Style Code": "hardshell",
+          "Material, Waterproof": "Material: Polyester",
+          "Capacity": "32 L",
+          "Dimensions": "W x H: 12 x 18 inch",
+          "Depth": "7 inch",
+          "Number of Compartments": "3"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 32
+        },
+        {
+          "capability_id": "backpack.aerodynamic_shell.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "water_resistant"
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15.6
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "rain_resistant",
+          "why": "With Rain Cover: No"
+        }
+      ],
+      "notes": "Contradiction: \"Laptop Sleeve: No\" vs \"Compatible Laptop Size: 15.6\" and \"laptop backpack\" prose -> laptop_compartment.present left unlabelled as genuinely ambiguous; max_device_size labelled 15.6 from the explicit compatibility field. \"Hard shell\"/\"Hard Body\" -> shell true."
+    },
+    {
+      "case_id": "R056",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.flipkart.com/ibh-25l-faux-leather-laptop-backpack-water-resistant-travel-riding-bag-25-l/p/itm060d7b48afe24",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "IBH 25L Faux Leather Laptop Backpack | Water Resistant Travel & Riding Bag 25 L Laptop Backpack Rose Wood",
+        "spec_table": {
+          "Laptop Sleeve": "Yes",
+          "With Rain Cover": "No",
+          "Color": "Maroon",
+          "Material, Waterproof": "Material: Polyester, Waterproof: Yes",
+          "Capacity": "25 L",
+          "Dimensions": "W x H: 12 x 19 inch",
+          "Number of Compartments": "6"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "notes": "Conflict: title says \"Water Resistant\", structured field says \"Waterproof: Yes\". Labelled waterproof per guide (\"strongest level claimed\"); debatable. Title says faux leather but material field says Polyester; polyester used."
+    },
+    {
+      "case_id": "R057",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.flipkart.com/gaamie-aris-rolltop-25-l-laptop-backpack/p/itm3dded76149f8a",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "GAAMIE ARIS Rolltop 25 L Laptop Backpack Midnight Black",
+        "description": "Roll Top Storage Design: Features a roll top main compartment with buckle closure that allows flexible packing and provides space for books, documents, clothing, accessories, stationery and other personal belongings required for work, college, travel and commuting. Front Zipper Pocket: The zippered pocket on the front provides convenient access to small items such as keys, cards, headphones and a phone Adjustable Shoulder Straps: The adjustable shoulder straps let you set the fit to your body for comfortable carrying during daily use",
+        "spec_table": {
+          "Number of Compartments": "2",
+          "Number of Pockets": "5",
+          "Type": "Laptop Backpack",
+          "Trolley Support": "No",
+          "Laptop Sleeve": "Yes",
+          "With Rain Cover": "Yes",
+          "Compatible Laptop Size": "15.6'",
+          "Material, Waterproof": "Material: PU, Waterproof: Yes",
+          "Features": "Bottle Pocket",
+          "Additional Features": "Roll Top Design Waterproof Durable Premium Design",
+          "Capacity": "25 L",
+          "Dimensions": "W x H: 12 x 19 inch",
+          "Depth": "7 inch",
+          "Weight": "750 g"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 25
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.max_device_size",
+          "state": "asserted",
+          "value": 15.6
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.weight.grams",
+          "state": "asserted",
+          "value": 750
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "pu",
+            "polyurethane"
+          ]
+        }
+      ],
+      "notes": "Marketplace attribute \"Waterproof: Yes\" plus \"Waterproof\" in additional features; a rain cover is also included, but body claim is stronger. Laptop size written as 15.6' (foot mark used for inches)."
+    },
+    {
+      "case_id": "R058",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.flipkart.com/carbonado-y07-hydration-lightweight-bag-7-l-backpack/p/itmf614ff257e4a0",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "carbonado Y07 Hydration Lightweight Bag with Hydration 7 L Backpack Black",
+        "spec_table": {
+          "Number of Compartments": "3",
+          "Laptop Sleeve": "No",
+          "With Rain Cover": "No",
+          "Color": "Black",
+          "Material, Waterproof": "Material: Polyester, Waterproof: No",
+          "Capacity": "7 L"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 7
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.laptop_compartment.present",
+          "state": "explicitly_absent",
+          "value": false
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "value": "waterproof",
+          "why": "\"Waterproof: No\""
+        }
+      ],
+      "notes": "Hydration only from the title (\"with Hydration\"). \"Laptop Sleeve: No\" -> explicitly_absent."
+    },
+    {
+      "case_id": "R059",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.oxfordproducts.com/oxford-aqua-v20-backpack-m-ol695.html",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Oxford Aqua V20 Backpack",
+        "bullets": [
+          "20 litre capacity waterproof backpack",
+          "Waterproof roll top closure",
+          "Phyzibility – 360 degree reflective detailing",
+          "Water resistant zipped external pocket",
+          "Wipe-clean, waterproof construction with welded seams",
+          "Reflective webbing loop for tail light attachment",
+          "Approx size when filled:",
+          "50cm (H) x 20cm (W) x 23cm (D)"
+        ],
+        "description": "Oxford's Aqua Bags are one of the easiest ways to get your gear from A to B, safe and dry. They are made from tough PVC tarpaulin, which is welded to form waterproof seams.\nGreat for commuting or packing additional belongings on a big trip this backpack is comfortable to wear and benefits from air mesh panels which improve air flow circulation so you stay cooler.\nIts waterproof construction means contents are kept safe in any weather and the roll-top design with compression straps allows you to adjust its size to fit exactly what you need to carry."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 20
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "pvc",
+            "tarpaulin"
+          ]
+        }
+      ],
+      "notes": "Roll-top \"allows you to adjust its size\" is compression, not expansion -> expandable unlabelled."
+    },
+    {
+      "case_id": "R060",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.oxfordproducts.com/oxford-atlas-b-20-advanced-backpack-m-ol00301.html",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Oxford Atlas B-20 Advanced Backpack",
+        "bullets": [
+          "YKK® AQUAGUARD® zippers with glove-friendly pullers",
+          "3-point adjustable roll top opening",
+          "Detachable 100% waterproof lining",
+          "Hydration bladder pocket with tube routing",
+          "Zoned 420D PU backed polyester ripstop for flexibility and compactness",
+          "1000D PU backed polyester",
+          "Reflective components on the front and rear",
+          "1 x Dry Liner **",
+          "** Additional dry bags sold separately"
+        ],
+        "description": "The best luggage allows you to explore wherever, whenever. Our range-topping ATLAS modular luggage range can take you to the shops or around the globe.\nIf you need to expand or contract your carrying capacity, you can quickly add or subtract a bag using its MODULAR LUGGAGE SYSTEM. The main compartments are always accessible even whilst mounted to your bike and four adjustable compression straps per bag ensure load stability.\nYour kit will stay dry and be easy to access thanks to its WATERPROOF CONSTRUCTION. The internal waterproof compartment can be fully removed, or even doubled up to keep contents separated and additional waterproof inserts in 10l, 20l or 30l can be added. Just four turns of the roll-top opening creates a watertight seal."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.reflective_elements.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "polyester"
+          ]
+        }
+      ],
+      "notes": "No litre figure stated; \"B-20\" model name and \"10l, 20l or 30l\" inserts are not the bag capacity -> capacity unlabelled. \"Expand or contract your carrying capacity\" refers to adding modular bags, not bag expansion -> expandable unlabelled."
+    },
+    {
+      "case_id": "R061",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.oxfordproducts.com/oxford-aqua-h2-backpack-with-hydration-bladder-ol703.html",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Oxford Aqua H2 Backpack with Hydration Bladder",
+        "bullets": [
+          "100% waterproof, tough PVC tarpaulin construction",
+          "Slim, lightweight design",
+          "Wipe clean, waterproof construction with welded seams",
+          "6 litre capacity",
+          "Waterproof roll top closure",
+          "Water resistant zipped external front pocket",
+          "2 litre hydration bladder (included)"
+        ],
+        "description": "A compact waterproof backpack, with top spec hydration system.\nA top-spec bladder is suspended high in its own compartment, to avoid contamination and to maintain an even centre of gravity.\nWith additional waterproof storage space for your essentials, this hydration pack will prove to be a great addition on your next adventure.",
+        "spec_table": {
+          "Code": "OL703",
+          "Variant": "Black",
+          "Size": "2L",
+          "RRP": "£79.99"
+        }
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 6
+        },
+        {
+          "capability_id": "backpack.water_protection.level",
+          "state": "asserted",
+          "value": "waterproof"
+        },
+        {
+          "capability_id": "backpack.hydration_compatible.present",
+          "state": "asserted",
+          "value": true
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "pvc",
+            "tarpaulin"
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "value": 2,
+          "why": "product-data \"Size: 2L\" is the bladder; bag capacity is 6 litres"
+        }
+      ],
+      "notes": "Product data table lists Size \"2L\" (bladder) — trap for capacity."
+    },
+    {
+      "case_id": "R062",
+      "origin": "real_listing",
+      "source": {
+        "url": "https://www.oxfordproducts.com/oxford-heritage-30l-backpack-m-ol570.html",
+        "retrieved_at": "2026-12-02"
+      },
+      "input": {
+        "title": "Oxford Heritage 30L Backpack",
+        "bullets": [
+          "30 litre capacity Heritage backpack",
+          "Water resistant roll top closure",
+          "Side compression straps",
+          "External pocket with zip and press stud closure",
+          "Wipe-clean, water repellent waxed cotton canvas construction",
+          "Removable waterproof liner - polyester",
+          "Size: 55cm (H) x 30cm (W) x 17cm (D)"
+        ],
+        "description": "This vintage-styled waxed cotton luggage uses traditional materials and manufacturing techniques to recall a time when people worked and played outdoors, come rain or shine. But hidden beneath the old-world look is a hidden layer of modern technology, to offer a user experience to match today’s demanding expectations."
+      },
+      "expected": [
+        {
+          "capability_id": "backpack.capacity.litres",
+          "state": "asserted",
+          "value": 30
+        },
+        {
+          "capability_id": "backpack.material.primary",
+          "state": "asserted",
+          "expected_any": [
+            "cotton",
+            "canvas"
+          ]
+        }
+      ],
+      "notes": "Water protection genuinely ambiguous: shell is water repellent, closure \"water resistant\", and a removable waterproof liner (polyester) is included. None is a clear main-body level under the guide -> left unlabelled. Liner polyester is not the shell fabric."
+    }
+  ]
+}

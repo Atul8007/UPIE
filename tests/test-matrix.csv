@@ -16,3 +16,9 @@ T014,identity,invalid GS1 check digit or shared SKU,invalid barcodes flagged and
 T015,evidence,revoked or low-tier evidence,seller claims fail certified-tier queries and revoked evidence treated as unknown,P0,pass
 T016,security,merchant API auth + rate limit + circuit breaker + consent revocation,401 handled and throttled/revoked merchants excluded cleanly,P0,pass
 T017,privacy,outbound buyer context minimization,PII stripped from merchant catalog requests,P0,pass
+T018,security,IPv6 canonicalisation,mapped/NAT64/6to4/Teredo/ULA/bracketed literals classified and blocked,P0,pass
+T019,security,DNS rebinding TOCTOU,connection pinned to validated IP with single DNS lookup,P0,pass
+T020,security,oversized response,body size cap enforced while streaming (declared and chunked),P1,pass
+T021,security,secure defaults and secrets,plain-HTTP localhost rejected by default; tokens redacted; token_env supported,P0,pass
+T022,security,prompt-injection Unicode evasion,fullwidth/zero-width/bidi evasions flagged without false positives on benign copy,P1,pass
+T023,normalization,raw listing extraction safety,negation/deferral honoured; component-only claims never upgrade protection; sub-compartment volumes excluded; conflicts surfaced; evidence quotes source text,P0,pass

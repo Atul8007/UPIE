@@ -12,6 +12,7 @@
     "validate:schemas": "node --experimental-strip-types packages/conformance/src/validate-fixtures.ts",
     "test": "node --test packages/conformance/src/conformance.test.ts",
     "eval": "node --experimental-strip-types packages/conformance/src/eval-report.ts",
+    "eval:normalizer": "node --experimental-strip-types packages/conformance/src/eval-normalizer.ts",
     "demo": "node --experimental-strip-types packages/discovery-coordinator/src/demo.ts"
   },
   "dependencies": {

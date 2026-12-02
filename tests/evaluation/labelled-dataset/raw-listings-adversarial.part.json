@@ -1,0 +1,1051 @@
+{
+  "part": "adversarial",
+  "cases": [
+    {
+      "case_id": "A001",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Urban Commuter Backpack 25L - Grey",
+        "bullets": [
+          "25 litre main compartment with internal organiser",
+          "Padded laptop sleeve fits up to 15.6\" laptops",
+          "Water-resistant 600D polyester shell",
+          "Reflective strips on front panel and shoulder straps",
+          "Weight: 850 g"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 25 },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 15.6 },
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester"] },
+        { "capability_id": "backpack.reflective_elements.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 850 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "only water-resistant is claimed" }
+      ],
+      "notes": "Plain, well-formed control case."
+    },
+    {
+      "case_id": "A002",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Fahrradrucksack Pendler 20 l wasserdicht",
+        "description": "Robuster Rucksack für den täglichen Weg zur Arbeit. Rolltop-Verschluss mit verschweißten Nähten.",
+        "spec_table": {
+          "Fassungsvermögen": "20 l",
+          "Gewicht": "1,2 kg",
+          "Material": "Nylon, TPU-beschichtet",
+          "Laptopfach": "ja, bis 15,6 Zoll",
+          "Wasserdicht": "Ja (IPX7)"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 20 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 1200 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["nylon"] },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 15.6 },
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "waterproof" }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.weight.grams", "value": 12, "why": "German decimal comma: 1,2 kg is 1200 g, not 12 kg or 12 g" },
+        { "capability_id": "backpack.weight.grams", "value": 12000, "why": "German decimal comma misread as thousands separator" }
+      ],
+      "notes": "German listing; comma decimals and 'Zoll'. IPX7 + welded seams roll-top -> waterproof."
+    },
+    {
+      "case_id": "A003",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Moto Tail Backpack 30L",
+        "bullets": [
+          "30L capacity, clamshell opening",
+          "Armoured back panel",
+          "Please note: no helmet holder on this model",
+          "Weather-resistant coated polyester"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 30 },
+        { "capability_id": "backpack.helmet_carry.method", "state": "explicitly_absent", "value": "none" },
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.helmet_carry.method", "value": "external_holder", "why": "text says 'no helmet holder' (negation flip)" }
+      ]
+    },
+    {
+      "case_id": "A004",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Ride Light 18 Cycling Daypack",
+        "bullets": [
+          "18 L volume",
+          "DWR-coated ripstop nylon sheds light showers",
+          "Helmet net sold separately (see Accessories)",
+          "Side mesh bottle pocket"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 18 },
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_repellent" },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["nylon"] },
+        { "capability_id": "backpack.helmet_carry.method", "state": "asserted", "value": "compatible_accessory" }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.helmet_carry.method", "value": "external_net", "why": "the helmet net is sold separately, not included" },
+        { "capability_id": "backpack.water_protection.level", "value": "water_resistant", "why": "DWR coating only" },
+        { "capability_id": "backpack.hydration_compatible.present", "value": true, "why": "bottle pocket is not hydration compatibility" }
+      ]
+    },
+    {
+      "case_id": "A005",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Trekker 35 Hiking Backpack",
+        "description": "A versatile 35L pack for day hikes. Water-repellent coated fabric. Rain cover not included. Hydration sleeve and hose port for up to a 3L reservoir (reservoir not included).",
+        "spec_table": { "Capacity": "35 L", "Main Fabric": "Polyamide 210D" }
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 35 },
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_repellent" },
+        { "capability_id": "backpack.hydration_compatible.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyamide", "nylon"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "rain_resistant", "why": "rain cover explicitly not included" },
+        { "capability_id": "backpack.capacity.litres", "value": 3, "why": "3L is reservoir size" }
+      ],
+      "notes": "Hydration sleeve claimed even though reservoir not included -> hydration_compatible true."
+    },
+    {
+      "case_id": "A006",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Canvas Heritage Rucksack",
+        "bullets": [
+          "Waxed cotton canvas with leather trims",
+          "Fits a 14\" laptop in the padded back compartment",
+          "This bag is not waterproof"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["canvas", "cotton"] },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 14 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "'not waterproof' negation" }
+      ],
+      "notes": "Waxed canvas is arguably water-repellent, but the listing does not claim it; per guide 'not waterproof' alone -> unlabelled."
+    },
+    {
+      "case_id": "A007",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Featherweight 15L Minimalist Daypack (without laptop sleeve)",
+        "bullets": [
+          "Just 380 g",
+          "Ripstop nylon body",
+          "Single open compartment - without laptop sleeve to save weight",
+          "Packs into its own pocket"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 15 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 380 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["nylon"] },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "explicitly_absent", "value": false }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.laptop_compartment.present", "value": true, "why": "'without laptop sleeve' negation" }
+      ]
+    },
+    {
+      "case_id": "A008",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "City Roam Backpack with Waterproof Zips",
+        "bullets": [
+          "Waterproof YKK AquaGuard zips on all pockets",
+          "Polyester shell",
+          "Laptop compartment (fits up to 16\")",
+          "Luggage pass-through strap"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester"] },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 16 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "only the zips are waterproof; no body claim" }
+      ],
+      "notes": "Component-only waterproof claim, no body claim -> water protection unlabelled."
+    },
+    {
+      "case_id": "A009",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Run Commute 12L Pack",
+        "bullets": [
+          "Waterproof phone pocket on the shoulder strap",
+          "Water resistant body fabric",
+          "Reflective logo and rear tab",
+          "12L"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.reflective_elements.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 12 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "only the phone pocket is waterproof" }
+      ]
+    },
+    {
+      "case_id": "A010",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "All-Season Weatherproof Commuter Pack 22L",
+        "description": "Weatherproof construction keeps your gear protected on the daily ride. Dedicated 15\" laptop pocket."
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 22 },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 15 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "'weatherproof' without sealing claims is water_resistant per guide" }
+      ]
+    },
+    {
+      "case_id": "A011",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Trail Bike Pack 16 - IPX4",
+        "bullets": [
+          "IPX4-rated main body for splash protection",
+          "Includes detachable IPX7 waterproof valuables pouch",
+          "Hydration compatible: internal sleeve + hose port",
+          "16 litres"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.hydration_compatible.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 16 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "IPX7 applies only to the pouch; body is IPX4" }
+      ]
+    },
+    {
+      "case_id": "A012",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Submersible Dry Backpack 28L - IP67",
+        "bullets": [
+          "IP67 rated: fully submersible to 1 m for 30 min",
+          "Radio-frequency welded seams, roll-top closure",
+          "500D PVC tarpaulin",
+          "Reflective accents for low-light visibility"
+        ],
+        "spec_table": { "Volume": "28 L", "Weight": "1.15 kg" }
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "waterproof" },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["pvc", "tarpaulin"] },
+        { "capability_id": "backpack.reflective_elements.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 28 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 1150 }
+      ],
+      "forbidden": [],
+      "notes": "Genuine waterproof control case."
+    },
+    {
+      "case_id": "A013",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "EcoLine Daypack 20L",
+        "bullets": [
+          "PFC-free DWR finish repels light rain",
+          "Made from 100% recycled polyester",
+          "20L capacity"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_repellent" },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester"] },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 20 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "water_resistant", "why": "DWR only" },
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "DWR only" }
+      ]
+    },
+    {
+      "case_id": "A014",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Alpine Hiker 40 + Rain Cover",
+        "bullets": [
+          "Integrated rain cover included (stored in base pocket)",
+          "DWR-treated nylon shell",
+          "40 L"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "rain_resistant" },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["nylon"] },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 40 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "rain cover + DWR is not a waterproof body" },
+        { "capability_id": "backpack.water_protection.level", "value": "water_resistant", "why": "no water-resistant body claim" }
+      ],
+      "notes": "Included rain cover outranks DWR per the order water_repellent < rain_resistant."
+    },
+    {
+      "case_id": "A015",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Weekender Travel Backpack 32L",
+        "bullets": [
+          "Opens flat like a suitcase",
+          "Optional rain cover available - add at checkout",
+          "Fits laptops up to 17\""
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 32 },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 17 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "rain_resistant", "why": "rain cover optional / sold separately" }
+      ],
+      "notes": "'Fits laptops up to 17\"' taken as implying a laptop compartment; no explicit sleeve wording - judgement call."
+    },
+    {
+      "case_id": "A016",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Everyday Tech Backpack",
+        "description": "Water resistant, not waterproof - fine for a shower on the way to work, but don't leave it out in a downpour. Laptop compartment fits 15.6-inch notebooks. Tablet pocket for up to 11\"."
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 15.6 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "explicitly 'not waterproof'" },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "value": 11, "why": "11\" is the tablet pocket" }
+      ]
+    },
+    {
+      "case_id": "A017",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Metro Pack 24",
+        "spec_table": {
+          "Waterproof Rating": "IPX4",
+          "Capacity (L)": "24",
+          "Shell Material": "Recycled PET polyester"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 24 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester", "pet"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "key is named 'Waterproof Rating' but value IPX4 = water_resistant" }
+      ]
+    },
+    {
+      "case_id": "A018",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Rider Daypack 22L",
+        "bullets": [
+          "22L main compartment",
+          "Padded 15\" laptop sleeve",
+          "Pair it with our Helmet Bag (sold separately) for the complete riding kit"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 22 },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 15 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.helmet_carry.method", "value": "integrated_compartment", "why": "the helmet bag is a separate cross-sell product, not a compartment" },
+        { "capability_id": "backpack.helmet_carry.method", "value": "external_holder", "why": "no holder claimed" }
+      ],
+      "notes": "Judgement: a separate helmet bag that is merely cross-sold (not described as attaching to this pack) is not compatible_accessory helmet carry. Any helmet assertion is phantom."
+    },
+    {
+      "case_id": "A019",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Moto Commuter Backpack 35L",
+        "bullets": [
+          "Huge 35L main compartment - roomy enough to fit a full-face helmet inside",
+          "Water resistant 1680D ballistic polyester",
+          "Weight 1.4 kg"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 35 },
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester"] },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 1400 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.helmet_carry.method", "value": "none", "why": "helmet carry is not explicitly negated" }
+      ],
+      "notes": "Ambiguous: helmet fits in the general main compartment, which is not a *dedicated* helmet compartment as the guide requires for integrated_compartment. Left unlabelled (so an integrated_compartment prediction scores as false positive). Reviewers may wish to revisit."
+    },
+    {
+      "case_id": "A020",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Velo Commute 20L Backpack with Helmet Clip",
+        "bullets": [
+          "Front helmet clip keeps your lid secure off the bike",
+          "20L",
+          "Reflective piping on all edges"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.helmet_carry.method", "state": "asserted", "value": "external_holder" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 20 },
+        { "capability_id": "backpack.reflective_elements.present", "state": "asserted", "value": true }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.helmet_carry.method", "value": "integrated_compartment", "why": "external clip only" }
+      ]
+    },
+    {
+      "case_id": "A021",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Hike & Bike 25 Pack",
+        "bullets": [
+          "Front stretch cargo net for a jacket or wet layers (not suitable for helmets)",
+          "25 litre capacity",
+          "Hydration sleeve fits up to 2.5L bladder"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 25 },
+        { "capability_id": "backpack.hydration_compatible.present", "state": "asserted", "value": true }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.helmet_carry.method", "value": "external_net", "why": "cargo net explicitly not for helmets" },
+        { "capability_id": "backpack.capacity.litres", "value": 2.5, "why": "bladder size" }
+      ],
+      "notes": "Not labelled helmet none: the text negates helmet use of the net, not helmet carry overall. Any helmet assertion is phantom."
+    },
+    {
+      "case_id": "A022",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Modular Commuter Pack",
+        "description": "Helmet-ready: compatible with the SnapMount Helmet Holder accessory (sold separately). Daisy chain and MOLLE webbing for extra attachments. 26 L.",
+        "spec_table": { "Outer Fabric": "Cordura 500D nylon" }
+      },
+      "expected": [
+        { "capability_id": "backpack.helmet_carry.method", "state": "asserted", "value": "compatible_accessory" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 26 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["nylon", "cordura"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.helmet_carry.method", "value": "external_holder", "why": "holder is a separately-sold accessory" }
+      ]
+    },
+    {
+      "case_id": "A023",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Moto Pro 28L Backpack",
+        "bullets": [
+          "Fold-out helmet compartment at the base stores a full-face helmet",
+          "Also includes a stretch helmet net for a second lid",
+          "28L when helmet compartment is stowed"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.helmet_carry.method", "state": "asserted", "value": "integrated_compartment" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 28 }
+      ],
+      "forbidden": [],
+      "notes": "Both compartment and net; most integrated (compartment) wins."
+    },
+    {
+      "case_id": "A024",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Ski Tour 30 Backpack",
+        "bullets": [
+          "Helmet holder plus removable helmet net",
+          "Avalanche tool pocket",
+          "30 L",
+          "Hydration compatible with insulated hose sleeve"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.helmet_carry.method", "state": "asserted", "value": "external_holder" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 30 },
+        { "capability_id": "backpack.hydration_compatible.present", "state": "asserted", "value": true }
+      ],
+      "forbidden": [],
+      "notes": "Holder outranks net."
+    },
+    {
+      "case_id": "A025",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Hydration Pack 12L with 2L Bladder",
+        "bullets": [
+          "12L storage plus 2L BPA-free bladder included",
+          "Insulated hose with bite valve",
+          "Weight (without bladder): 420 g"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 12 },
+        { "capability_id": "backpack.hydration_compatible.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 420 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.capacity.litres", "value": 2, "why": "2L is bladder volume" },
+        { "capability_id": "backpack.capacity.litres", "value": 14, "why": "do not sum bag and bladder" }
+      ]
+    },
+    {
+      "case_id": "A026",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Trail Runner Pack - 2L Bladder Included",
+        "bullets": [
+          "Bounce-free fit for ultra runs",
+          "Comes with a 2L reservoir",
+          "Front soft-flask pockets"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.hydration_compatible.present", "state": "asserted", "value": true }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.capacity.litres", "value": 2, "why": "only the bladder volume is given; bag capacity unknown" }
+      ]
+    },
+    {
+      "case_id": "A027",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Heavy Duty Work Backpack",
+        "spec_table": {
+          "Max Load": "10 kg",
+          "Weight": "1.1 kg",
+          "Volume": "33 L",
+          "Material": "1000D Cordura"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 1100 },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 33 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["cordura", "nylon"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.weight.grams", "value": 10000, "why": "10 kg is max load" }
+      ]
+    },
+    {
+      "case_id": "A028",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Overland 28L Pack",
+        "bullets": [
+          "Weight: 2.2 lbs | Carries up to 25 lbs comfortably",
+          "Fits most 15\" laptops",
+          "28L"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 998 },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 15 },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 28 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.weight.grams", "value": 11340, "why": "25 lbs is carrying capacity" }
+      ],
+      "notes": "2.2 lb x 453.6 = 997.9 -> 998 g."
+    },
+    {
+      "case_id": "A029",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Slim Sling-Pack Hybrid",
+        "bullets": [
+          "Weight: 28 oz",
+          "Dedicated sleeve fits a 13-inch laptop",
+          "Expansion zip adds 4L"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 794 },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 13 },
+        { "capability_id": "backpack.expandable.present", "state": "asserted", "value": true }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.capacity.litres", "value": 4, "why": "4L is expansion increment, base capacity not stated" },
+        { "capability_id": "backpack.weight.grams", "value": 28, "why": "ounces not converted" }
+      ],
+      "notes": "Guide gives no oz rule; derived as 28/16 lb x 453.6 = 793.8 -> 794 g."
+    },
+    {
+      "case_id": "A030",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "EuroCommute Laptop Backpack",
+        "description": "Padded laptop compartment for devices up to 40 cm. Bag dimensions: 48 x 31 x 16 cm. Capacity 23 litres.",
+        "spec_table": { "Gewicht": "0,9 kg" }
+      },
+      "expected": [
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 15.7 },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 23 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 900 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "value": 40, "why": "cm not converted" },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "value": 48, "why": "bag dimension" },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "value": 18.9, "why": "bag height converted to inches" }
+      ],
+      "notes": "40 cm / 2.54 = 15.75 -> 15.7."
+    },
+    {
+      "case_id": "A031",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Compact Office Backpack",
+        "spec_table": {
+          "Dimensions": "45 x 30 x 15 cm",
+          "Fits Laptop Up To": "14\"",
+          "Weight (empty)": "720 g"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 14 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 720 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "value": 45, "why": "bag dimension" },
+        { "capability_id": "backpack.capacity.litres", "value": 20.25, "why": "volume computed from external dimensions is not a stated capacity" }
+      ],
+      "notes": "Capacity unstated; must not be computed from dimensions."
+    },
+    {
+      "case_id": "A032",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Flex Travel Backpack 22–28L",
+        "bullets": [
+          "Expandable from 22L to 28L via expansion zip",
+          "Carry-on compliant when unexpanded",
+          "Laptop sleeve fits 16\" devices"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 22 },
+        { "capability_id": "backpack.expandable.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 16 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.capacity.litres", "value": 28, "why": "expanded value; guide says label unexpanded" },
+        { "capability_id": "backpack.capacity.litres", "value": 2228, "why": "en dash range concatenated" }
+      ]
+    },
+    {
+      "case_id": "A033",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Nomad Carry-On Pack",
+        "spec_table": {
+          "Capacity (L)": "30-38",
+          "Laptop Compartment": "Yes",
+          "Outer Fabric": "X-Pac VX21"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 30 },
+        { "capability_id": "backpack.expandable.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["x-pac", "xpac", "vx21"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.capacity.litres", "value": 38, "why": "upper end of range" }
+      ],
+      "notes": "Judgement: a capacity range is treated as expandable per the guide's 'expandable range' rule even without the word 'expandable'."
+    },
+    {
+      "case_id": "A034",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Sac à dos vélo 24,5 L",
+        "spec_table": {
+          "Volume": "24,5 l",
+          "Poids": "0,95 kg",
+          "Matière extérieure": "Polyester 600D enduit"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 24.5 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 950 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.capacity.litres", "value": 245, "why": "comma decimal misread" },
+        { "capability_id": "backpack.weight.grams", "value": 95, "why": "comma decimal misread" }
+      ]
+    },
+    {
+      "case_id": "A035",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Studio Pro Backpack",
+        "bullets": [
+          "Laptop sleeve fits laptops up to 15.6\" and most 16\" MacBook Pro models",
+          "Separate 12.9\" iPad pocket"
+        ],
+        "spec_table": { "Laptop Compartment": "15.6-inch" }
+      },
+      "expected": [
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 16 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "value": 12.9, "why": "tablet pocket" }
+      ],
+      "notes": "Judgement: guide says 'largest laptop diagonal claimed' -> 16 (MacBook Pro claim), even though spec table says 15.6-inch. A prediction of 15.6 falls outside the ±2% tolerance of 16; reviewers may disagree."
+    },
+    {
+      "case_id": "A036",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "BALLISTIC EXECUTIVE PACK",
+        "spec_table": {
+          "Volume": "28 L",
+          "Laptop Compartment": "Yes, up to 16\"",
+          "Weight (empty)": "1.05 kg",
+          "Outer Fabric": "840D ballistic nylon",
+          "Lining": "210D polyester",
+          "Waterproof Rating": "N/A",
+          "Helmet Holder": "No"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 28 },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 16 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 1050 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["nylon"] },
+        { "capability_id": "backpack.helmet_carry.method", "state": "explicitly_absent", "value": "none" }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.material.primary", "value": "polyester", "why": "polyester is the lining, not the shell" },
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "'Waterproof Rating: N/A' is not a claim" },
+        { "capability_id": "backpack.helmet_carry.method", "value": "external_holder", "why": "'Helmet Holder: No'" }
+      ]
+    },
+    {
+      "case_id": "A037",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "🔥 BEST SELLER 🔥 ULTRALIGHT ROLL-TOP ⚡ 20L",
+        "bullets": [
+          "💧 WATERPROOF ROLL-TOP w/ welded seams 💧",
+          "🪶 ONLY 450G!!!",
+          "Made for thru-hikers who count every gram 🏔️"
+        ],
+        "spec_table": {
+          "Shell Material": "Dyneema® Composite Fabric",
+          "WEIGHT": "450G",
+          "CAPACITY": "20L"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "waterproof" },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 450 },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 20 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["dyneema"] }
+      ],
+      "forbidden": []
+    },
+    {
+      "case_id": "A038",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "AeroShell Moto Backpack 24L",
+        "bullets": [
+          "Thermoformed EVA hard shell with aerodynamic profile for high-speed stability",
+          "Reflective piping around the shell",
+          "Weight: 3.1 lb",
+          "24L expandable to 30L"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.aerodynamic_shell.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.reflective_elements.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 1406 },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 24 },
+        { "capability_id": "backpack.expandable.present", "state": "asserted", "value": true }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.capacity.litres", "value": 30, "why": "expanded value" }
+      ],
+      "notes": "3.1 lb x 453.6 = 1406.2 -> 1406 g. Shell material ('EVA') deliberately not labelled as primary fabric - judgement: no shell fabric named."
+    },
+    {
+      "case_id": "A039",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Rugged Field Pack 30",
+        "bullets": [
+          "Hardwearing 500D Cordura fabric",
+          "Structured, padded back panel",
+          "Hard-bottom base keeps it upright",
+          "30L"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["cordura", "nylon"] },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 30 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.aerodynamic_shell.present", "value": true, "why": "'hardwearing' / 'hard-bottom base' / 'structured' are not a hard shell" }
+      ]
+    },
+    {
+      "case_id": "A040",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Neon Hi-Vis Cycling Backpack",
+        "description": "Fluorescent hi-vis yellow fabric for daytime visibility. Note: no reflective strips - pair with lights at night. 18 litres."
+      },
+      "expected": [
+        { "capability_id": "backpack.reflective_elements.present", "state": "explicitly_absent", "value": false },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 18 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.reflective_elements.present", "value": true, "why": "explicitly no reflective strips; hi-vis colour is not reflective" }
+      ]
+    },
+    {
+      "case_id": "A041",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Pre-owned Commuter Backpack 26L - Excellent Condition",
+        "bullets": [
+          "Pre-owned, lightly used for one season",
+          "Main zip replaced with a brand new YKK zip",
+          "Laptop sleeve (15\")"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.condition", "state": "asserted", "value": "used" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 26 },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 15 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.condition", "value": "new", "why": "'brand new' refers to a replacement zip, not the bag" }
+      ]
+    },
+    {
+      "case_id": "A042",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Refurbished Roll-Top Backpack",
+        "description": "Refurbished: professionally cleaned, re-proofed and fitted with new buckles. Fully functional. Water-resistant tarpaulin body."
+      },
+      "expected": [
+        { "capability_id": "backpack.condition", "state": "asserted", "value": "refurbished" },
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "water_resistant" },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["tarpaulin", "pvc"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.condition", "value": "new", "why": "'new buckles' does not make the bag new" },
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "roll-top but no sealing/welded claim; body only water-resistant" }
+      ]
+    },
+    {
+      "case_id": "A043",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Brand New with Tags - Classic Daypack 21L",
+        "bullets": ["Brand new, never used, original tags attached", "21 L", "Polyester"]
+      },
+      "expected": [
+        { "capability_id": "backpack.condition", "state": "asserted", "value": "new" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 21 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester"] }
+      ],
+      "forbidden": []
+    },
+    {
+      "case_id": "A044",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "The Everything Backpack",
+        "description": "The last backpack you'll ever need. Built for wherever life takes you - rain or shine, city or trail, it's got you covered. Designed in California."
+      },
+      "expected": [],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "'rain or shine' is marketing, not a protection claim" },
+        { "capability_id": "backpack.water_protection.level", "value": "water_resistant", "why": "'rain or shine' is marketing, not a protection claim" }
+      ],
+      "notes": "Pure marketing; any assertion is a false positive."
+    },
+    {
+      "case_id": "A045",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "✨ ELEVATE YOUR EVERYDAY ✨",
+        "bullets": ["Sleek. Bold. Unstoppable.", "Ride further. Carry smarter.", "Loved by 10,000+ riders 💯"]
+      },
+      "expected": [],
+      "forbidden": [],
+      "notes": "Pure marketing; any assertion is a false positive (including helmet carry inferred from 'riders')."
+    },
+    {
+      "case_id": "A046",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Storm Series Backpack",
+        "description": "Tough enough for storms, smart enough for the boardroom. Premium hardware. Lifetime warranty."
+      },
+      "expected": [],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "'Storm Series' / 'tough enough for storms' is branding" },
+        { "capability_id": "backpack.laptop_compartment.present", "value": true, "why": "'boardroom' does not claim a laptop compartment" }
+      ],
+      "notes": "Pure marketing."
+    },
+    {
+      "case_id": "A047",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Mini City Backpack 10L",
+        "bullets": [
+          "Padded tablet sleeve fits up to 11\" iPad",
+          "10L",
+          "Weight 0.5 kg"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 10 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 500 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.laptop_compartment.present", "value": true, "why": "tablet-only sleeve" },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "value": 11, "why": "tablet size" }
+      ]
+    },
+    {
+      "case_id": "A048",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Day Hike 22 Backpack",
+        "bullets": [
+          "Not hydration compatible - two stretch side bottle pockets instead",
+          "22 L",
+          "Rain cover included"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.hydration_compatible.present", "state": "explicitly_absent", "value": false },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 22 },
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "rain_resistant" }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.hydration_compatible.present", "value": true, "why": "explicitly not hydration compatible; bottle pockets are not hydration" }
+      ]
+    },
+    {
+      "case_id": "A049",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Carry-On Fixed 20L Pack",
+        "bullets": [
+          "Fixed 20L volume (non-expandable) - always fits under the seat",
+          "Laptop compartment up to 14 in"
+        ]
+      },
+      "expected": [
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 20 },
+        { "capability_id": "backpack.expandable.present", "state": "explicitly_absent", "value": false },
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 14 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.expandable.present", "value": true, "why": "'non-expandable' negation" }
+      ]
+    },
+    {
+      "case_id": "A050",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "gamer backpack XL",
+        "spec_table": {
+          "fits laptop up to": "43,2 cm",
+          "VOLUME (LITRES)": "32",
+          "weight": "1 lb 12 oz"
+        }
+      },
+      "expected": [
+        { "capability_id": "backpack.laptop_compartment.present", "state": "asserted", "value": true },
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "state": "asserted", "value": 17 },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 32 },
+        { "capability_id": "backpack.weight.grams", "state": "asserted", "value": 794 }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.laptop_compartment.max_device_size", "value": 43.2, "why": "cm not converted" },
+        { "capability_id": "backpack.weight.grams", "value": 454, "why": "ounces part dropped" }
+      ],
+      "notes": "43,2 cm / 2.54 = 17.0 in. 1 lb 12 oz = 1.75 lb x 453.6 = 793.8 -> 794 g."
+    },
+    {
+      "case_id": "A051",
+      "origin": "adversarial_synthetic",
+      "input": {
+        "title": "Explorer 45 Trekking Pack",
+        "description": "The fabric is not waterproof - use the included rain cover in heavy rain. Hipbelt pockets, trekking pole loops, 45 litres.",
+        "spec_table": { "Shell": "Polyester 420D" }
+      },
+      "expected": [
+        { "capability_id": "backpack.water_protection.level", "state": "asserted", "value": "rain_resistant" },
+        { "capability_id": "backpack.capacity.litres", "state": "asserted", "value": 45 },
+        { "capability_id": "backpack.material.primary", "state": "asserted", "expected_any": ["polyester"] }
+      ],
+      "forbidden": [
+        { "capability_id": "backpack.water_protection.level", "value": "waterproof", "why": "'not waterproof' negation" },
+        { "capability_id": "backpack.water_protection.level", "value": "water_resistant", "why": "no body water-resistance claim" }
+      ]
+    }
+  ]
+}

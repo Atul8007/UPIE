@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-12-02T12:07:59.154Z",
+  "dataset": [
+    "raw-listings-real.part.json",
+    "raw-listings-adversarial.part.json"
+  ],
+  "labelling_guide": "tests/evaluation/labelled-dataset/LABELLING-GUIDE.md",
+  "split_method": "sha256(case_id)[0] < 102 -> dev, else test",
+  "split": "dev",
+  "results": {
+    "baseline_v1": {
+      "overall": {
+        "cases": 50,
+        "labels": 205,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "unsafe_errors": 0,
+        "cases_with_unsafe_errors": 0
+      },
+      "by_origin": {
+        "real_listing": {
+          "cases": 28,
+          "labels": 141,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "unsafe_errors": 0,
+          "cases_with_unsafe_errors": 0
+        },
+        "adversarial_synthetic": {
+          "cases": 22,
+          "labels": 64,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "unsafe_errors": 0,
+          "cases_with_unsafe_errors": 0
+        }
+      },
+      "unsafe_by_kind": {},
+      "per_capability_recall": {
+        "backpack.helmet_carry.method": {
+          "labels": 5,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.water_protection.level": {
+          "labels": 26,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.laptop_compartment.present": {
+          "labels": 32,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.laptop_compartment.max_device_size": {
+          "labels": 24,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.capacity.litres": {
+          "labels": 36,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.expandable.present": {
+          "labels": 6,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.material.primary": {
+          "labels": 22,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.weight.grams": {
+          "labels": 16,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.hydration_compatible.present": {
+          "labels": 16,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.aerodynamic_shell.present": {
+          "labels": 3,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.reflective_elements.present": {
+          "labels": 15,
+          "correct": 0,
+          "recall": 0
+        },
+        "backpack.condition": {
+          "labels": 4,
+          "correct": 0,
+          "recall": 0
+        }
+      }
+    },
+    "extractor_v2": {
+      "overall": {
+        "cases": 50,
+        "labels": 205,
+        "precision": 0.9712,
+        "recall": 0.9854,
+        "f1": 0.9782,
+        "unsafe_errors": 0,
+        "cases_with_unsafe_errors": 0
+      },
+      "by_origin": {
+        "real_listing": {
+          "cases": 28,
+          "labels": 141,
+          "precision": 0.9583,
+          "recall": 0.9787,
+          "f1": 0.9684,
+          "unsafe_errors": 0,
+          "cases_with_unsafe_errors": 0
+        },
+        "adversarial_synthetic": {
+          "cases": 22,
+          "labels": 64,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "unsafe_errors": 0,
+          "cases_with_unsafe_errors": 0
+        }
+      },
+      "unsafe_by_kind": {},
+      "per_capability_recall": {
+        "backpack.helmet_carry.method": {
+          "labels": 5,
+          "correct": 5,
+          "recall": 1
+        },
+        "backpack.water_protection.level": {
+          "labels": 26,
+          "correct": 26,
+          "recall": 1
+        },
+        "backpack.laptop_compartment.present": {
+          "labels": 32,
+          "correct": 32,
+          "recall": 1
+        },
+        "backpack.laptop_compartment.max_device_size": {
+          "labels": 24,
+          "correct": 24,
+          "recall": 1
+        },
+        "backpack.capacity.litres": {
+          "labels": 36,
+          "correct": 34,
+          "recall": 0.9444
+        },
+        "backpack.expandable.present": {
+          "labels": 6,
+          "correct": 6,
+          "recall": 1
+        },
+        "backpack.material.primary": {
+          "labels": 22,
+          "correct": 21,
+          "recall": 0.9545
+        },
+        "backpack.weight.grams": {
+          "labels": 16,
+          "correct": 16,
+          "recall": 1
+        },
+        "backpack.hydration_compatible.present": {
+          "labels": 16,
+          "correct": 16,
+          "recall": 1
+        },
+        "backpack.aerodynamic_shell.present": {
+          "labels": 3,
+          "correct": 3,
+          "recall": 1
+        },
+        "backpack.reflective_elements.present": {
+          "labels": 15,
+          "correct": 15,
+          "recall": 1
+        },
+        "backpack.condition": {
+          "labels": 4,
+          "correct": 4,
+          "recall": 1
+        }
+      }
+    }
+  }
+}

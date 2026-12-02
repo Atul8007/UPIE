@@ -26,7 +26,7 @@ Covers Scenarios 1–16 and `T001`–`T017`:
 - Cross-merchant timeout isolation & formal `federation_summary` completeness (`T007`, `T017`)
 - GS1 check-digit validation & SKU non-uniqueness (`T008`, `T014`)
 - Live `POST /catalog/lookup` price/availability revalidation (`T009`)
-- Security: prompt injection isolation (`T010`), SSRF / DNS rebinding / redirect blocking (`T011`), schema validation & static UCP lint (`T012`, `T013`), UCP Authority Binding (Scenario 14), bearer API auth + consent revocation + rate limit + circuit breaker + context privacy minimization (`T016`, `T017`).
+- Security: prompt injection isolation (`T010`), SSRF / DNS rebinding / redirect blocking / IP pinning / streaming size cap (`T011`, `T018`–`T020`), schema validation & static UCP lint (`T012`, `T013`), UCP Authority Binding (Scenario 14), bearer API auth + consent revocation + rate limit + circuit breaker + context privacy minimization (`T016`, `T017`), secure-by-default coordinator & token redaction (`T021`), Unicode-resistant injection audit (`T022`).
 
 ## 3. Independent Labelled Evaluation (`npm run eval`)
 
