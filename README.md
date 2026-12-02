@@ -50,7 +50,7 @@ UPIE explicitly separates two distinct contracts ([`docs/15-federation-contract.
 - **Single Source of Truth Reports (generated directly by scripts — no manually maintained metrics):**
   - Schema & static UCP lint report: [`tests/evaluation/benchmark-report/latest-validation.json`](tests/evaluation/benchmark-report/latest-validation.json)
   - Independent 30-case evaluation & local loopback latency report: [`tests/evaluation/benchmark-report/latest-benchmark.json`](tests/evaluation/benchmark-report/latest-benchmark.json)
-  - Conformance test matrix (`T001`–`T017`): [`tests/test-matrix.csv`](tests/test-matrix.csv)
+  - Conformance test matrix (`T001`–`T022`): [`tests/test-matrix.csv`](tests/test-matrix.csv)
 - **Phase 5 Next Steps:** Migrate `io.github.atul8007.*` to an exclusively controlled registrable domain (`docs/13-extension-governance.md`), run Rust `ucp-schema` CI validation on `ubuntu-latest` (`.github/workflows/schema-validation.yml`), and pilot with independent remote merchants & `dev.ucp.shopping.catalog.feed`.
 
 ---
@@ -64,7 +64,7 @@ cd implementation
 npm install
 npm run typecheck         # TypeScript strict check across all 6 workspace packages
 npm run validate:schemas  # Ajv Draft 2020-12 + static UCP lint -> generates latest-validation.json
-npm test                  # Conformance & security tests (T001-T017, Scenarios 1-16)
+npm test                  # Conformance & security tests (T001-T022, Scenarios 1-16)
 npm run eval              # 30-case independent dataset + loopback latency -> generates latest-benchmark.json
 npm run demo              # End-to-end 3-merchant discovery + fallback + live catalog.lookup revalidation demo
 ```

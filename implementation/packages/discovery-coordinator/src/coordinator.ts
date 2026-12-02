@@ -35,7 +35,23 @@ export interface MerchantConsentRecord {
 
 export interface MerchantAuthConfig {
   scheme: "none" | "bearer_token";
+  /**
+   * Inline bearer token. Prefer `token_env` so secrets are not held in registry
+   * records; inline tokens are always redacted from registry snapshots.
+   */
   token?: string;
+  /** Name of an environment variable holding the bearer token (resolved per request). */
+  token_env?: string;
+}
+
+/** Resolves the bearer token for a merchant, preferring `token_env` over an inline token. */
+function resolveBearerToken(auth: MerchantAuthConfig | undefined): string | undefined {
+  if (auth?.scheme !== "bearer_token") return undefined;
+  if (auth.token_env) {
+    const fromEnv = process.env[auth.token_env];
+    if (fromEnv) return fromEnv;
+  }
+  return auth.token || undefined;
 }
 
 export interface VerifiedMerchantProfileSummary {
@@ -129,6 +145,10 @@ const EXT_REQUIRES: Record<string, ExtensionRequires> = {
 };
 
 export interface CoordinatorOptions {
+  /**
+   * Permit plain-HTTP calls to localhost / 127.0.0.1 / ::1. Development only:
+   * defaults to `false` so production deployments are secure by default.
+   */
   allowLocalhostHttp?: boolean;
   perMerchantTimeoutMs?: number;
   staleAfterSeconds?: number;
@@ -152,7 +172,7 @@ export class DiscoveryCoordinator {
 
   constructor(options: CoordinatorOptions = {}) {
     this.options = {
-      allowLocalhostHttp: options.allowLocalhostHttp ?? true,
+      allowLocalhostHttp: options.allowLocalhostHttp ?? false,
       perMerchantTimeoutMs: options.perMerchantTimeoutMs ?? 1500,
       staleAfterSeconds: options.staleAfterSeconds ?? 300,
       circuitBreakerThreshold: options.circuitBreakerThreshold ?? 3,
@@ -174,8 +194,13 @@ export class DiscoveryCoordinator {
     }
   }
 
+  /** Returns a copy of the registry with any inline bearer tokens redacted. */
   getRegistrySnapshot(): RegisteredMerchant[] {
-    return structuredClone(this.merchants);
+    const snapshot = structuredClone(this.merchants);
+    for (const m of snapshot) {
+      if (m.auth?.token) m.auth.token = "[REDACTED]";
+    }
+    return snapshot;
   }
 
   buildPlatformProfile(baseUrl = "https://atul8007.github.io/UPIE"): UcpProfile {
@@ -601,8 +626,9 @@ export class DiscoveryCoordinator {
       const headers: Record<string, string> = {
         "UCP-Agent": formatUcpAgentHeader(this.platformProfileUri),
       };
-      if (merchant.auth?.scheme === "bearer_token" && merchant.auth.token) {
-        headers.Authorization = `Bearer ${merchant.auth.token}`;
+      const bearerToken = resolveBearerToken(merchant.auth);
+      if (bearerToken) {
+        headers.Authorization = `Bearer ${bearerToken}`;
       }
 
       const searchEndpoint = `${restService.endpoint.replace(/\/$/, "")}/catalog/search`;
@@ -772,8 +798,9 @@ export class DiscoveryCoordinator {
     const headers: Record<string, string> = {
       "UCP-Agent": formatUcpAgentHeader(this.platformProfileUri),
     };
-    if (merchant.auth?.scheme === "bearer_token" && merchant.auth.token) {
-      headers.Authorization = `Bearer ${merchant.auth.token}`;
+    const bearerToken = resolveBearerToken(merchant.auth);
+    if (bearerToken) {
+      headers.Authorization = `Bearer ${bearerToken}`;
     }
 
     const lookupRes = await safeFetchJson<{

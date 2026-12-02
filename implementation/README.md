@@ -9,7 +9,7 @@ Runnable TypeScript + Node.js proof-of-concept for **UPIE (Universal Product Int
 - `packages/matcher`: Deterministic requirement-relative matcher with hard-constraint gating, `unknown`/`conflicted` preservation, variant-level override precedence, GTIN/EAN identity clustering, and untrusted-text prompt-injection sanitization.
 - `packages/merchant-mock`: Three independent UCP REST mock servers (`merchant-a`, `merchant-b` with distinct attribute vocabulary, `merchant-c` base-UCP fallback + configurable timeout/price-change fault hooks).
 - `packages/discovery-coordinator`: Permissioned cross-merchant coordinator performing discovery, negotiation, bounded fan-out, partial-failure disclosure, fallback handling, and live `POST /catalog/lookup` revalidation.
-- `packages/conformance`: Automated fixture/schema validator, 15 conformance tests (`T001`–`T012` + Scenarios 1–16), and evaluation metrics runner.
+- `packages/conformance`: Automated fixture/schema validator, 24 conformance tests (`T001`–`T022`, covering Scenarios 1–16), and evaluation metrics runner.
 - `deployment/local`: Local execution guide and optional PostgreSQL + `pgvector` Docker Compose configuration.
 
 ## Commands
